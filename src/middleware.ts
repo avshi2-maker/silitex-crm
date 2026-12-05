@@ -1,8 +1,10 @@
+// 🛡 updated 05.12.2026 07:30 (Asia/Jerusalem) — v1.25.0 Guardian: unauth API logged; blocked IPs get 403 (login + pages stay open)
 // middleware.ts (src/middleware.ts) · updated 28.10.2026 10:40 (Asia/Jerusalem) — partner login hint only for /expo itself (not /expo-ready, owner page) · 21.10.2026 11:00 — portal host serves the IndexNow key file (/<32 hex>.txt) · 20.10.2026 18:40 — portal host: /login + /api/login allowed (fixes the redirect loop while PORTAL_PUBLIC is not 1) · portal host may call /api/portal/ask · 18.10.2026 18:25 — public portal domain (PORTAL_HOST / PORTAL_PUBLIC) · 12:00 — partners on the field host → /expo (Silitex Expo); /expo login opens in partner mode · 10:30 — field host silitex-field.* → field mode only (UA phone-guessing removed) · 13.10.2026 06:40 — gate everything except PUBLIC_PREFIXES; partner cookie opens PARTNER_PREFIXES only (x-partner header forwarded to API routes); noindex header on all responses. Disabled when ACCESS_PIN is unset (local dev).
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
+import { isBlocked, ipOf, logGuard } from "@/lib/guardian/edge";
 import { PORTAL_PATH } from "@/portal/config";
 import { GATE_COOKIE, PARTNER_COOKIE, PARTNER_NAME_COOKIE, isPublicPath, isPartnerPath, gateToken, partnerToken, partnerPins } from "@/lib/gate";
-export async function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest, event: NextFetchEvent) {
   const res = NextResponse.next(); res.headers.set("X-Robots-Tag", "noindex, nofollow");
   const pin = process.env.ACCESS_PIN; const p = req.nextUrl.pathname;
   // PUBLIC PORTAL domain (PORTAL_HOST, e.g. www.sapirim.com): clean URLs → /he /en /ru pages; robots / sitemap / llms.txt; nothing of the CRM is reachable there. Public + indexable only when PORTAL_PUBLIC=1, otherwise it stays behind the PIN like everything else.
@@ -39,7 +41,12 @@ export async function middleware(req: NextRequest) {
     if (p.startsWith("/api/")) return NextResponse.json({ error: "partner: not allowed" }, { status: 403 });
     const u = req.nextUrl.clone(); u.pathname = "/partner"; return NextResponse.redirect(u);
   }
-  if (p.startsWith("/api/")) return NextResponse.json({ error: "locked" }, { status: 401 });
+  if (p.startsWith("/api/")) {
+    const ip = ipOf(req.headers);
+    if (await isBlocked(ip)) return NextResponse.json({ error: "blocked" }, { status: 403 }); // 🛡 auto-blocked 24h, not logged again
+    event.waitUntil(logGuard({ app: "Silitex", kind: "api_unauth", path: p, ip, country: req.headers.get("x-vercel-ip-country"), ua: req.headers.get("user-agent") }));
+    return NextResponse.json({ error: "locked" }, { status: 401 });
+  }
   const url = req.nextUrl.clone(); url.pathname = "/login"; url.searchParams.set("next", p + req.nextUrl.search); if (/^\/expo(\/|$)/.test(p)) url.searchParams.set("partner", "1");
   return NextResponse.redirect(url);
 }

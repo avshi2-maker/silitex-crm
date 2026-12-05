@@ -23,6 +23,10 @@
     {
       "path": "/api/cron/agent",
       "schedule": "5,35 * * * *"
+    },
+    {
+      "path": "/api/cron/guardian",
+      "schedule": "17 * * * *"
     }
   ],
   "$schema": "https://openapi.vercel.sh/vercel.json",
