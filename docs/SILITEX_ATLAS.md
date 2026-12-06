@@ -109,3 +109,8 @@ RAG: upload → `/api/rag/extract` (unpdf) → chunks in store → `scoreChunks(
 
 ## Roadmap candidates
 pgvector embeddings · Supabase auth · Cloudinary attachments on lead · quote PDF generator.
+
+## v1.27.0 · 06/12/2026 — public site lead fixes
+- **Contact bar** on every portal page: `src/portal/components/ContactBar.tsx` (phone bottom bar / desktop corner) + `ContactButtons.tsx` (first screen + bottom box). Links + labels: `src/portal/contact.ts`.
+- **Click counter**: `src/portal/track.ts` → GA4 (`contact_click`, `generate_lead`) + `POST /api/portal/click` → table `portal_clicks` (no IP). `/leads` shows `ClicksCard` (7 days vs week before).
+- **/request** = short form (company, name, mobile, e-mail, one free-text box); `/request` + `/survey` render bare (no CRM footer).

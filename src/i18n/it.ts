@@ -2265,4 +2265,8 @@ export const IT: Record<string, string> = {
   "יצירת הקבצים נכשלה — נסה שוב": "Creazione file non riuscita — riprova",
   "משימות נוספו ל'היום שלי'": "attività aggiunte a La mia giornata",
   "אין סימוני TDS / דוגמה חדשים": "Nessuna nuova spunta TDS / campione",
+  "מה אתם צריכים? מוצר, קוד של יצרן אחר או בעיה בקו": "Di cosa avete bisogno? Un prodotto, il codice di un altro produttore o un problema in linea",
+  "קליקים על יצירת קשר באתר — 7 ימים": "Clic di contatto sul sito — 7 giorni",
+  "בסוגריים: השבוע הקודם": "tra parentesi: la settimana precedente",
+  "שלחו לנו גם ב-WhatsApp": "Scriveteci anche su WhatsApp",
 };

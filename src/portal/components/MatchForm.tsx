@@ -1,7 +1,8 @@
 "use client";
-// MatchForm.tsx (src/portal/components/MatchForm.tsx) · created 20.10.2026 18:30 (Asia/Jerusalem) — PUBLIC free-match-report form: company, website, name, e-mail, mobile, industry, notes, consent; live validation (green / red), send blocked until valid → /api/forms kind "match" (e-mail to Avshi + stored for the CRM review panel).
+// MatchForm.tsx (src/portal/components/MatchForm.tsx) · updated 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 sent request counted (GA4 generate_lead + portal_clicks) · created 20.10.2026 18:30 (Asia/Jerusalem) — PUBLIC free-match-report form: company, website, name, e-mail, mobile, industry, notes, consent; live validation (green / red), send blocked until valid → /api/forms kind "match" (e-mail to Avshi + stored for the CRM review panel).
 import { useState } from "react";
 import type { PLang } from "../config";
+import { track } from "../track";
 import { MT, WEB_RE, MAIL_RE, PHONE_RE, cleanPhone, normWeb } from "../match";
 type Opt = { key: string; name: string };
 function L({ t, req, children }: { t: string; req?: boolean; children: React.ReactNode }) { return <label className="block text-sm text-slate-600 space-y-1"><span>{t}{req && " *"}</span>{children}</label>; }
@@ -18,7 +19,7 @@ export default function MatchForm({ lang, industries }: { lang: PLang; industrie
     const ind = industries.find((i) => i.key === f.industry);
     try {
       const r = await fetch("/api/forms", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "match", company: f.company.trim(), name: f.name.trim(), email: f.email.trim(), phone: cleanPhone(f.phone), message: f.notes, lang, fields: { website: normWeb(f.website), industry_key: f.industry || "other", industry: ind?.name || m("other") } }) });
-      const j = await r.json(); setState(r.ok && j.ok ? "ok" : "err");
+      const j = await r.json(); const ok = r.ok && j.ok; if (ok) track("match_sent", "match"); setState(ok ? "ok" : "err");
     } catch { setState("err"); }
   };
   if (state === "ok") return <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-50 p-5 text-lg">✓ {m("ok")}</div>;

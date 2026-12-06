@@ -1,4 +1,4 @@
-// PortalPage.tsx (src/portal/components/PortalPage.tsx) · updated 18.11.2026 14:45 (Asia/Jerusalem) — v1.20.0 📰 מאמרים footer link (he) · 16.11.2026 09:50 — footer: legal business identity (ספיר אבשלום · עוסק מורשה 052866969) for Meta business verification · 21.10.2026 10:55 — footer links: competitor codes + D4/D5/D6 2027 article · 10:15 — page background pictures (drops / lab / industry / molecules / workshop) fading into the gold page colour · 20.10.2026 19:05 — no sideways scroll (hover card hidden with display:none + overflow clip) — header brand no longer cut · 18:20 — regulation menu item opens a hover/focus preview of the 2027 announcement; commit id next to the version · 18:30 — free match report button in the CTA box · 18:15 — NEW badge on regulation + 2027 announcement pop-up · 18:05 — header re-laid: brand right + bigger, menu centred with wider spacing, clock / version / language on the left · 17:55 — + IT language, version stamp, "back to home" button on every page · 17:40 — light-gold background, live clock + date in header, flooring moved into Sapirim Group (bigger gold link), LinkedIn in footer · 16:30 — + complementary (silicone-free) + flooring nav · 13:50 — + "Sapirim Group" nav item (activities + AI portfolio) · 18.10.2026 18:00 — PUBLIC PORTAL page frame (server): header with nav + language switch (same page in he/en/ru), breadcrumbs, content, contact call-to-action, footer, Organization JSON-LD.
+// PortalPage.tsx (src/portal/components/PortalPage.tsx) · updated 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons counted (ContactButtons) + always-visible ContactBar (phone bottom bar / desktop corner) + call button · 18.11.2026 14:45 (Asia/Jerusalem) — v1.20.0 📰 מאמרים footer link (he) · 16.11.2026 09:50 — footer: legal business identity (ספיר אבשלום · עוסק מורשה 052866969) for Meta business verification · 21.10.2026 10:55 — footer links: competitor codes + D4/D5/D6 2027 article · 10:15 — page background pictures (drops / lab / industry / molecules / workshop) fading into the gold page colour · 20.10.2026 19:05 — no sideways scroll (hover card hidden with display:none + overflow clip) — header brand no longer cut · 18:20 — regulation menu item opens a hover/focus preview of the 2027 announcement; commit id next to the version · 18:30 — free match report button in the CTA box · 18:15 — NEW badge on regulation + 2027 announcement pop-up · 18:05 — header re-laid: brand right + bigger, menu centred with wider spacing, clock / version / language on the left · 17:55 — + IT language, version stamp, "back to home" button on every page · 17:40 — light-gold background, live clock + date in header, flooring moved into Sapirim Group (bigger gold link), LinkedIn in footer · 16:30 — + complementary (silicone-free) + flooring nav · 13:50 — + "Sapirim Group" nav item (activities + AI portfolio) · 18.10.2026 18:00 — PUBLIC PORTAL page frame (server): header with nav + language switch (same page in he/en/ru), breadcrumbs, content, contact call-to-action, footer, Organization JSON-LD.
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PORTAL_LANGS, CONTACT, type PLang } from "../config";
@@ -9,6 +9,8 @@ import { st } from "../scope";
 import JsonLd from "./JsonLd";
 import PortalClock from "./PortalClock";
 import RegPopup from "./RegPopup";
+import ContactButtons from "./ContactButtons";
+import ContactBar from "./ContactBar";
 import { POP } from "../reg2027";
 import { MT } from "../match";
 import { APP_VERSION } from "@/config/app";
@@ -39,7 +41,6 @@ export default function PortalPage({ lang, path, crumbs, children }: { lang: PLa
   const hero = heroOf(path); const veil = hero === "darklab" ? "0.55" : "0.25";
   const heroStyle = { backgroundImage: "linear-gradient(to bottom, rgba(251,245,228," + veil + ") 0%, rgba(251,245,228,0.7) 55%, #FBF5E4 100%), url(/assets/portal/bg-" + hero + ".webp)", backgroundSize: "cover", backgroundPosition: hero === "drops" ? "center 75%" : "center top" };
   const nav: [string, string][] = [["", "home"], ["/industries", "industries"], ["/alternatives", "alternatives"], ["/products", "products"], ["/faq", "faq"], ["/regulation", "regulation"]];
-  const wa = "https://wa.me/" + CONTACT.wa + "?text=" + encodeURIComponent(lang === "he" ? "שלום אבשי, הגעתי מהאתר — " : lang === "ru" ? "Здравствуйте, Авши! Пишу с сайта — " : lang === "it" ? "Buongiorno Avshi, vi ho trovato sul sito — " : "Hello Avshi, I found you on the website — ");
   return (
     <div className="min-h-screen text-slate-900 overflow-x-clip" style={{ background: "#FBF5E4" }}>
       <JsonLd data={crumbs?.length ? [orgLd(), crumbsLd(crumbs)] : orgLd()} />
@@ -63,17 +64,13 @@ export default function PortalPage({ lang, path, crumbs, children }: { lang: PLa
         <section className="rounded-2xl bg-brand-50 border border-brand-200 p-5 space-y-3">
           <h2 className="text-xl font-bold">{t("cta")}</h2>
           <p className="text-slate-700">{t("ctaText")}</p>
-          <div className="flex flex-wrap gap-2">
-            <a href={wa} className="px-4 py-2 rounded-xl bg-green-600 text-white font-medium" rel="nofollow">💬 {t("wa")} {CONTACT.phone}</a>
-            <a href={"mailto:" + CONTACT.email} className="px-4 py-2 rounded-xl border bg-white">✉️ {CONTACT.email}</a>
-            <a href={"/request?lang=" + lang} className="px-4 py-2 rounded-xl border bg-white">📝 {t("form")}</a>
-            <Link href={base + "/match"} className="px-4 py-2 rounded-xl bg-ink-900 text-amber-300 font-bold">{MT.nav[lang]}</Link>
-          </div>
+          <ContactButtons lang={lang} place="cta" mail extra={{ href: base + "/match", label: MT.nav[lang] }} />
         </section>
       </main>
       </div>
       <RegPopup lang={lang} path={path} />
-      <footer className="border-t mt-6">
+      <ContactBar lang={lang} />
+      <footer className="border-t mt-6 pb-16 md:pb-0">
         <div className="max-w-6xl mx-auto px-4 py-5 text-sm text-slate-500 space-y-1">
           <div><b>{t("about")}:</b> {t("aboutText")}</div>
           <div className="text-xs flex flex-wrap gap-x-4 gap-y-1"><Link href={base + "/codes"} className="underline">{FL.codes[lang]}</Link><Link href={base + "/articles/d4-d5-d6-2027"} className="underline">{FL.art[lang]}</Link>{lang === "he" && <Link href="/he/articles" className="underline">מאמרים</Link>}<Link href={base + "/match"} className="underline">{MT.nav[lang]}</Link></div>

@@ -2449,4 +2449,8 @@ export const EN: Record<string, string> = {
   "היומן עוד לא מחובר — הסוכן לא מציע פגישות. חיבור מחדש של Outlook פעם אחת (כניסה אחת) מוסיף הרשאת יומן.": "Calendar not connected yet — the agent does not propose meetings. Reconnecting Outlook once (one sign-in) adds the calendar permission.",
   "חבר יומן (פעם אחת)": "Connect calendar (once)",
   "יומן Outlook מחובר — הסוכן מציע פגישות רק בזמנים פנויים.": "Outlook calendar connected — the agent proposes meetings only in free slots.",
+  "מה אתם צריכים? מוצר, קוד של יצרן אחר או בעיה בקו": "What do you need? A product, another producer's code or a problem on the line",
+  "קליקים על יצירת קשר באתר — 7 ימים": "Contact clicks on the website — 7 days",
+  "בסוגריים: השבוע הקודם": "in brackets: the week before",
+  "שלחו לנו גם ב-WhatsApp": "Message us on WhatsApp too",
 };
