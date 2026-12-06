@@ -133,3 +133,4 @@ pgvector embeddings · Supabase auth · Cloudinary attachments on lead · quote 
 - **API:** `/api/desk` · `/api/desk/ask` (owner) · `/api/desk/sign` · `/api/desk/prospects` (+ `/draft`) · cron `/api/cron/desk-mail` 06:30 UTC Sun–Fri.
 - **Env:** `DESK_MAIL_TO` = Federica's private e-mail (daily mail is silent until set). Eleonora = e-mail only (eleonora.pravato@silitex.it, cc Avshi).
 - **Rules:** partner never sees notes, customers' names on questions or Hebrew originals · no source = "not found", a person answers.
+- **v1.30.1 (06/12/2026):** `/desk` has direct buttons to `/offsets`, `/products`, `/ask`, `/desk/knowledge` · `/desk/knowledge` = read-only list of the website knowledge (kb_docs except ANSWER / view-*, `lib/desk-kb.ts`), "This is wrong / outdated" → `/api/desk/knowledge` POST → partner feedback + mail + owner task kind `desk`. NotebookLM sheets CRM 09–11 stay Avshi-only.

@@ -1,10 +1,17 @@
 "use client";
-// page.tsx (src/app/desk/page.tsx) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
+// page.tsx (src/app/desk/page.tsx) · updated 06.12.2026 17:45 (Asia/Jerusalem) — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import QCard from "@/components/desk/QCard";
 import AskAvshi from "@/components/desk/AskAvshi";
 import { isPending, type DeskQ } from "@/lib/desk-types";
+const OPEN = [
+  { href: "/offsets", icon: "🌍", t: "Global equivalents", d: "Competitor grade → Silitex equivalent, with INCI checks." },
+  { href: "/products", icon: "📕", t: "Catalogue 2026", d: "Your sector catalogues, searchable; PDFs inside." },
+  { href: "/ask", icon: "🔎", t: "Ask Silitex (AI)", d: "Answers with sources. No source = no answer." },
+  { href: "/desk/knowledge", icon: "📚", t: "Website knowledge", d: "The silitex.it texts the AI answers from. Correct what is wrong." },
+];
+const openCls = "flex items-start gap-3 rounded-xl border-2 border-slate-200 p-3 min-h-[48px] hover:border-ink-900 hover:bg-amber-50";
 export default function DeskPage() {
   const [items, setItems] = useState<DeskQ[] | null>(null); const [who, setWho] = useState(""); const [err, setErr] = useState(""); const [all, setAll] = useState(false);
   useEffect(() => { fetch("/api/desk").then((r) => r.json()).then((j) => { setItems(j.items || []); setWho(j.partner || ""); }).catch(() => setErr("The Desk could not be loaded. Please refresh.")); }, []);
@@ -30,7 +37,9 @@ export default function DeskPage() {
         <div className="flex-[1_1_280px] min-w-0 space-y-3">
           <Link href="/desk/prospects" className="block rounded-2xl border-2 border-ink-900 bg-white p-4 hover:bg-amber-50"><div className="font-bold text-lg">Prospect review →</div><div className="text-sm text-slate-600">Israeli customers Avshi would like your view on: where is Silitex strong?</div></Link>
           <AskAvshi />
-          <div className="rounded-2xl border bg-white p-4 text-sm text-slate-600"><div className="font-bold text-ink-900 mb-1">What you can open here</div>This Desk · the product catalogue · the equivalents table.<br />Not visible to you: Avshi&apos;s prices to customers and his private notes.</div>
+          <div className="rounded-2xl border bg-white p-4 text-sm text-slate-600 space-y-2"><div className="font-bold text-ink-900">What you can open here</div>
+            {OPEN.map((o) => <Link key={o.href} href={o.href} className={openCls}><span className="text-xl">{o.icon}</span><span><b className="block text-ink-900">{o.t}</b>{o.d}</span></Link>)}
+            <div>Not visible to you: Avshi&apos;s prices to customers and his private notes.</div></div>
         </div>
       </div>
     </div>
