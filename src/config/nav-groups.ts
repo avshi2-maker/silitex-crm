@@ -9,7 +9,7 @@ export const NAV_GROUPS: NavGroup[] = [
   { id: "sales", he: "לקוחות ומכירות", open: true, hrefs: ["/leads", "/projects", "/orders", "/sheet", "/sales-meetings", "/pipeline", "/potential", "/scan", "/logistics", "/satisfaction", "/mydesk", "/desk", "/federica"] },
   { id: "hunt", he: "איתור לקוחות חדשים", open: true, hrefs: ["/leads/prompt", "/radar", "/sniper", "/market", "/matrix", "/competitors"] },
   { id: "know", he: "מוצרים וידע", open: false, hrefs: ["/products", "/pricelist", "/offsets", "/nusil", "/ask", "/formulations", "/faq", "/kb"] },
-  { id: "silitex", he: "Silitex — שותפות", open: false, hrefs: ["/roadmap", "/partners", "/partner", "/pitch", "/market/gaps", "/team"] },
+  { id: "silitex", he: "Silitex — שותפות", open: false, hrefs: ["/roadmap", "/partners", "/partner", "/pitch", "/team"] },
   { id: "promo", he: "קידום ודוחות", open: false, hrefs: ["/promo", "/visibility", "/campaign", "/social", "/studio", "/he", "/partner/preview", "/mobile"] },
 ];
 export const NAV_OPEN_KEY = "silitex-nav-open";
