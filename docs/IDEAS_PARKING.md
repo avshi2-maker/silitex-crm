@@ -74,3 +74,18 @@ Mock-up (Design canvas, 3 boards: inbox · routing rules · flow): https://claud
 
 ## 🅿️ Industrial epoxy mini-CRM — build NEXT WEEK (from 02/11/2026)
 Basic: leads, contacts, site visit (m², substrate, photos), quote, status, tasks. Same stack as other CRMs; ingest endpoint ready for the WhatsApp Hub. Current epoxy work stays as-is until then.
+
+## 🅿️ www.sapirim.com — leads plan, open items — PARKED 06/12/2026
+Audit 06/12/2026: site works, but only 7 Google clicks from Israel in 28 days (average position 13). Done the same day: contact bar, short form, click counter, pitch box, industry landing pages, cosmetics text, Silitex range + technologies (v1.27.0 → v1.29.0). Avshi needs a few days to prepare texts.
+**Waiting for Avshi (texts / decisions):**
+1. Landing text for the other 10 industries, same shape as cosmetics (intro · 2–3 areas · benefits · what you get from Sapirim). Order: A–Z after cosmetics.
+2. Cosmetics, automotive, detergents: Silitex's English site has no page for them — ask Federica for a short text or product list.
+3. Google Ads, Israel only, Hebrew keywords — budget decision. Only fast source of Israeli traffic.
+4. Hebrew problem pages (e.g. "נוגד קצף לשפכים", "תחליף ל-DOWSIL") — need real technical text per page.
+**Claude, when resumed:**
+- Cosmetics text in Russian + Italian (now shows English).
+- Shrink the phone header (menu + clock + version take a third of the first screen).
+- llms.txt + home meta description: add the pitch, the technologies page and the industry landing pages.
+- Open all 228 Silitex product links once (14 checked) and remove dead ones.
+- Weekly Google report (parked 21/10) is now due: Search Console has 6 weeks of data.
+**Baseline to compare against (06/12/2026):** Israel 7 clicks · 518 impressions · position 13.0 (28 days) · AI check 12/2026: ChatGPT cited sapirim.com in 3 of 12 questions, Claude 0 of 12.
