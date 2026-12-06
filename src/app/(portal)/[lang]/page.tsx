@@ -1,4 +1,4 @@
-// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
+// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 meta description carries the supply pitch · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
 import Link from "next/link";
 import type { Metadata } from "next";
 import PortalPage from "@/portal/components/PortalPage";
@@ -10,8 +10,9 @@ import { pt } from "@/portal/i18n";
 import { meta } from "@/portal/seo";
 import { P_INDUSTRIES, P_FAMILIES, P_PRODUCTS, industriesFor } from "@/portal/data";
 import SupplyPitch from "@/portal/components/SupplyPitch";
+import { PITCH } from "@/portal/pitch";
 import type { PLang } from "@/portal/config";
-export async function generateMetadata({ params }: { params: Promise<{ lang: PLang }> }): Promise<Metadata> { const { lang } = await params; return meta(lang, "", pt(lang, "brand"), pt(lang, "tagline")); }
+export async function generateMetadata({ params }: { params: Promise<{ lang: PLang }> }): Promise<Metadata> { const { lang } = await params; return meta(lang, "", pt(lang, "brand"), pt(lang, "tagline") + " " + PITCH[lang].title + "."); }
 export default async function Home({ params }: { params: Promise<{ lang: PLang }> }) {
   const { lang } = await params; const t = (k: string) => pt(lang, k); const b = "/" + lang;
   return (

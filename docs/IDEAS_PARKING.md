@@ -89,3 +89,5 @@ Audit 06/12/2026: site works, but only 7 Google clicks from Israel in 28 days (a
 - Open all 228 Silitex product links once (14 checked) and remove dead ones.
 - Weekly Google report (parked 21/10) is now due: Search Console has 6 weeks of data.
 **Baseline to compare against (06/12/2026):** Israel 7 clicks · 518 impressions · position 13.0 (28 days) · AI check 12/2026: ChatGPT cited sapirim.com in 3 of 12 questions, Claude 0 of 12.
+
+**Update 06/12/2026 12:35 — task 8 DONE before the break:** llms.txt, home meta description and Organization data carry the pitch, industry landing pages and technologies (silitex-crm v1.29.1).
