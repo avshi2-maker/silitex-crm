@@ -6,7 +6,7 @@
 export type NavGroup = { id: string; he: string; open: boolean; hrefs: string[] };
 export const NAV_GROUPS: NavGroup[] = [
   { id: "daily", he: "שגרה יומית", open: true, hrefs: ["/agent", "/guardian", "/today", "/insight", "/schedule", "/brief", "/hub", "/visits", "/capture", "/field"] },
-  { id: "sales", he: "לקוחות ומכירות", open: true, hrefs: ["/leads", "/projects", "/orders", "/sheet", "/sales-meetings", "/pipeline", "/potential", "/scan", "/logistics", "/satisfaction", "/mydesk", "/desk", "/federica"] },
+  { id: "sales", he: "לקוחות ומכירות", open: true, hrefs: ["/leads", "/projects", "/orders", "/sheet", "/sales-meetings", "/pipeline", "/potential", "/scan", "/logistics", "/satisfaction", "/mydesk", "/desk"] },
   { id: "hunt", he: "איתור לקוחות חדשים", open: true, hrefs: ["/leads/prompt", "/radar", "/sniper", "/market", "/matrix", "/competitors"] },
   { id: "know", he: "מוצרים וידע", open: false, hrefs: ["/products", "/pricelist", "/offsets", "/nusil", "/ask", "/formulations", "/faq", "/kb"] },
   { id: "silitex", he: "Silitex — שותפות", open: false, hrefs: ["/roadmap", "/partners", "/partner", "/pitch", "/team"] },

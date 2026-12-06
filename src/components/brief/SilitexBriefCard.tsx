@@ -1,5 +1,5 @@
 "use client";
-// SilitexBriefCard.tsx (src/components/brief/SilitexBriefCard.tsx) · created 23.10.2026 08:45 (Asia/Jerusalem) — 🇮🇹 SILITEX AGENDA for the 📞 quick brief: Federica / Eleonora call → who (tap to call / WhatsApp / mail), what THEY owe us (open register questions, oldest + blockers first), their Teams action items, what WE owe them, recently answered, our news of the last 7 days, ✨ English call-prep (meter + export bar). Live from /api/silitex-brief + the CRM store.
+// SilitexBriefCard.tsx (src/components/brief/SilitexBriefCard.tsx) · updated 06.12.2026 18:25 (Asia/Jerusalem) — v1.31.0 link → /mydesk (Silitex Desk replaces the weekly report page) · created 23.10.2026 08:45 (Asia/Jerusalem) — 🇮🇹 SILITEX AGENDA for the 📞 quick brief: Federica / Eleonora call → who (tap to call / WhatsApp / mail), what THEY owe us (open register questions, oldest + blockers first), their Teams action items, what WE owe them, recently answered, our news of the last 7 days, ✨ English call-prep (meter + export bar). Live from /api/silitex-brief + the CRM store.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { useStore } from "@/lib/store";
@@ -48,7 +48,7 @@ export default function SilitexBriefCard({ store, who, onBack, onClose }: { stor
       <div className="flex flex-wrap items-start gap-2">
         <button className={btnGhost} onClick={onBack}>← {tr("חזרה לחיפוש")}</button>
         <div className="flex-1 min-w-[12rem]"><div className="font-bold text-base">🇮🇹 Silitex S.r.l. — {tr("סדר יום לשיחה")}</div><div className="text-xs text-slate-500">{theyOwe.length} {tr("שאלות פתוחות אצלם")} · {weOwe.length + ourMtg.length} {tr("אצלנו")}</div></div>
-        <Link className={btnGhost} href="/federica" onClick={onClose}>📮 {tr("פנקס השאלות")} ↗</Link>
+        <Link className={btnGhost} href="/mydesk" onClick={onClose}>📮 {tr("פנקס השאלות")} ↗</Link>
       </div>
       {err && <div className="text-red-600 text-xs">{err}</div>}
       <div className={sec}>{people.map((c) => <div key={c.id} className="flex flex-wrap gap-2 items-center"><span className="font-medium">{c.name}</span><span className="text-xs text-slate-500">{c.role}</span>{(c.mobile || c.phone) && <a className="text-brand-600 underline" href={"tel:" + tel(c.mobile || c.phone)}>📱 {c.mobile || c.phone}</a>}{wa(c.mobile) && <a className="text-emerald-700 underline" href={wa(c.mobile)} target="_blank" rel="noreferrer">WhatsApp</a>}{c.email && <a className="text-brand-600 underline" href={"mailto:" + c.email}>{c.email}</a>}</div>)}</div>
