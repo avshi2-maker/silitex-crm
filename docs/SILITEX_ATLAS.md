@@ -114,3 +114,9 @@ pgvector embeddings · Supabase auth · Cloudinary attachments on lead · quote 
 - **Contact bar** on every portal page: `src/portal/components/ContactBar.tsx` (phone bottom bar / desktop corner) + `ContactButtons.tsx` (first screen + bottom box). Links + labels: `src/portal/contact.ts`.
 - **Click counter**: `src/portal/track.ts` → GA4 (`contact_click`, `generate_lead`) + `POST /api/portal/click` → table `portal_clicks` (no IP). `/leads` shows `ClicksCard` (7 days vs week before).
 - **/request** = short form (company, name, mobile, e-mail, one free-text box); `/request` + `/survey` render bare (no CRM footer).
+
+## v1.28.0 · 06/12/2026 — selling pitch + industry landing pages
+- **Pitch** (any quantity · any pack · mixed delivery · no minimum order): texts `src/portal/pitch.ts`, box `src/portal/components/SupplyPitch.tsx` — home page + every `/[lang]/industries/[key]`.
+- **Industry pages = landing pages**: heading "<industry> — industrial silicones", contact buttons (click place `industry-<key>`), pitch, product count.
+- **Order**: `industriesFor(lang)` in `src/portal/data.ts` — cosmetics first, rest A–Z in the page language.
+- **Hub**: `portal_clicks` has policy `hub_read` → Sapirim Hub My day line 🌐 (Hub v0.48.0).

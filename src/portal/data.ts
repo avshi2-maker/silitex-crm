@@ -1,4 +1,4 @@
-// data.ts (src/portal/data.ts) · updated 20.10.2026 19:05 (Asia/Jerusalem) — no food-grade product pages (CPL 250 FOOD) · 20.10.2026 17:55 (Asia/Jerusalem) — + Italian industry names · 16:30 — + /complementary /flooring · 13:50 — + /group /ai in sitemap · 18.10.2026 17:50 — PUBLIC PORTAL data, built from the same files as the CRM (catalogue 2026, offsets table, FAQ, industry lines). Public-safe: no customer records, no owner strategy, no Israel market pitch, no food sector (on hold).
+// data.ts (src/portal/data.ts) · updated 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 industriesFor(lang): cosmetics first, the rest alphabetical in the page language · 20.10.2026 19:05 (Asia/Jerusalem) — no food-grade product pages (CPL 250 FOOD) · 20.10.2026 17:55 (Asia/Jerusalem) — + Italian industry names · 16:30 — + /complementary /flooring · 13:50 — + /group /ai in sitemap · 18.10.2026 17:50 — PUBLIC PORTAL data, built from the same files as the CRM (catalogue 2026, offsets table, FAQ, industry lines). Public-safe: no customer records, no owner strategy, no Israel market pitch, no food sector (on hold).
 import offsets from "@/data/offsets.json";
 import faq from "@/data/faq.json";
 import { CAT26, type CatRow } from "@/lib/catalog";
@@ -16,6 +16,8 @@ const IND_NAMES: Record<string, { en: string; ru: string; it: string }> = {
 };
 export type PInd = { key: string; name: Record<PLang, string> };
 export const P_INDUSTRIES: PInd[] = INDUSTRIES.filter((i) => i.key !== "food" && IND_NAMES[i.key]).map((i) => ({ key: i.key, name: { he: i.he, en: IND_NAMES[i.key].en, ru: IND_NAMES[i.key].ru, it: IND_NAMES[i.key].it } }));
+/** display order (Avshi 06/12/2026): cosmetics first, the rest alphabetical in the page language */
+export const industriesFor = (lang: PLang): PInd[] => [...P_INDUSTRIES.filter((i) => i.key === "cosm"), ...P_INDUSTRIES.filter((i) => i.key !== "cosm").sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang))];
 export const industryRows = (key: string) => industryLine(key).rows;
 export const industryQuestions = (key: string) => QUESTIONS[key] || [];
 // ── products (catalogue 2026, food sector excluded), one page per product name

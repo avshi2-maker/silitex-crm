@@ -4,7 +4,7 @@ import PortalPage from "@/portal/components/PortalPage";
 import MatchForm from "@/portal/components/MatchForm";
 import { pt } from "@/portal/i18n";
 import { meta } from "@/portal/seo";
-import { P_INDUSTRIES } from "@/portal/data";
+import { industriesFor } from "@/portal/data";
 import { MT } from "@/portal/match";
 import type { PLang } from "@/portal/config";
 export async function generateMetadata({ params }: { params: Promise<{ lang: PLang }> }): Promise<Metadata> { const { lang } = await params; return meta(lang, "/match", MT.title[lang], MT.intro[lang].slice(0, 160)); }
@@ -17,7 +17,7 @@ export default async function Match({ params }: { params: Promise<{ lang: PLang 
         <p className="text-slate-200 text-lg leading-relaxed max-w-4xl">{MT.intro[lang]}</p>
         <div className="text-amber-300 font-semibold">{MT.steps[lang]}</div>
       </div>
-      <MatchForm lang={lang} industries={P_INDUSTRIES.map((i) => ({ key: i.key, name: i.name[lang] }))} />
+      <MatchForm lang={lang} industries={industriesFor(lang).map((i) => ({ key: i.key, name: i.name[lang] }))} />
     </PortalPage>
   );
 }
