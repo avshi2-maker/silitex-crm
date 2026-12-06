@@ -1,4 +1,4 @@
-// forms.ts (src/lib/forms.ts) · updated 20.10.2026 18:40 — storeSubmission returns the row id + updateFields (automatic match run) · 18:30 — + "match" (free match report) kind · 09.10.2026 19:05 (Asia/Jerusalem) — server only
+// forms.ts (src/lib/forms.ts) · updated 06.12.2026 11:10 (Asia/Jerusalem) — v1.27.1 mail footer = www.sapirim.com; sender / recipient now from Vercel env (FORMS_FROM leads@sapirim.com → FORMS_TO avshi@sapirim.com) · 20.10.2026 18:40 — storeSubmission returns the row id + updateFields (automatic match run) · 18:30 — + "match" (free match report) kind · 09.10.2026 19:05 (Asia/Jerusalem) — server only
 // Customer forms (technical / sample / price / survey): email via Resend (RESEND_API_KEY, FORMS_TO, FORMS_FROM) + Supabase form_submissions when configured.
 import { serviceClient } from "./server-data";
 export type FormKind = "technical" | "sample" | "price" | "survey" | "match";
@@ -9,7 +9,7 @@ export function render(s: Submission): { subject: string; html: string; text: st
   const title: Record<FormKind, string> = { technical: "Technical request", sample: "Sample request", price: "Price information", survey: "Customer satisfaction survey", match: "🎁 FREE MATCH REPORT request — review in CRM → /scan" };
   const rows = [["Company", s.company], ["Name", s.name], ["Email", s.email], ["Phone", s.phone || ""], ["Product", s.product || ""], ...Object.entries(s.fields || {}).filter(([, v]) => typeof v !== "object").map(([k, v]) => [k, String(v)]), ["Message", s.message || ""]].filter(([, v]) => v);
   const text = rows.map(([k, v]) => k + ": " + v).join("\n");
-  const html = "<h2 style='font-family:Arial'>" + title[s.kind] + " — " + s.company + "</h2><table style='font-family:Arial;font-size:14px'>" + rows.map(([k, v]) => "<tr><td style='color:#666;padding:4px 12px 4px 0'>" + k + "</td><td>" + String(v).replace(/</g, "&lt;").replace(/\n/g, "<br>") + "</td></tr>").join("") + "</table><p style='color:#999;font-size:12px'>silitex.marble-art.co.il · " + new Date().toLocaleString("en-GB", { timeZone: "Asia/Jerusalem" }) + "</p>";
+  const html = "<h2 style='font-family:Arial'>" + title[s.kind] + " — " + s.company + "</h2><table style='font-family:Arial;font-size:14px'>" + rows.map(([k, v]) => "<tr><td style='color:#666;padding:4px 12px 4px 0'>" + k + "</td><td>" + String(v).replace(/</g, "&lt;").replace(/\n/g, "<br>") + "</td></tr>").join("") + "</table><p style='color:#999;font-size:12px'>www.sapirim.com · " + new Date().toLocaleString("en-GB", { timeZone: "Asia/Jerusalem" }) + "</p>";
   return { subject: "[Silitex CRM] " + title[s.kind] + " — " + s.company, html, text };
 }
 export async function sendEmail(s: Submission): Promise<{ sent: boolean; error?: string }> {
