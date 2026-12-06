@@ -120,3 +120,8 @@ pgvector embeddings · Supabase auth · Cloudinary attachments on lead · quote 
 - **Industry pages = landing pages**: heading "<industry> — industrial silicones", contact buttons (click place `industry-<key>`), pitch, product count.
 - **Order**: `industriesFor(lang)` in `src/portal/data.ts` — cosmetics first, rest A–Z in the page language.
 - **Hub**: `portal_clicks` has policy `hub_read` → Sapirim Hub My day line 🌐 (Hub v0.48.0).
+
+## v1.29.0 · 06/12/2026 — cosmetics landing + Silitex site data
+- **Cosmetics landing text** (Avshi): `src/portal/cosmetics.ts` (he + en; ru/it show en) → `CosmeticsLanding.tsx` on `/[lang]/industries/cosm`.
+- **Silitex website data**: `src/data/silitex_site.json` — parsed 06/12/2026 from www.silitex.it (11 application pages, 52 product families, 228 product links, 5 technologies; food left out). Access `src/portal/silitexSite.ts`.
+- **Shown**: `SilitexRange.tsx` on industry pages (water, paint, build, textile+leather, plastic, metal+oil&gas, paper+print, agro) · new page `/[lang]/technologies` (footer link, in sitemap).

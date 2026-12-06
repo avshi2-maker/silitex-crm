@@ -1,0 +1,2018 @@
+{
+ "_note": "Parsed 06/12/2026 from www.silitex.it (EN) — Applications + Technologies. Summaries are our own short wording; product links go to the Silitex product pages. Food sector and food-grade products left out (not handled by Sapirim now). Sanitizers page (hands & surfaces) has no product list — not included.",
+ "source": "https://www.silitex.it/en/applications",
+ "parsed": "2026-12-06",
+ "applications": [
+  {
+   "key": "water",
+   "ind": "water",
+   "title": {
+    "en": "Waste treatment",
+    "he": "טיפול במים ושפכים"
+   },
+   "url": "https://www.silitex.it/en/applications/waste-treatment-solution",
+   "summary": {
+    "en": "A selected antifoam range for the technical needs of water-treatment plants, plus custom antifoams developed by the technical service for especially persistent foam.",
+    "he": "מגוון נבחר של נוגדי קצף לצרכים הטכניים של מתקני טיפול במים, ונוגדי קצף בהתאמה אישית שפיתח השירות הטכני לקצף עיקש במיוחד."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Silicone antifoams",
+      "he": "נוגדי קצף סיליקוניים"
+     },
+     "fn": {
+      "en": "Water-based silicone emulsions that suppress and control foam in aqueous systems.",
+      "he": "אמולסיות סיליקון על בסיס מים לדיכוי ובקרת קצף במערכות מימיות."
+     },
+     "products": [
+      {
+       "name": "DYNAPAN 16 D",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-16-d"
+      },
+      {
+       "name": "DYNAPAN 16 WD",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-16-wd"
+      },
+      {
+       "name": "BERETEX 1000 AD",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-1000-ad"
+      },
+      {
+       "name": "BERETEX 1600",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-1600"
+      },
+      {
+       "name": "BERETEX 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-1000"
+      },
+      {
+       "name": "BERETEX 750",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-750"
+      },
+      {
+       "name": "BERETEX 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-500"
+      },
+      {
+       "name": "DYNAWEED 220 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynaweed-220-e"
+      },
+      {
+       "name": "DYNAWEED MS 4",
+       "url": "https://www.silitex.it/en/products/range-of-products/antifoams-for-high-temperature/dynaweed-ms-4"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone-free antifoams",
+      "he": "נוגדי קצף ללא סיליקון"
+     },
+     "fn": {
+      "en": "Hydrocarbon-based antifoams, self-emulsifying in water, for low-viscosity systems.",
+      "he": "נוגדי קצף על בסיס פחמימנים, מתחלבים עצמית במים, למערכות בצמיגות נמוכה."
+     },
+     "products": [
+      {
+       "name": "BRILAX",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax"
+      },
+      {
+       "name": "BRILAX W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax-w"
+      },
+      {
+       "name": "CPL 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-1000"
+      },
+      {
+       "name": "CPL 3000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-3000"
+      },
+      {
+       "name": "CPL 3000 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-3000-w"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Antifoams for oxidation vessels",
+      "he": "נוגדי קצף לבריכות חמצון"
+     },
+     "fn": {
+      "en": "Silicone-free or fatty-alcohol antifoams for oxidation tanks and aeration.",
+      "he": "נוגדי קצף ללא סיליקון או על בסיס כוהלים שומניים לבריכות חמצון ואוורור."
+     },
+     "products": [
+      {
+       "name": "EPROTEX 250",
+       "url": "https://www.silitex.it/en/products/range-of-products/antifoams-for-high-temperature/eprotex-250"
+      },
+      {
+       "name": "RIMAX 750",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/rimax-750"
+      },
+      {
+       "name": "RIMAX 750 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/rimax-750-w"
+      },
+      {
+       "name": "CPL 2907",
+       "url": "https://www.silitex.it/en/products/range-of-products/fatty-alcohols-based-antifoams/cpl-2907"
+      },
+      {
+       "name": "CPL 2700",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-2700"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Eco-friendly antifoams",
+      "he": "נוגדי קצף ידידותיים לסביבה"
+     },
+     "fn": {
+      "en": "Antifoams based on vegetable or natural fatty-acid raw materials, self-emulsifying in water.",
+      "he": "נוגדי קצף על בסיס חומרי גלם צמחיים או חומצות שומן טבעיות, מתחלבים עצמית במים."
+     },
+     "products": [
+      {
+       "name": "CPL 250",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-250"
+      },
+      {
+       "name": "CPL 250 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-250-w"
+      },
+      {
+       "name": "CPL 350 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-350-e"
+      },
+      {
+       "name": "CPL 350 EP",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-350-ep"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "paint",
+   "ind": "paint",
+   "title": {
+    "en": "Paint & coating",
+    "he": "צבעים וציפויים"
+   },
+   "url": "https://www.silitex.it/en/applications/paint-coating",
+   "summary": {
+    "en": "Defoamers in water-emulsion and anhydrous form, based on modified polyether silicone, hydrocarbons, mineral oil, alcohols and vegetable fatty acids, including defoamers made for glues.",
+    "he": "נוגדי קצף באמולסיה מימית ובצורה נטולת מים, על בסיס סיליקון פוליאתר מותאם, פחמימנים, שמן מינרלי, כוהלים וחומצות שומן צמחיות — כולל נוגדי קצף ייעודיים לדבקים."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Silicone polyether antifoams, 100% active",
+      "he": "נוגדי קצף סיליקון-פוליאתר, 100% פעיל"
+     },
+     "fn": {
+      "en": "Self-emulsifying defoamers and de-aerators for resins, acrylics, polyurethane dispersions and printing inks.",
+      "he": "נוגדי קצף ומוציאי אוויר מתחלבים עצמית לשרפים, אקריליים, דיספרסיות פוליאוריתן ודיו הדפסה."
+     },
+     "products": [
+      {
+       "name": "DYNAWEED MS",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-ms"
+      },
+      {
+       "name": "DYNAWEED MS 4",
+       "url": "https://www.silitex.it/en/products/range-of-products/antifoams-for-high-temperature/dynaweed-ms-4"
+      },
+      {
+       "name": "DYNAWEED 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-100"
+      },
+      {
+       "name": "DYNAWEED 200",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-200"
+      },
+      {
+       "name": "DYNAWEED 201",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-201"
+      },
+      {
+       "name": "DYNAWEED 400",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-400"
+      },
+      {
+       "name": "DYNAWEED MG",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-mg"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone polyether antifoams, water emulsion",
+      "he": "נוגדי קצף סיליקון-פוליאתר, אמולסיה מימית"
+     },
+     "fn": {
+      "en": "Prevent micro and macro foam in paints, varnishes and inks.",
+      "he": "מונעים מיקרו-קצף ומקרו-קצף בצבעים, לכות ודיו."
+     },
+     "products": [
+      {
+       "name": "DYNAWEED 120 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-120-e"
+      },
+      {
+       "name": "DYNAWEED 150 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-150-e"
+      },
+      {
+       "name": "DYNAWEED 260 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-260-e"
+      },
+      {
+       "name": "DYNAWEED 260 SE",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-260-se"
+      },
+      {
+       "name": "DYNAWEED 550 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-550-e"
+      },
+      {
+       "name": "DYNAWEED 600 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-600-e"
+      },
+      {
+       "name": "DYNAWEED 600 SE",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-600-se"
+      },
+      {
+       "name": "SILIWEED 260 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/siliweed-260-e"
+      },
+      {
+       "name": "SILIWEED 260 SE",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/siliweed-260-se"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Hydrocarbon antifoams, 100% active",
+      "he": "נוגדי קצף פחמימניים, 100% פעיל"
+     },
+     "fn": {
+      "en": "Self-emulsifying defoamers for water-based paints, enamels and glues.",
+      "he": "נוגדי קצף מתחלבים עצמית לצבעים על בסיס מים, אמיילים ודבקים."
+     },
+     "products": [
+      {
+       "name": "CHEROX 100 I",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-100-i"
+      },
+      {
+       "name": "CHEROX 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-100"
+      },
+      {
+       "name": "CHEROX 103",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-103"
+      },
+      {
+       "name": "CHEROX 200",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-200"
+      },
+      {
+       "name": "CHEROX 440",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-440"
+      },
+      {
+       "name": "CHEROX 450",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-450"
+      },
+      {
+       "name": "CHEROX 600",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-600"
+      },
+      {
+       "name": "CHEROX 611",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-611"
+      },
+      {
+       "name": "CHEROX 620",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-620"
+      },
+      {
+       "name": "CHEROX 630",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-630"
+      },
+      {
+       "name": "CHEROX 701",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-701"
+      },
+      {
+       "name": "CHEROX 703",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-703"
+      },
+      {
+       "name": "CHEROX 704",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-704"
+      },
+      {
+       "name": "CHEROX 710",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-710"
+      },
+      {
+       "name": "CHEROX 731",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cherox-731"
+      },
+      {
+       "name": "CPL 2907 CP",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-2907-cp"
+      },
+      {
+       "name": "CPL 2907 P",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-2907-p"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Hydrocarbon antifoams, water emulsion",
+      "he": "נוגדי קצף פחמימניים, אמולסיה מימית"
+     },
+     "fn": {
+      "en": "Stable defoamers for low-viscosity water-based systems.",
+      "he": "נוגדי קצף יציבים למערכות מימיות בצמיגות נמוכה."
+     },
+     "products": [
+      {
+       "name": "BRILAX",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax"
+      },
+      {
+       "name": "BRILAX W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax-w"
+      },
+      {
+       "name": "BRILAX T",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax-t"
+      },
+      {
+       "name": "BRILAX T2",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax-t2"
+      },
+      {
+       "name": "BRILAX 500 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax-500-w"
+      },
+      {
+       "name": "RIMAX 750 CO",
+       "url": "https://www.silitex.it/en/products/range-of-products/fatty-alcohols-based-antifoams/rimax-750-co"
+      },
+      {
+       "name": "RIMAX 750",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/rimax-750"
+      },
+      {
+       "name": "RIMAX 750 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/rimax-750-w"
+      },
+      {
+       "name": "EPROTEX 250",
+       "url": "https://www.silitex.it/en/products/range-of-products/antifoams-for-high-temperature/eprotex-250"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Vegetable-based antifoams",
+      "he": "נוגדי קצף על בסיס צמחי"
+     },
+     "fn": {
+      "en": "Plant-origin defoamers for water-based enamels, varnishes and inks.",
+      "he": "נוגדי קצף ממקור צמחי לאמיילים, לכות ודיו על בסיס מים."
+     },
+     "products": [
+      {
+       "name": "RIXAID 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/rixaid-100"
+      },
+      {
+       "name": "CPL 860 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-860-e"
+      },
+      {
+       "name": "CPL 800",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-800"
+      },
+      {
+       "name": "CPL 440 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-440-w"
+      },
+      {
+       "name": "CPL 350 EW",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-350-ew"
+      },
+      {
+       "name": "CPL 250",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-250"
+      },
+      {
+       "name": "CPL 250 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/vegetal-based-antifoams/cpl-250-w"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Solvent-based antifoams",
+      "he": "נוגדי קצף למערכות ממס"
+     },
+     "fn": {
+      "en": "Defoamers for acetone, perchloroethylene, white spirit and acetate systems.",
+      "he": "נוגדי קצף למערכות אצטון, פרכלורואתילן, וייט ספיריט ואצטטים."
+     },
+     "products": [
+      {
+       "name": "AS 1°",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/as-10"
+      },
+      {
+       "name": "AS 2°",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/as-20"
+      },
+      {
+       "name": "AS 3°",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/as-30"
+      },
+      {
+       "name": "AS 4°",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/as-40"
+      },
+      {
+       "name": "AS 5°",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/as-50"
+      },
+      {
+       "name": "AS 6°",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/as-60"
+      },
+      {
+       "name": "AS 9°",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/as-90"
+      },
+      {
+       "name": "DYNAWEED 101",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/dynaweed-101"
+      },
+      {
+       "name": "DYNAWOOD 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/dynawood-100"
+      },
+      {
+       "name": "DYNAWOOD 700",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-antifoams/dynawood-700"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Wetting and levelling agents",
+      "he": "חומרי הרטבה ופילוס"
+     },
+     "fn": {
+      "en": "Lower surface tension in water-based systems, with an antifoam effect.",
+      "he": "מורידים מתח פנים במערכות מימיות, עם אפקט נוגד קצף."
+     },
+     "products": [
+      {
+       "name": "TENSIOTEX 553",
+       "url": "https://www.silitex.it/en/products/range-of-products/wetting-and-levelling-additives-for-water-based-systems/tensiotex-553"
+      },
+      {
+       "name": "CPL 2904",
+       "url": "https://www.silitex.it/en/products/range-of-products/wetting-and-levelling-additives-for-water-based-systems/cpl-2904"
+      },
+      {
+       "name": "DYNAWEED 2-100",
+       "url": "https://www.silitex.it/en/products/range-of-products/wetting-and-levelling-additives-for-water-based-systems/dynaweed-2-100"
+      },
+      {
+       "name": "DYNAWEED 510",
+       "url": "https://www.silitex.it/en/products/range-of-products/wetting-and-levelling-additives-for-water-based-systems/dynaweed-510"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Water-based wax emulsions",
+      "he": "אמולסיות שעווה על בסיס מים"
+     },
+     "fn": {
+      "en": "Carnauba, beeswax, paraffin and polyethylene wax emulsions.",
+      "he": "אמולסיות שעוות קרנאובה, דונג דבורים, פרפין ופוליאתילן."
+     },
+     "products": [
+      {
+       "name": "CARNAUBEX C",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/carnaubex-c"
+      },
+      {
+       "name": "CARNAUBEX 442",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/carnaubex-442"
+      },
+      {
+       "name": "WASPER D",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/wasper-d"
+      },
+      {
+       "name": "POLYEMUL 800/38",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/polyemul-800-38"
+      },
+      {
+       "name": "IDROCER",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer"
+      },
+      {
+       "name": "IDROCER 1300",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer-1300"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone resins",
+      "he": "שרפי סיליקון"
+     },
+     "fn": {
+      "en": "Methyl-phenyl silicone resins that improve heat resistance.",
+      "he": "שרפי סיליקון מתיל-פניל לשיפור העמידות בחום."
+     },
+     "products": [
+      {
+       "name": "RESINGUM 600 S",
+       "url": "https://www.silitex.it/en/products/range-of-products/solvent-based-resins/resingum-600-s"
+      },
+      {
+       "name": "RESINGUM 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-emulsion-resins/resingum-500"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "build",
+   "ind": "build",
+   "title": {
+    "en": "Architectural chemicals",
+    "he": "כימיקלים לבנייה"
+   },
+   "url": "https://www.silitex.it/en/applications/architectural-chemicals",
+   "summary": {
+    "en": "Water-repellent, stain-resistant and special-effect agents in emulsion and powder form for companies that formulate or apply surface treatments, plus antifoams for mortar and cement and wetting agents.",
+    "he": "חומרים דוחי מים, עמידים בכתמים ובעלי אפקטים מיוחדים, באמולסיה ובאבקה, לחברות שמפרמלות או מיישמות טיפולי שטח — וגם נוגדי קצף לטיט ולמלט וחומרי הרטבה."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Water repellent for concrete mix",
+      "he": "דוחה מים לתערובת בטון"
+     },
+     "fn": {
+      "en": "Admixture that adds water repellency to mortar and concrete.",
+      "he": "מוסף שמקנה דחיית מים לטיט ולבטון."
+     },
+     "products": [
+      {
+       "name": "BRILSAR 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/brilsar-1000"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Waxes, fluids and emulsions for special results",
+      "he": "שעוות, נוזלים ואמולסיות לאפקטים מיוחדים"
+     },
+     "fn": {
+      "en": "Wax, polymer and silicone emulsions that protect, shine or restructure surfaces.",
+      "he": "אמולסיות שעווה, פולימר וסיליקון להגנה, ברק או חידוש של משטחים."
+     },
+     "products": [
+      {
+       "name": "CONSOLIDANTE PER AGUAREX",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/consolidante-per-aguarex"
+      },
+      {
+       "name": "EVERSIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil"
+      },
+      {
+       "name": "POLYEMUL 800/38",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/polyemul-800-38"
+      },
+      {
+       "name": "WASPER D",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/wasper-d"
+      },
+      {
+       "name": "CARNAUBEX",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/carnaubex"
+      },
+      {
+       "name": "IDROCER",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer"
+      },
+      {
+       "name": "IDROCER 1300",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer-1300"
+      },
+      {
+       "name": "IDROCER SH",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer-sh"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Ready-to-use water repellents for marble, granite and stone (water-based)",
+      "he": "דוחי מים מוכנים לשימוש לשיש, גרניט ואבן (בסיס מים)"
+     },
+     "fn": {
+      "en": "Water-based silicone and nano dispersions that repel water and stains.",
+      "he": "דיספרסיות סיליקון וננו על בסיס מים לדחיית מים וכתמים."
+     },
+     "products": [
+      {
+       "name": "BRILSAR 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/brilsar-100"
+      },
+      {
+       "name": "SAR BRILL",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/sar-brill"
+      },
+      {
+       "name": "BRILLER R",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/briller-r"
+      },
+      {
+       "name": "BRILMESIP PR",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/brilmesip-pr"
+      },
+      {
+       "name": "IDROREX 50",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/idrorex-50"
+      },
+      {
+       "name": "AGUAREX R",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/aguarex-r"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Ready-to-use water repellents for marble, granite and stone (solvent-based)",
+      "he": "דוחי מים מוכנים לשימוש לשיש, גרניט ואבן (בסיס ממס)"
+     },
+     "fn": {
+      "en": "Solvent-based silicone and fluorocarbon dispersions for lasting water and stain resistance.",
+      "he": "דיספרסיות סיליקון ופלואורוקרבון על בסיס ממס לעמידות ממושכת במים ובכתמים."
+     },
+     "products": [
+      {
+       "name": "SILWALL PR",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/silwall-pr"
+      },
+      {
+       "name": "REOPERG PR",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/reoperg-pr"
+      },
+      {
+       "name": "OLEOREX 50",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/oleorex-50"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Ready-to-use water repellents for wood",
+      "he": "דוחי מים מוכנים לשימוש לעץ"
+     },
+     "fn": {
+      "en": "Dispersions that repel water and strengthen wood and paper fibres.",
+      "he": "דיספרסיות שדוחות מים ומחזקות סיבי עץ ונייר."
+     },
+     "products": [
+      {
+       "name": "CARTASAR 600",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/cartasar-600"
+      },
+      {
+       "name": "CARTASAR 600 L",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/cartasar-600-l"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Water-repellent concentrates for formulators (water-based)",
+      "he": "תרכיזים דוחי מים לפורמולטורים (בסיס מים)"
+     },
+     "fn": {
+      "en": "Concentrates that the customer dilutes before use.",
+      "he": "תרכיזים שהלקוח מדלל לפני השימוש."
+     },
+     "products": [
+      {
+       "name": "BRILSAR 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/brilsar-500"
+      },
+      {
+       "name": "BRILLER",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/briller"
+      },
+      {
+       "name": "BRILMESIP 340",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/brilmesip-340"
+      },
+      {
+       "name": "IDROREX 210",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/idrorex-210"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Water-repellent concentrates for formulators (solvent-based)",
+      "he": "תרכיזים דוחי מים לפורמולטורים (בסיס ממס)"
+     },
+     "fn": {
+      "en": "Reactive siloxane and fluorocarbon concentrates.",
+      "he": "תרכיזי סילוקסן ריאקטיבי ופלואורוקרבון."
+     },
+     "products": [
+      {
+       "name": "SILWALL PRF 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/silwall-prf-100"
+      },
+      {
+       "name": "SILWALL PRF SUPER",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/silwall-prf-super"
+      },
+      {
+       "name": "OLEOREX",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/oleorex"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Water-repellent concentrate for wood",
+      "he": "תרכיז דוחה מים לעץ"
+     },
+     "fn": {
+      "en": "Reactive polymer for making wood water repellents.",
+      "he": "פולימר ריאקטיבי לייצור דוחי מים לעץ."
+     },
+     "products": [
+      {
+       "name": "CARTASAR 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/cartasar-1000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "textile",
+   "ind": "textile",
+   "title": {
+    "en": "Textile",
+    "he": "טקסטיל"
+   },
+   "url": "https://www.silitex.it/en/applications/textile",
+   "summary": {
+    "en": "A textile range covering softeners, waxes, lubricants, water repellents and antifoams for textile processing.",
+    "he": "מגוון לטקסטיל: מרככים, שעוות, חומרי סיכה, דוחי מים ונוגדי קצף לתהליכי עיבוד טקסטיל."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Reactive silicone softeners, hydrophobic effect",
+      "he": "מרככי סיליקון ריאקטיביים, אפקט הידרופובי"
+     },
+     "fn": {
+      "en": "Silicone emulsions and microemulsions that bond to the fibre for a soft, velvety feel.",
+      "he": "אמולסיות ומיקרו-אמולסיות סיליקון שנקשרות לסיב ומעניקות מגע רך וקטיפתי."
+     },
+     "products": [
+      {
+       "name": "MACROAMISIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/macroamisil"
+      },
+      {
+       "name": "MACROAMISIL SLR",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/macroamisil-slr"
+      },
+      {
+       "name": "MICROAMISIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/microamisil"
+      },
+      {
+       "name": "MICROAMISIL 41",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/microamisil-41"
+      },
+      {
+       "name": "STONIX",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/stonix"
+      },
+      {
+       "name": "STONIX 5000",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/stonix-5000"
+      },
+      {
+       "name": "STONIX 6000",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/stonix-6000"
+      },
+      {
+       "name": "BIRDYSIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/birdysil"
+      },
+      {
+       "name": "BIRDYSIL LR 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/birdysil-lr-500"
+      },
+      {
+       "name": "BIRDYSIL LR 600",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/birdysil-lr-600"
+      },
+      {
+       "name": "STENATEX C",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/stenatex-c"
+      },
+      {
+       "name": "NANOAMISIL HR",
+       "url": "https://www.silitex.it/en/products/range-of-products/nanoemulsions/nanoamisil-hr"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Reactive silicone softeners, hydrophilic effect",
+      "he": "מרככי סיליקון ריאקטיביים, אפקט הידרופילי"
+     },
+     "fn": {
+      "en": "Softeners that add softness together with water absorbency.",
+      "he": "מרככים שמוסיפים רכות יחד עם ספיגת מים."
+     },
+     "products": [
+      {
+       "name": "EVERQUAT 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/everquat-350"
+      },
+      {
+       "name": "EVERQUAT 250",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/everquat-250"
+      },
+      {
+       "name": "EVERQUAT",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/everquat"
+      },
+      {
+       "name": "AMINOQUAT 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/aminoquat-350"
+      },
+      {
+       "name": "AMINOQUAT 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/aminoquat-500"
+      },
+      {
+       "name": "AMINOQUAT 700",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/aminoquat-700"
+      },
+      {
+       "name": "AMINOQUAT 700 X",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/aminoquat-700-x"
+      },
+      {
+       "name": "SILQUAT 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/silquat-350"
+      },
+      {
+       "name": "SILQUAT 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/silquat-500"
+      },
+      {
+       "name": "SILQUAT 700 X",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/silquat-700-x"
+      },
+      {
+       "name": "IDROAMISIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/microemulsions/idroamisil"
+      },
+      {
+       "name": "NANOAMISIL LR",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/nanoamisil-lr"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone softeners without cyclosiloxanes",
+      "he": "מרככי סיליקון ללא ציקלוסילוקסנים"
+     },
+     "fn": {
+      "en": "Softeners made without cyclic silicone fluids.",
+      "he": "מרככים המיוצרים ללא נוזלי סיליקון מחזוריים."
+     },
+     "products": [
+      {
+       "name": "MACROAMISIL (E1386)",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/macroamisil-e1386"
+      },
+      {
+       "name": "MICROAMISIL (E1352)",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/microamisil-e1352"
+      },
+      {
+       "name": "IDROAMISIL 250 (E1453)",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/idroamisil-250-e1453"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Non-reactive softeners",
+      "he": "מרככים לא ריאקטיביים"
+     },
+     "fn": {
+      "en": "Silicone and vegetable-based softeners for slip, antistatic and softening effects.",
+      "he": "מרככי סיליקון ומרככים על בסיס צמחי לאפקט החלקה, אנטי-סטטי וריכוך."
+     },
+     "products": [
+      {
+       "name": "EVERSIL 60",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-60"
+      },
+      {
+       "name": "EVERSIL 45",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/eversil-45"
+      },
+      {
+       "name": "EVERSIL 3500",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-3500"
+      },
+      {
+       "name": "EVERSIL 35",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-35"
+      },
+      {
+       "name": "ANTIGAP 200",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/antigap-200"
+      },
+      {
+       "name": "ANTIGAP 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/antigap-100"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Wax and lubricant for sewing yarn",
+      "he": "שעווה וחומר סיכה לחוטי תפירה"
+     },
+     "fn": {
+      "en": "Waxes and lubricants that reduce friction during sewing.",
+      "he": "שעוות וחומרי סיכה להפחתת חיכוך בתפירה."
+     },
+     "products": [
+      {
+       "name": "POLYEMUL 800/38",
+       "url": "https://www.silitex.it/en/products/range-of-products/wax-and-lubricant-for-sewing-yarn/polyemul-800-38"
+      },
+      {
+       "name": "LUBROFIL 4500",
+       "url": "https://www.silitex.it/en/products/range-of-products/wax-and-lubricant-for-sewing-yarn/lubrofil-4500"
+      },
+      {
+       "name": "IDROCER",
+       "url": "https://www.silitex.it/en/products/range-of-products/wax-and-lubricant-for-sewing-yarn/idrocer"
+      },
+      {
+       "name": "IDROCER 1300",
+       "url": "https://www.silitex.it/en/products/range-of-products/wax-and-lubricant-for-sewing-yarn/idrocer-1300"
+      },
+      {
+       "name": "IDROCER SH",
+       "url": "https://www.silitex.it/en/products/range-of-products/wax-and-lubricant-for-sewing-yarn/idrocer-sh"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Water-repellent and anti-stain agents",
+      "he": "דוחי מים ונוגדי כתמים"
+     },
+     "fn": {
+      "en": "Finishes that repel water and resist stains.",
+      "he": "אשפרות לדחיית מים ועמידות בכתמים."
+     },
+     "products": [
+      {
+       "name": "TERATEX 210",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/teratex-210"
+      },
+      {
+       "name": "AMINOVER PES",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/aminover-pes"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Antifoams",
+      "he": "נוגדי קצף"
+     },
+     "fn": {
+      "en": "Silicone, silicone-polyether and silicone-free foam control for water-based and high-temperature processes.",
+      "he": "בקרת קצף סיליקונית, סיליקון-פוליאתר וללא סיליקון לתהליכים מימיים ולטמפרטורה גבוהה."
+     },
+     "products": [
+      {
+       "name": "DYNAPAN 300",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-300"
+      },
+      {
+       "name": "DYNAPAN 301",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-301"
+      },
+      {
+       "name": "DYNAPAN 16 D",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-16-d"
+      },
+      {
+       "name": "DYNAWEED 200 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynaweed-200-e"
+      },
+      {
+       "name": "DYNAWEED 260 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/antifoams-for-high-temperature/dynaweed-260-e"
+      },
+      {
+       "name": "BRILAX",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax"
+      },
+      {
+       "name": "SUREVAT EXTRA",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/surevat-extra"
+      },
+      {
+       "name": "SUREVAT 150 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/antifoams-for-high-temperature/surevat-150-w"
+      },
+      {
+       "name": "SUREVAT 160 W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/surevat-160-w"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "leather",
+   "ind": "textile",
+   "title": {
+    "en": "Leather finishing & tanneries",
+    "he": "אשפרת עור ובורסקאות"
+   },
+   "url": "https://www.silitex.it/en/applications/leather-finishing-tanneries",
+   "summary": {
+    "en": "Leather-finishing and tannery chemicals: silicone and silicone-free antifoams, wax emulsions, wetting agents and levelling and finishing additives.",
+    "he": "כימיקלים לאשפרת עור ולבורסקאות: נוגדי קצף סיליקוניים וללא סיליקון, אמולסיות שעווה, חומרי הרטבה ותוספי פילוס וגימור."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Silicone antifoams",
+      "he": "נוגדי קצף סיליקוניים"
+     },
+     "fn": {
+      "en": "Silicone emulsions that suppress and prevent foam in tanneries, spray booths and water treatment.",
+      "he": "אמולסיות סיליקון לדיכוי ומניעת קצף בבורסקאות, בתאי ריסוס ובטיפול במים."
+     },
+     "products": [
+      {
+       "name": "BERETEX 1600",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-1600"
+      },
+      {
+       "name": "DYNAPAN 16 D",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-16-d"
+      },
+      {
+       "name": "BERETEX 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-1000"
+      },
+      {
+       "name": "BERETEX 750",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-750"
+      },
+      {
+       "name": "BERETEX 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-500"
+      },
+      {
+       "name": "BERETEX 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/beretex-350"
+      },
+      {
+       "name": "DYNAPAN 301",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-301"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone finishing for leather",
+      "he": "גימור סיליקוני לעור"
+     },
+     "fn": {
+      "en": "Silicone emulsions and microemulsions that soften leather and give a smooth feel.",
+      "he": "אמולסיות ומיקרו-אמולסיות סיליקון לריכוך העור ולמגע חלק."
+     },
+     "products": [
+      {
+       "name": "EVERSIL 35",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-35"
+      },
+      {
+       "name": "EVERSIL 60",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-60"
+      },
+      {
+       "name": "EVERSIL 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-350"
+      },
+      {
+       "name": "EVERSIL 3500",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-3500"
+      },
+      {
+       "name": "MACROAMISIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/macroamisil"
+      },
+      {
+       "name": "MACROAMISIL SLR",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/macroamisil-slr"
+      },
+      {
+       "name": "MICROAMISIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/microemulsions/microamisil"
+      },
+      {
+       "name": "STONIX",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/stonix"
+      },
+      {
+       "name": "AMISIL 120",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-finishing-for-leather/amisil-120"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Wax emulsions",
+      "he": "אמולסיות שעווה"
+     },
+     "fn": {
+      "en": "Water-based paraffin, polyethylene, carnauba and beeswax emulsions for finishing.",
+      "he": "אמולסיות פרפין, פוליאתילן, קרנאובה ודונג דבורים על בסיס מים לגימור."
+     },
+     "products": [
+      {
+       "name": "POLYEMUL 800/38",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/polyemul-800-38"
+      },
+      {
+       "name": "IDROCER",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer"
+      },
+      {
+       "name": "IDROCER 1300",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer-1300"
+      },
+      {
+       "name": "IDROCER SH",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/idrocer-sh"
+      },
+      {
+       "name": "CARNAUBEX 442",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/carnaubex-442"
+      },
+      {
+       "name": "CARNAUBEX C",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/carnaubex-c"
+      },
+      {
+       "name": "WASPER D",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-based-wax-emulsions/wasper-d"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Water-repellent and anti-stain products",
+      "he": "דוחי מים ונוגדי כתמים"
+     },
+     "fn": {
+      "en": "Water- and oil-repellent agents, including silicone and fluorocarbon chemistries.",
+      "he": "חומרים דוחי מים ושמן, כולל כימיות סיליקון ופלואורוקרבון."
+     },
+     "products": [
+      {
+       "name": "PELSAR 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/pelsar-1000"
+      },
+      {
+       "name": "PELSAR 1001",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/pelsar-1001"
+      },
+      {
+       "name": "PELREX 300",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/pelrex-300"
+      },
+      {
+       "name": "IDROOLEOREPELLENTE 210",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/idrooleorepellente-210"
+      },
+      {
+       "name": "OLEOREX",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/oleorex"
+      },
+      {
+       "name": "H 180",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/h-180"
+      },
+      {
+       "name": "H 160",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/h-160"
+      },
+      {
+       "name": "SILICONE FLUIDS (PDMS)",
+       "url": "https://www.silitex.it/en/products/range-of-products/water-repellent-and-stain-resistant-agents/silicone-fluids-pdms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "plastic",
+   "ind": "plastic",
+   "title": {
+    "en": "Rubber and plastic",
+    "he": "גומי ופלסטיק"
+   },
+   "url": "https://www.silitex.it/en/applications/rubber-and-plastic",
+   "summary": {
+    "en": "Release agents in water-based or solvent form and 100% active fluids; the emulsions stay stable when diluted and are protected against bacteria.",
+    "he": "חומרי שחרור מתבניות על בסיס מים או ממס ונוזלים 100% פעילים; האמולסיות נשארות יציבות בדילול ומוגנות מפני חיידקים."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Release, slip and polish — water emulsions",
+      "he": "שחרור, החלקה והברקה — אמולסיות מימיות"
+     },
+     "fn": {
+      "en": "Water-based silicone emulsions that release moulds and lubricate parts.",
+      "he": "אמולסיות סיליקון על בסיס מים לשחרור מתבניות ולסיכוך חלקים."
+     },
+     "products": [
+      {
+       "name": "EVERSIL 35",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-35"
+      },
+      {
+       "name": "ALISIL 35%",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/alisil-35"
+      },
+      {
+       "name": "EVERSIL 60",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-60"
+      },
+      {
+       "name": "EVERSIL 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-350"
+      },
+      {
+       "name": "EVERSIL 3500",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-3500"
+      },
+      {
+       "name": "REOGUM 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/reogum-500"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Paintable silicone",
+      "he": "סיליקון הניתן לצביעה"
+     },
+     "fn": {
+      "en": "Silicone emulsion and fluid that can be painted over after treatment.",
+      "he": "אמולסיה ונוזל סיליקון שאפשר לצבוע מעליהם לאחר הטיפול."
+     },
+     "products": [
+      {
+       "name": "EVALAR 55",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/evalar-55"
+      },
+      {
+       "name": "EVALAR 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/evalar-1000"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone-free, paintable",
+      "he": "ללא סיליקון, ניתן לצביעה"
+     },
+     "fn": {
+      "en": "Water-based silicone-free emulsions that allow painting, screen printing and bonding.",
+      "he": "אמולסיות ללא סיליקון על בסיס מים המאפשרות צביעה, הדפסת משי והדבקה."
+     },
+     "products": [
+      {
+       "name": "PROMET 400",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/promet-400"
+      },
+      {
+       "name": "DISTAC",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/distac"
+      },
+      {
+       "name": "DISTAC 200",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/distac-200"
+      },
+      {
+       "name": "PROMET 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/non-silicone-fluids/promet-1000"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone fluids",
+      "he": "נוזלי סיליקון"
+     },
+     "fn": {
+      "en": "Pure silicone fluids in several viscosities for release and slip.",
+      "he": "נוזלי סיליקון טהורים במגוון צמיגויות לשחרור ולהחלקה."
+     },
+     "products": [
+      {
+       "name": "FLUIDO DI SILICONE 50",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-50"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-100"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-350"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 500",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-500"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 750",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-750"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-1000"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 5000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-5000"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 12500",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-12500"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "metal",
+   "ind": "metal",
+   "title": {
+    "en": "Metalworking",
+    "he": "עיבוד מתכת"
+   },
+   "url": "https://www.silitex.it/en/applications/metalworking",
+   "summary": {
+    "en": "Antifoams for phosphate degreasing and paint booths that stay effective across a wide range of pH and foaming conditions, and silicone water emulsions for release and lubrication.",
+    "he": "נוגדי קצף להסרת שומנים בפוספט ולתאי צבע, יעילים בטווח רחב של pH ותנאי קצף, ואמולסיות סיליקון מימיות לשחרור ולסיכוך."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Silicone-free antifoams",
+      "he": "נוגדי קצף ללא סיליקון"
+     },
+     "fn": {
+      "en": "Foam control in paint booths, phosphate degreasing plants and water-based enamels.",
+      "he": "בקרת קצף בתאי צבע, במתקני הסרת שומנים בפוספט ובאמיילים על בסיס מים."
+     },
+     "products": [
+      {
+       "name": "BRILAX W",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/brilax-w"
+      },
+      {
+       "name": "SUREVAT EXTRA",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/surevat-extra"
+      },
+      {
+       "name": "SUREVAT 679",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/surevat-679"
+      },
+      {
+       "name": "SUREVAT 857",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/surevat-857"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Silicone-based antifoams",
+      "he": "נוגדי קצף על בסיס סיליקון"
+     },
+     "fn": {
+      "en": "Water-based defoamers, some with levelling or de-aeration, for paints and varnishes.",
+      "he": "נוגדי קצף על בסיס מים, חלקם עם פילוס או הוצאת אוויר, לצבעים וללכות."
+     },
+     "products": [
+      {
+       "name": "DYNAWEED 260 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/antifoams-for-high-temperature/dynaweed-260-e"
+      },
+      {
+       "name": "DYNAKOS 130 E",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynakos-130-e"
+      },
+      {
+       "name": "DYNAKOS 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynakos-1000"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Lubricants, slip and release agents (water emulsions)",
+      "he": "חומרי סיכה, החלקה ושחרור (אמולסיות מימיות)"
+     },
+     "fn": {
+      "en": "Silicone or silicone-free emulsions for lubrication, release or surface preparation before painting.",
+      "he": "אמולסיות סיליקון או ללא סיליקון לסיכוך, שחרור או הכנת משטח לפני צביעה."
+     },
+     "products": [
+      {
+       "name": "EVERSIL 35",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-35"
+      },
+      {
+       "name": "EVERSIL 60",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-60"
+      },
+      {
+       "name": "EVALAR 55",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/evalar-55"
+      },
+      {
+       "name": "EVALAR 55 HP",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/evalar-55-hp"
+      },
+      {
+       "name": "EVALAR 55 HT",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/evalar-55-ht"
+      },
+      {
+       "name": "PROMET 400",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/promet-400"
+      },
+      {
+       "name": "DISTAC",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/distac"
+      },
+      {
+       "name": "DISTAC 200",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/distac-200"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Anhydrous silicone fluids",
+      "he": "נוזלי סיליקון נטולי מים"
+     },
+     "fn": {
+      "en": "Pure silicone fluids from 5 to 2,000,000 cSt.",
+      "he": "נוזלי סיליקון טהורים מ-5 עד 2,000,000 cSt."
+     },
+     "products": [
+      {
+       "name": "FLUIDO DI SILICONE 50",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-50"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-100"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-350"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-1000"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 12500",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-12500"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "oilgas",
+   "ind": "metal",
+   "title": {
+    "en": "Oil & gas",
+    "he": "נפט וגז"
+   },
+   "url": "https://www.silitex.it/en/applications/idrocarburi-oil-gas",
+   "summary": {
+    "en": "Chemicals and treatment solutions for oil and gas drilling, production, storage and transport, where produced water causes foaming, emulsions, corrosion and bacterial growth.",
+    "he": "כימיקלים ופתרונות טיפול לקידוח, הפקה, אחסון והובלה של נפט וגז — שם המים המופקים גורמים לקצף, אמולסיות, קורוזיה וצמיחת חיידקים."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Antifoams",
+      "he": "נוגדי קצף"
+     },
+     "fn": {
+      "en": "Silicone-based agents that suppress foam.",
+      "he": "חומרים על בסיס סיליקון לדיכוי קצף."
+     },
+     "products": [
+      {
+       "name": "STHOR 5100",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/sthor-5100"
+      },
+      {
+       "name": "STHOR 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/sthor-1000"
+      },
+      {
+       "name": "DYNAPAN 30 D",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-30-d"
+      },
+      {
+       "name": "DYNAPAN 16 D",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-16-d"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "De-emulsifiers",
+      "he": "שוברי אמולסיה"
+     },
+     "fn": {
+      "en": "Agents that break oil-water emulsions.",
+      "he": "חומרים לשבירת אמולסיות שמן-מים."
+     },
+     "products": [
+      {
+       "name": "BLACK OIL 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/de-emulsifier-agents/black-oil-100"
+      },
+      {
+       "name": "BLACK OIL 1R",
+       "url": "https://www.silitex.it/en/products/range-of-products/de-emulsifier-agents/black-oil-1r"
+      },
+      {
+       "name": "BLACK OIL 1RPH",
+       "url": "https://www.silitex.it/en/products/range-of-products/de-emulsifier-agents/black-oil-1rph"
+      },
+      {
+       "name": "BLACK OIL 16",
+       "url": "https://www.silitex.it/en/products/range-of-products/de-emulsifier-agents/black-oil-16"
+      },
+      {
+       "name": "BLACK OIL 29",
+       "url": "https://www.silitex.it/en/products/range-of-products/de-emulsifier-agents/black-oil-29"
+      },
+      {
+       "name": "BLACK OIL 59",
+       "url": "https://www.silitex.it/en/products/range-of-products/de-emulsifier-agents/black-oil-59"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "paper",
+   "ind": "paper",
+   "title": {
+    "en": "Paper, plastic and recycling",
+    "he": "נייר, פלסטיק ומיחזור"
+   },
+   "url": "https://www.silitex.it/en/applications/paper-plastic-and-recycling",
+   "summary": {
+    "en": "Silicone and silicone-free antifoams and softeners for the paper industry, and antifoams designed for the pH and temperature conditions of plastic washing.",
+    "he": "נוגדי קצף ומרככים, סיליקוניים וללא סיליקון, לתעשיית הנייר — ונוגדי קצף המותאמים לתנאי ה-pH והטמפרטורה של שטיפת פלסטיק."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Antifoams for paper plants (water emulsion)",
+      "he": "נוגדי קצף למפעלי נייר (אמולסיה מימית)"
+     },
+     "fn": {
+      "en": "Water-based antifoams for paper production.",
+      "he": "נוגדי קצף על בסיס מים לייצור נייר."
+     },
+     "products": [
+      {
+       "name": "CPL 280 CP",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-280-cp"
+      },
+      {
+       "name": "CPL 220 CP",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-220-cp"
+      },
+      {
+       "name": "CPL 150 CP",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-150-cp"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Antifoams, 100% active",
+      "he": "נוגדי קצף, 100% פעיל"
+     },
+     "fn": {
+      "en": "Undiluted antifoams that self-emulsify in water.",
+      "he": "נוגדי קצף לא מדוללים המתחלבים עצמית במים."
+     },
+     "products": [
+      {
+       "name": "CPL 2800",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-2800"
+      },
+      {
+       "name": "CPL 2907 CP",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-free-antifoams-and-deaerating-agents/cpl-2907-cp"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Softeners for tissue paper",
+      "he": "מרככים לנייר טישו"
+     },
+     "fn": {
+      "en": "Softening agents that improve the feel of tissue and paper fibres.",
+      "he": "חומרי ריכוך לשיפור המגע של טישו וסיבי נייר."
+     },
+     "products": [
+      {
+       "name": "VOLUMEX",
+       "url": "https://www.silitex.it/en/products/range-of-products/nanoemulsions/volumex"
+      },
+      {
+       "name": "VOLUSOFT",
+       "url": "https://www.silitex.it/en/products/range-of-products/nanoemulsions/volusoft"
+      },
+      {
+       "name": "ANTIGAP",
+       "url": "https://www.silitex.it/en/products/range-of-products/cationic-softeners/antigap"
+      },
+      {
+       "name": "EVERSIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-based-softeners/eversil"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Water repellents for paper and cardboard",
+      "he": "דוחי מים לנייר ולקרטון"
+     },
+     "fn": {
+      "en": "Waxes and emulsions that make paper and board water-resistant.",
+      "he": "שעוות ואמולסיות להקניית עמידות במים לנייר ולקרטון."
+     },
+     "products": [
+      {
+       "name": "EVERSIL 35",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/eversil-35"
+      },
+      {
+       "name": "ALISIL 35%",
+       "url": "https://www.silitex.it/en/products/range-of-products/emulsions/alisil-35"
+      },
+      {
+       "name": "IDROCER 1300",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-finishing-for-leather/idrocer-1300"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Lubricants, slip and antistatic agents",
+      "he": "חומרי סיכה, החלקה ואנטי-סטטיים"
+     },
+     "fn": {
+      "en": "Agents that reduce friction, add slip and dissipate static.",
+      "he": "חומרים להפחתת חיכוך, להחלקה ולפירוק מטען סטטי."
+     },
+     "products": [
+      {
+       "name": "EVERSIL 35",
+       "url": "https://www.silitex.it/en/products/range-of-products/lubricants-sliding-antistatics/eversil-35"
+      },
+      {
+       "name": "LUBROWHITE",
+       "url": "https://www.silitex.it/en/products/range-of-products/lubricants-sliding-antistatics/lubrowhite"
+      },
+      {
+       "name": "SILICONE FLUID 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-raw-materials/silicone-fluid-100"
+      },
+      {
+       "name": "SILICONE FLUID 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-raw-materials/silicone-fluid-350"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "print",
+   "ind": "paper",
+   "title": {
+    "en": "Print",
+    "he": "דפוס"
+   },
+   "url": "https://www.silitex.it/en/applications/print",
+   "summary": {
+    "en": "Silicone emulsions for the graphic industry that stay stable and uniform and resist bacteria; used undiluted or mixed with water.",
+    "he": "אמולסיות סיליקון לתעשיית הדפוס, יציבות ואחידות ועמידות בפני חיידקים; לשימוש ללא דילול או במהילה במים."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Antistatics for offset (water emulsion)",
+      "he": "אנטי-סטטיים לאופסט (אמולסיה מימית)"
+     },
+     "fn": {
+      "en": "Silicone or silicone/wax emulsions that reduce static on offset presses.",
+      "he": "אמולסיות סיליקון או סיליקון/שעווה להפחתת חשמל סטטי במכונות אופסט."
+     },
+     "products": [
+      {
+       "name": "EVERSIL 35",
+       "url": "https://www.silitex.it/en/products/range-of-products/antistatic-additives-for-offset/eversil-35"
+      },
+      {
+       "name": "BENSIL 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/antistatic-additives-for-offset/bensil-350"
+      },
+      {
+       "name": "EVERSIL 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/antistatic-additives-for-offset/eversil-350"
+      },
+      {
+       "name": "CERASIL",
+       "url": "https://www.silitex.it/en/products/range-of-products/antistatic-additives-for-offset/cerasil"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Antistatic anhydrous fluids",
+      "he": "נוזלים אנטי-סטטיים נטולי מים"
+     },
+     "fn": {
+      "en": "Pure silicone fluids at several viscosities.",
+      "he": "נוזלי סיליקון טהורים במגוון צמיגויות."
+     },
+     "products": [
+      {
+       "name": "FLUIDO DI SILICONE 5",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-5"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 10",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-10"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 20",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-20"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 30",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-30"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 50",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-50"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 70",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-70"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 100",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-100"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 200",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-200"
+      },
+      {
+       "name": "FLUIDO DI SILICONE 350",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-linear-fluids/fluido-di-silicone-350"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "agro",
+   "ind": "agro",
+   "title": {
+    "en": "Agriculture",
+    "he": "חקלאות"
+   },
+   "url": "https://www.silitex.it/en/applications/agricolture",
+   "summary": {
+    "en": "Defoamers and wetting products for agricultural formulations that work at low dosage.",
+    "he": "נוגדי קצף וחומרי הרטבה לפורמולציות חקלאיות, יעילים במינון נמוך."
+   },
+   "families": [
+    {
+     "name": {
+      "en": "Antifoams for agricultural formulations",
+      "he": "נוגדי קצף לפורמולציות חקלאיות"
+     },
+     "fn": {
+      "en": "Silicone antifoams in water emulsion.",
+      "he": "נוגדי קצף סיליקוניים באמולסיה מימית."
+     },
+     "products": [
+      {
+       "name": "ANTISCHIUMA 3",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/antischiuma-3"
+      },
+      {
+       "name": "DYNAPAN 30 F",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-antifoams/dynapan-30-f"
+      },
+      {
+       "name": "DYNAWEED 201",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/dynaweed-201"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Wetting and surface-tension levelling agents",
+      "he": "חומרי הרטבה ופילוס מתח פנים"
+     },
+     "fn": {
+      "en": "Silicone polyethers that improve wetting and spreading.",
+      "he": "סיליקון-פוליאתרים לשיפור ההרטבה והפיזור."
+     },
+     "products": [
+      {
+       "name": "DYNAWEED 510",
+       "url": "https://www.silitex.it/en/products/range-of-products/wetting-and-levelling-additives-for-water-based-systems/dynaweed-510"
+      },
+      {
+       "name": "DYNAWEED 2-100",
+       "url": "https://www.silitex.it/en/products/range-of-products/wetting-and-levelling-additives-for-water-based-systems/dynaweed-2-100"
+      },
+      {
+       "name": "AGRIWET",
+       "url": "https://www.silitex.it/en/products/range-of-products/wetting-and-levelling-additives-for-water-based-systems/agriwet"
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Antifoams for gas plants",
+      "he": "נוגדי קצף למתקני גז"
+     },
+     "fn": {
+      "en": "Self-emulsifying antifoams for water-based systems.",
+      "he": "נוגדי קצף מתחלבים עצמית למערכות מימיות."
+     },
+     "products": [
+      {
+       "name": "FLUGAS 1000",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/flugas-1000"
+      },
+      {
+       "name": "FLUGAS BIO",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/flugas-bio"
+      },
+      {
+       "name": "FLUGAS BIO SUPER",
+       "url": "https://www.silitex.it/en/products/range-of-products/silicone-polyether-antifoams/flugas-bio-super"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "technologies": [
+  {
+   "key": "compounds",
+   "title": {
+    "en": "Compounds",
+    "he": "קומפאונדים"
+   },
+   "url": "https://www.silitex.it/en/technologies/technologies/compounds",
+   "summary": {
+    "en": "Water-free preparations developed in Silitex's laboratories and made at its plant — the core of every Silitex product. They are used as antifoams in detergents, paints, varnishes, glues and water treatment, can be water-soluble or self-emulsifying, and some are the base for emulsions, micro-emulsions and nano-emulsions.",
+    "he": "תכשירים נטולי מים שפותחו במעבדות Silitex ומיוצרים במפעלה — הליבה של כל מוצר Silitex. הם משמשים כנוגדי קצף בדטרגנטים, צבעים, לכות, דבקים וטיפול במים, יכולים להיות מסיסים במים או מתחלבים עצמית, וחלקם בסיס לאמולסיות, מיקרו-אמולסיות וננו-אמולסיות."
+   }
+  },
+  {
+   "key": "emulsions",
+   "title": {
+    "en": "Emulsions",
+    "he": "אמולסיות"
+   },
+   "url": "https://www.silitex.it/en/technologies/technologies/emulsions",
+   "summary": {
+    "en": "A stable way to bring oils, fats and other materials that do not mix with water into water-based systems. Silitex's own equipment emulsifies silicone fluids and compounds, fatty acids, hydrocarbons, reactive silicones and perfumes, and the emulsions can be strongly diluted.",
+    "he": "דרך יציבה להכניס שמנים, שומנים וחומרים אחרים שאינם מתערבבים במים אל מערכות על בסיס מים. הציוד הייעודי של Silitex מתחלב נוזלי סיליקון וקומפאונדים, חומצות שומן, פחמימנים, סיליקונים ריאקטיביים ובשמים, ואת האמולסיות אפשר לדלל במידה רבה."
+   }
+  },
+  {
+   "key": "micro",
+   "title": {
+    "en": "Micro-emulsions",
+    "he": "מיקרו-אמולסיות"
+   },
+   "url": "https://www.silitex.it/en/technologies/technologies/micro-emulsions",
+   "summary": {
+    "en": "Ultra-fine water-based dispersions: the micelles are so small that the product is transparent and dissolves quickly in water, and even normally insoluble polymers disperse fast.",
+    "he": "דיספרסיות עדינות במיוחד על בסיס מים: המיצלות קטנות כל כך שהמוצר שקוף ונמס במהירות במים, וגם פולימרים שבדרך כלל אינם מסיסים מתפזרים מהר."
+   }
+  },
+  {
+   "key": "nano",
+   "title": {
+    "en": "Nano-emulsions",
+    "he": "ננו-אמולסיות"
+   },
+   "url": "https://www.silitex.it/en/technologies/technologies/nano-emulsions",
+   "summary": {
+    "en": "Water-based polymer dispersions whose droplets are so small that they behave almost like solutions. Silitex keeps working to make them finer in order to improve the active material they carry.",
+    "he": "דיספרסיות פולימר על בסיס מים שהטיפות בהן קטנות כל כך שהן מתנהגות כמעט כמו תמיסה. Silitex ממשיכה לעדן אותן כדי לשפר את החומר הפעיל שהן נושאות."
+   }
+  },
+  {
+   "key": "rd",
+   "title": {
+    "en": "Research & development",
+    "he": "מחקר ופיתוח"
+   },
+   "url": "https://www.silitex.it/en/technologies/research-development",
+   "summary": {
+    "en": "A modern laboratory, chemists and researchers trained in emulsions, micro-emulsions and nanotechnology, and cooperation with research centres.",
+    "he": "מעבדה מתקדמת, כימאים וחוקרים שהוכשרו באמולסיות, מיקרו-אמולסיות וננו-טכנולוגיה, ושיתוף פעולה עם מרכזי מחקר."
+   }
+  }
+ ]
+}
