@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/partner/page.tsx) · updated 15.10.2026 14:30 — + ⚡ QuickMatch — + Certifications block — + Phase 2 preview tile — + PartnerGreeting (hour-aware, Israel time + Tel Aviv weather) — + white-label footnote (tools.silitex.it) — all strings through tr() (EN/IT; HE for owner preview) — + working-session framing and follow-up date (Asia/Jerusalem) — landing for Silitex staff (partner access): what they can open, in EN/IT first. Knowledge tools only.
+// page.tsx (src/app/partner/page.tsx) · updated 06.12.2026 17:30 — v1.30.0 + 📬 Silitex Desk tile first · 15.10.2026 14:30 — + ⚡ QuickMatch — + Certifications block — + Phase 2 preview tile — + PartnerGreeting (hour-aware, Israel time + Tel Aviv weather) — + white-label footnote (tools.silitex.it) — all strings through tr() (EN/IT; HE for owner preview) — + working-session framing and follow-up date (Asia/Jerusalem) — landing for Silitex staff (partner access): what they can open, in EN/IT first. Knowledge tools only.
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui";
@@ -9,6 +9,7 @@ import PartnerGreeting from "@/components/PartnerGreeting";
 import Certifications from "@/components/Certifications";
 import QuickMatch from "@/components/QuickMatch";
 const TILES = [
+  { href: "/desk", icon: "📬", t: "Silitex Desk — questions from Avshi", d: "Avshi's questions wait here. Answer at your own pace, in English or Italian; attach a TDS or a price list. Every answer is kept, so nothing is asked twice." },
   { href: "/ask", icon: "🔎", t: "Ask Silitex (AI)", d: "Questions in English or Italian — answers with sources from your catalogues, offsets and FAQ. No source = no answer: the question goes to Avshi by email + WhatsApp, human reply within 24 h." },
   { href: "/products", icon: "📕", t: "Catalogue 2026", d: "Your five sector catalogues, searchable by name, INCI, code and application; PDFs inside." },
   { href: "/offsets", icon: "🌍", t: "Global equivalents", d: "37 product families × 25 producers (Dow, Wacker, Shin-Etsu, Momentive, Evonik…) → Silitex equivalent." },

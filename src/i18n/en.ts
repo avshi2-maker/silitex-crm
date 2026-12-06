@@ -2453,4 +2453,6 @@ export const EN: Record<string, string> = {
   "קליקים על יצירת קשר באתר — 7 ימים": "Contact clicks on the website — 7 days",
   "בסוגריים: השבוע הקודם": "in brackets: the week before",
   "שלחו לנו גם ב-WhatsApp": "Message us on WhatsApp too",
+  "דסק Silitex — לשאול את פדריקה": "Silitex Desk — ask Federica",
+  "דסק Silitex — הצד של פדריקה": "Silitex Desk — questions & answers",
 };

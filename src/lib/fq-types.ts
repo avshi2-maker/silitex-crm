@@ -1,8 +1,11 @@
-// fq-types.ts (src/lib/fq-types.ts) · created 21.10.2026 16:40 (Asia/Jerusalem) — FRIDAY REPORT TO FEDERICA: open-questions register types (client-safe) + weekly-report builder. One register, every issue Silitex must answer (and our own open items), with status, priority, who answers, first-asked date and how many Fridays it was asked — nothing gets lost between weekly reports.
+// fq-types.ts (src/lib/fq-types.ts) · updated 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 + x (Silitex Desk extras kept on the same row: new-question flag, Hebrew original, product / project link, date-stamped log, files, who answered, knowledge-base id, forward) · created 21.10.2026 16:40 (Asia/Jerusalem) — FRIDAY REPORT TO FEDERICA: open-questions register types (client-safe) + weekly-report builder. One register, every issue Silitex must answer (and our own open items), with status, priority, who answers, first-asked date and how many Fridays it was asked — nothing gets lost between weekly reports.
 export type FqStatus = "new" | "asked" | "answered" | "closed";
 export type FqPrio = "blocker" | "important" | "nice";
 export type FqParty = "silitex" | "sapirim";
-export type Fq = { id: string; q: string; cat: string; who: string; prio: FqPrio; party: FqParty; status: FqStatus; asked: string[]; answer: string; answered_at: string | null; leads: string[]; note: string; created_at: string; due: string | null };
+export type FqLog = { at: string; by: string; text: string };
+export type FqFile = { name: string; url: string };
+export type FqX = { fresh?: boolean; he?: string; ref?: { product?: string; project?: string }; log?: FqLog[]; files?: FqFile[]; by?: string; kb?: string; fwd?: { to: string; at: string } };
+export type Fq = { x?: FqX; id: string; q: string; cat: string; who: string; prio: FqPrio; party: FqParty; status: FqStatus; asked: string[]; answer: string; answered_at: string | null; leads: string[]; note: string; created_at: string; due: string | null };
 export const CATS = ["Regulatory & certificates", "Products & grades", "Samples & lab", "Commercial & prices", "Pharma", "Portal, IT & web", "Marketing", "Our side (Sapirim)"];
 export const WHO = ["Federica", "Eleonora", "Silitex lab", "Silitex IT", "Silitex owners", "Avshi"];
 export const PRIO: Record<FqPrio, { icon: string; en: string; he: string; rank: number }> = { blocker: { icon: "🔴", en: "Blocker", he: "חוסם", rank: 0 }, important: { icon: "🟠", en: "Important", he: "חשוב", rank: 1 }, nice: { icon: "🟢", en: "When possible", he: "כשאפשר", rank: 2 } };

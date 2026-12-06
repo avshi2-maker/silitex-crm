@@ -1,0 +1,41 @@
+"use client";
+// page.tsx (src/app/mydesk/page.tsx) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import AskBox from "@/components/desk/AskBox";
+import OwnerQ from "@/components/desk/OwnerQ";
+import OwnerProspects from "@/components/desk/OwnerProspects";
+import { Card, H1, Badge } from "@/components/ui";
+import { useStore } from "@/lib/store";
+import { isPending, type DeskQ } from "@/lib/desk-types";
+export default function MyDesk() {
+  const { state, ready } = useStore();
+  const [items, setItems] = useState<DeskQ[] | null>(null); const [tab, setTab] = useState<"q" | "p">("q"); const [all, setAll] = useState(false); const [err, setErr] = useState("");
+  useEffect(() => { fetch("/api/desk").then((r) => r.json()).then((j) => setItems(j.items || [])).catch(() => setErr("הדסק לא נטען — נסו לרענן")); }, []);
+  const change = (q: DeskQ) => setItems((x) => (x || []).map((y) => (y.id === q.id ? q : y)));
+  const pending = (items || []).filter(isPending).sort((a, b) => Number(b.fresh) - Number(a.fresh) || a.asked_at.localeCompare(b.asked_at));
+  const done = (items || []).filter((q) => q.status === "answered").sort((a, b) => (b.answered_at || "").localeCompare(a.answered_at || ""));
+  const today = new Date().toISOString().slice(0, 10); const doneToday = done.filter((q) => (q.answered_at || "").slice(0, 10) === today).length;
+  const tabCls = (on: boolean) => "px-4 py-2 rounded-full border text-sm font-bold " + (on ? "bg-ink-900 text-amber-300 border-ink-900" : "bg-white");
+  return (
+    <div className="space-y-4">
+      <H1 sub="שואלים פעם אחת, פדריקה עונה ב-CRM בזמנה, וכל תשובה נשמרת במאגר. בלי לרדוף אחרי מיילים.">📬 דסק Silitex</H1>
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <Badge tone="amber">{pending.length} ממתינות ({pending.filter((q) => q.fresh).length} חדשות)</Badge><Badge tone="green">{doneToday} נענו היום</Badge><Badge tone="slate">{done.length} תשובות שמורות</Badge>
+        <Link href="/desk" className="underline text-brand-700">👁️ מה פדריקה רואה</Link><Link href="/partners" className="underline text-brand-700">שאלות מפדריקה אליי</Link>
+        <span className="ms-auto flex gap-2"><button type="button" className={tabCls(tab === "q")} onClick={() => setTab("q")}>שאלות ותשובות</button><button type="button" className={tabCls(tab === "p")} onClick={() => setTab("p")}>לקוחות לפדריקה</button></span>
+      </div>
+      {err && <Card className="text-red-700">{err}</Card>}
+      {tab === "q" && (<>
+        <AskBox leads={ready ? state.leads.map((l) => ({ id: l.id, name: l.name })) : []} onCreated={(q) => setItems((x) => [q, ...(x || [])])} />
+        <h2 className="text-xl font-bold">ממתינות ל-Silitex ({pending.length})</h2>
+        {items && !pending.length && <Card className="text-sm text-slate-500">אין שאלות ממתינות ✓</Card>}
+        {pending.map((q) => <OwnerQ key={q.id} q={q} onChange={change} />)}
+        <h2 className="text-xl font-bold pt-2">נענו ({done.length})</h2>
+        {(all ? done : done.slice(0, 5)).map((q) => <OwnerQ key={q.id} q={q} onChange={change} />)}
+        {done.length > 5 && <button type="button" className="text-sm underline text-slate-600" onClick={() => setAll(!all)}>{all ? "הצג פחות" : "הצג את כל " + done.length + " התשובות"}</button>}
+      </>)}
+      {tab === "p" && (ready ? <OwnerProspects leads={state.leads} /> : null)}
+    </div>
+  );
+}

@@ -1,0 +1,59 @@
+"use client";
+// AskBox.tsx (src/components/desk/AskBox.tsx) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 Avshi asks: type or 🎙 dictate (Hebrew) → "בדוק במאגר" (answer-first check, AI) → found: the saved answer with sources · not found: the English text for Federica (editable) → visible "שלח לפדריקה" button. Token meter + export bar under the AI result.
+import { useRef, useState } from "react";
+import TokenMeter from "@/components/TokenMeter";
+import ExportBar from "@/components/ExportBar";
+import { Card, inputCls, btnPrimary, btnGhost } from "@/components/ui";
+import type { Usage } from "@/lib/types";
+import type { DeskQ } from "@/lib/desk-types";
+type Check = { found: boolean; answer_he: string; sources: { title: string; text: string }[]; q_en: string; usage: Usage };
+type SR = { lang: string; interimResults: boolean; continuous: boolean; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; start: () => void; stop: () => void };
+export default function AskBox({ leads, onCreated }: { leads: { id: string; name: string }[]; onCreated: (q: DeskQ) => void }) {
+  const [q, setQ] = useState(""); const [product, setProduct] = useState(""); const [project, setProject] = useState(""); const [lead, setLead] = useState(""); const [prio, setPrio] = useState("important");
+  const [busy, setBusy] = useState(""); const [err, setErr] = useState(""); const [res, setRes] = useState<Check | null>(null); const [en, setEn] = useState(""); const [tot, setTot] = useState({ t: 0, c: 0 }); const [rec, setRec] = useState(false); const [sent, setSent] = useState(false);
+  const sr = useRef<SR | null>(null);
+  const dictate = () => {
+    if (rec) { sr.current?.stop(); return; }
+    const W = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR }; const C = W.SpeechRecognition || W.webkitSpeechRecognition;
+    if (!C) { setErr("הדפדפן הזה לא תומך בהכתבה — אפשר להקליד, או להשתמש ב-Chrome"); return; }
+    const r = new C(); r.lang = "he-IL"; r.interimResults = false; r.continuous = true;
+    r.onresult = (e) => { const last = e.results[e.results.length - 1]; if (last?.[0]) setQ((x) => (x ? x + " " : "") + last[0].transcript.trim()); };
+    r.onend = () => setRec(false); r.onerror = () => setRec(false); sr.current = r; setRec(true); setErr(""); r.start();
+  };
+  const check = async () => {
+    setBusy("check"); setErr(""); setRes(null); setSent(false);
+    try { const r = await fetch("/api/desk/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, product }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || "שגיאה"); setRes(j as Check); setEn(j.q_en || ""); setTot((x) => ({ t: x.t + j.usage.input_tokens + j.usage.output_tokens, c: x.c + j.usage.cost_usd })); }
+    catch (e: unknown) { setErr(e instanceof Error ? e.message : "שגיאה"); } finally { setBusy(""); }
+  };
+  const send = async () => {
+    setBusy("send"); setErr("");
+    try { const id = leads.find((l) => l.name === lead)?.id || ""; const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create", q: en, he: q, product, project, lead: id, prio }) }); const j = await r.json(); if (!r.ok || !j.item) throw new Error(j.error || "לא נשלח"); onCreated(j.item as DeskQ); setQ(""); setProduct(""); setProject(""); setLead(""); setRes(null); setEn(""); setSent(true); }
+    catch (e: unknown) { setErr(e instanceof Error ? e.message : "שגיאה"); } finally { setBusy(""); }
+  };
+  const out = res ? (res.found ? "תשובה מהמאגר:\n" + res.answer_he + "\n\nמקורות:\n" + res.sources.map((s) => "• " + s.title).join("\n") : "שאלה ל-Silitex:\n" + en) : "";
+  return (
+    <Card className="space-y-3 border-2 border-ink-900">
+      <div className="flex items-center gap-2"><h3 className="font-bold text-lg flex-1">שאלה חדשה ל-Silitex</h3><button type="button" onClick={dictate} className={btnGhost + (rec ? " !bg-red-600 !text-white animate-pulse" : "")}>{rec ? "⏹ עצור הכתבה" : "🎙 הכתבה בקול"}</button></div>
+      <textarea className={inputCls + " text-base"} rows={3} placeholder="כתבו או הכתיבו בעברית. למשל: מה ה-TDS והצהרת D4/D5/D6 ל-PEG-12 Dimethicone PO667?" value={q} onChange={(e) => { setQ(e.target.value); setRes(null); }} />
+      <div className="grid md:grid-cols-4 gap-2">
+        <input className={inputCls} dir="ltr" placeholder="מוצר / קוד (PO667)" value={product} onChange={(e) => setProduct(e.target.value)} />
+        <input className={inputCls} dir="ltr" placeholder="פרויקט (SPR-0004)" value={project} onChange={(e) => setProject(e.target.value)} />
+        <input className={inputCls} list="desk-leads" placeholder="לקוח (לא חובה)" value={lead} onChange={(e) => setLead(e.target.value)} /><datalist id="desk-leads">{leads.slice(0, 600).map((l) => <option key={l.id} value={l.name} />)}</datalist>
+        <select className={inputCls} value={prio} onChange={(e) => setPrio(e.target.value)} aria-label="דחיפות"><option value="blocker">🔴 דחוף — לקוח מחכה</option><option value="important">🟠 חשוב</option><option value="nice">🟢 כשאפשר</option></select>
+      </div>
+      <div className="flex flex-wrap items-center gap-3"><button type="button" className={btnPrimary + " !px-6 !py-3 !text-base"} disabled={!!busy || q.trim().length < 8} onClick={check}>{busy === "check" ? "בודק במאגר…" : "🔎 בדוק במאגר לפני ששולחים"}</button>{sent && <span className="text-sm text-emerald-700">✓ נשלחה לדסק של פדריקה</span>}{err && <span className="text-sm text-red-700">⚠ {err}</span>}</div>
+      {res && (
+        <div className={"rounded-xl border-2 p-3 space-y-3 " + (res.found ? "border-emerald-400 bg-emerald-50" : "border-amber-400 bg-amber-50")}>
+          {res.found ? (<>
+            <div className="font-bold text-emerald-900">✓ כבר נענה — זו התשובה מהמאגר:</div>
+            <div className="bg-white rounded-lg p-3 whitespace-pre-wrap">{res.answer_he}</div>
+            <ul className="text-xs text-slate-600 list-disc ps-5">{res.sources.map((s, i) => <li key={i}><b>{s.title}</b> — <span dir="auto">{s.text.slice(0, 160)}…</span></li>)}</ul>
+            <div className="text-sm text-slate-600">לא מספיק? אפשר בכל זאת לשלוח לפדריקה:</div></>) : <div className="font-bold text-amber-900">אין תשובה במאגר — כך השאלה תגיע לפדריקה (אפשר לתקן):</div>}
+          <textarea className={inputCls + " text-base"} dir="ltr" rows={3} value={en} onChange={(e) => setEn(e.target.value)} placeholder="English question for Federica" />
+          <button type="button" className={btnPrimary + " !px-6 !py-3 !text-base"} disabled={!!busy || en.trim().length < 8} onClick={send}>{busy === "send" ? "שולח…" : "📬 שלח לפדריקה"}</button>
+          <TokenMeter usage={res.usage} sessionTokens={tot.t} sessionCost={tot.c} busy={busy === "check"} />
+          <ExportBar title="Silitex Desk" text={out} filename="silitex-desk" />
+        </div>)}
+    </Card>
+  );
+}

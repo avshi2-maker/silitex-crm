@@ -125,3 +125,11 @@ pgvector embeddings · Supabase auth · Cloudinary attachments on lead · quote 
 - **Cosmetics landing text** (Avshi): `src/portal/cosmetics.ts` (he + en; ru/it show en) → `CosmeticsLanding.tsx` on `/[lang]/industries/cosm`.
 - **Silitex website data**: `src/data/silitex_site.json` — parsed 06/12/2026 from www.silitex.it (11 application pages, 52 product families, 228 product links, 5 technologies; food left out). Access `src/portal/silitexSite.ts`.
 - **Shown**: `SilitexRange.tsx` on industry pages (water, paint, build, textile+leather, plastic, metal+oil&gas, paper+print, agro) · new page `/[lang]/technologies` (footer link, in sitemap).
+
+## 📬 Silitex Desk (v1.30.0 · 06/12/2026)
+- **Pages:** `/mydesk` (Avshi, Hebrew, owner only) · `/desk` + `/desk/prospects` (Federica, English, partner login).
+- **Data:** questions = `meeting_actions` under `reg-silitex` (extras in `task_id.x`: fresh, he, ref, log, files, by, kb, fwd) · prospects = table `desk_prospects` · answers → `kb_docs` / `kb_chunks` doc_type `ANSWER`, id `ans-<question id>` (25 old answers back-filled 06/12/2026).
+- **Lib:** `desk.ts` (list / answer / forward / create) · `desk-ai.ts` (answer-first check, prospect blurb) · `desk-file.ts` (KB + customer activity + project history + owner task kind `desk` + WhatsApp) · `desk-mail.ts` (daily mail, Eleonora forward) · `desk-prospects.ts`.
+- **API:** `/api/desk` · `/api/desk/ask` (owner) · `/api/desk/sign` · `/api/desk/prospects` (+ `/draft`) · cron `/api/cron/desk-mail` 06:30 UTC Sun–Fri.
+- **Env:** `DESK_MAIL_TO` = Federica's private e-mail (daily mail is silent until set). Eleonora = e-mail only (eleonora.pravato@silitex.it, cc Avshi).
+- **Rules:** partner never sees notes, customers' names on questions or Hebrew originals · no source = "not found", a person answers.
