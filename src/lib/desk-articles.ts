@@ -13,11 +13,11 @@ export async function listArticles(partner: string | null): Promise<Article[]> {
 }
 async function one(id: string): Promise<Article | null> { const sb = serviceClient(); if (!sb) return null; const { data } = await sb.from("desk_articles").select("*").eq("id", id).maybeSingle(); return data ? toArt(data as Row) : null; }
 /** owner: {create:{title, industry, sections}} · {id, send:true|false} */
-export async function ownerArticle(b: { create?: { title?: string; industry?: string; sections?: ArtSection[] }; id?: string; send?: boolean; resplit?: boolean }): Promise<Article | null> {
+export async function ownerArticle(b: { create?: { title?: string; industry?: string; sections?: ArtSection[]; draft?: boolean }; id?: string; send?: boolean; resplit?: boolean }): Promise<Article | null> {
   const sb = serviceClient(); if (!sb) return null; const now = new Date().toISOString();
   if (b.create) { const secs = (Array.isArray(b.create.sections) ? b.create.sections : []).map((s, k) => ({ i: k + 1, title: String(s.title || "").slice(0, 200), text: String(s.text || "").slice(0, 12000) })).filter((s) => s.text).slice(0, 40);
     const title = String(b.create.title || "").trim().slice(0, 200); if (!title || !secs.length) return null; const id = "art-" + Date.now().toString(36);
-    const w = await sb.from("desk_articles").insert({ id, title, industry: String(b.create.industry || "").slice(0, 120), sections: secs, review: emptyReview(), status: "sent", sent_at: now, updated_at: now }); return w.error ? null : one(id); }
+    const w = await sb.from("desk_articles").insert({ id, title, industry: String(b.create.industry || "").slice(0, 120), sections: secs, review: emptyReview(), status: b.create.draft ? "draft" : "sent", sent_at: b.create.draft ? null : now, updated_at: now }); return w.error ? null : one(id); }
   if (b.id && b.resplit) { const a = await one(b.id); if (!a || a.status === "approved" || a.saved_at) return a; const sp = splitArticle(a.title + "\n\n" + a.sections.map((x) => (x.title === "Introduction" ? "" : x.title + "\n") + x.text).join("\n\n")); if (sp.sections.length <= a.sections.length) return a;
     const w = await sb.from("desk_articles").update({ sections: sp.sections, updated_at: now }).eq("id", a.id); return w.error ? null : one(a.id); }
   if (b.id && typeof b.send === "boolean") { const a = await one(b.id); if (!a || a.status === "approved") return a; const w = await sb.from("desk_articles").update({ status: b.send ? "sent" : "draft", sent_at: b.send ? now : a.sent_at, updated_at: now }).eq("id", a.id); return w.error ? null : one(a.id); }

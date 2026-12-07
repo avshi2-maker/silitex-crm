@@ -2592,4 +2592,8 @@ export const EN: Record<string, string> = {
   "✂️ חלק מחדש לחלקים": "✂️ Re-split into sections",
   "👁️ נסה את המסך של פדריקה": "👁️ Try Federica's screen",
   "המאמר נשמר כחלק אחד — פדריקה תצטרך לסמן הכול בבת אחת. לחצו ״חלק מחדש״.": "The article was saved as one section — Federica would have to tick everything at once. Press “Re-split”.",
+  "שמור טיוטה": "Save draft",
+  "המאמר עוד לא נשמר. בחרו תעשייה ולחצו ״שלח״, או לחצו ״שמור טיוטה״.": "The article is not saved yet. Choose an industry and press “Send”, or press “Save draft”.",
+  "המאמר עוד לא נשמר — לחצו על אחד הכפתורים.": "The article is not saved yet — press one of the buttons.",
+  "✓ נשמר כטיוטה — מופיע ברשימה למטה": "✓ Saved as a draft — it is in the list below",
 };
