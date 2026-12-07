@@ -2589,4 +2589,7 @@ export const EN: Record<string, string> = {
   "בחרו תעשייה כדי לשלוח": "Choose an industry to send",
   "עוד לא נשלחו מאמרים.": "No articles sent yet.",
   "📰 מאמרים מאומתים": "📰 Verified articles",
+  "✂️ חלק מחדש לחלקים": "✂️ Re-split into sections",
+  "👁️ נסה את המסך של פדריקה": "👁️ Try Federica's screen",
+  "המאמר נשמר כחלק אחד — פדריקה תצטרך לסמן הכול בבת אחת. לחצו ״חלק מחדש״.": "The article was saved as one section — Federica would have to tick everything at once. Press “Re-split”.",
 };

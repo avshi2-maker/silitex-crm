@@ -1,5 +1,5 @@
 "use client";
-// ArticleReview.tsx (src/components/desk/ArticleReview.tsx) · created 07.12.2026 10:15 (Asia/Jerusalem) — v1.33.0 📰 ONE ARTICLE — Federica's review (English): tick each section (Correct / Needs a fix / Remove) with a correction box · Silitex products that fit (we make it / we can source it / not available, price guide for Avshi only, dosage tip, TDS / SDS upload straight to Cloudinary) · visible "Save and continue later" and "Approve: reviewed by Silitex" buttons. `ro` = owner preview / approved (read-only).
+// ArticleReview.tsx (src/components/desk/ArticleReview.tsx) · updated 07.12.2026 10:40 (Asia/Jerusalem) — v1.33.1 owner preview is a working try-out (nothing saved) · created 07.12.2026 10:15 — v1.33.0 📰 ONE ARTICLE — Federica's review (English): tick each section (Correct / Needs a fix / Remove) with a correction box · Silitex products that fit (we make it / we can source it / not available, price guide for Avshi only, dosage tip, TDS / SDS upload straight to Cloudinary) · visible "Save and continue later" and "Approve: reviewed by Silitex" buttons. `ro` = owner preview / approved (read-only).
 import { useState } from "react";
 import { uploadDeskFile } from "./upload";
 import SecText from "./SecText";
@@ -12,7 +12,7 @@ const FITS: { k: ArtProduct["fit"]; t: string; c: string }[] = [{ k: "yes", t: "
 const inp = "w-full border rounded-lg px-3 py-2.5 text-[15px] bg-white";
 export default function ArticleReview({ a, ro, onSaved, onBack }: { a: Article; ro: boolean; onSaved: (a: Article) => void; onBack: () => void }) {
   const [rv, setRv] = useState<ArtReview>(a.review); const [st, setSt] = useState<"" | "busy" | "saved" | "approved">(""); const [err, setErr] = useState(""); const [up, setUp] = useState(-1);
-  const lock = ro || a.status === "approved";
+  const lock = a.status === "approved"; // owner preview (ro): every control works so Avshi can try it, but nothing is saved or uploaded
   const sec = (i: number) => rv.sections[String(i)] || { mark: "" as SecMark, remark: "" };
   const setSec = (i: number, p: Partial<{ mark: SecMark; remark: string }>) => { setRv((r) => ({ ...r, sections: { ...r.sections, [String(i)]: { ...sec(i), ...p } } })); setSt(""); };
   const setProd = (k: number, p: Partial<ArtProduct>) => { setRv((r) => ({ ...r, products: r.products.map((x, n) => (n === k ? { ...x, ...p } : x)) })); setSt(""); };
@@ -27,7 +27,7 @@ export default function ArticleReview({ a, ro, onSaved, onBack }: { a: Article; 
         <p className="text-slate-600">{a.industry && "Industry: " + a.industry + " · "}sent by Avshi on {stamp(a.sent_at)}{a.status === "approved" && " · approved by " + (a.by || "Silitex") + " on " + stamp(a.approved_at)}</p></div>
       {a.status === "approved" ? <div className="rounded-2xl bg-emerald-800 text-white px-5 py-4 text-[15px] font-semibold">🏅 Technically reviewed by Silitex. Thank you — this article is closed.</div>
         : <div className="rounded-2xl bg-ink-900 text-white px-5 py-4 text-[15px]"><b className="text-amber-300">Federica, please review at your own pace.</b> Tick each section, name the Silitex products that fit, add a price guide and the data sheets. You can save and come back later. When you approve, the article goes out as &quot;Technically reviewed by Silitex&quot;.</div>}
-      {ro && a.status !== "approved" && <div className="rounded-xl border-2 border-amber-400 bg-amber-50 px-4 py-3 text-sm">Owner preview — read-only. This is what Federica sees.</div>}
+      {ro && a.status !== "approved" && <div className="rounded-xl border-2 border-amber-400 bg-amber-50 px-4 py-3 text-sm"><b>Owner preview — try it.</b> This is exactly what Federica sees. Press the buttons, type a correction, add a product: it all works here, but nothing is saved and she does not see your test.</div>}
       <div className="flex flex-wrap gap-2 text-sm"><span className="px-3.5 py-2 rounded-full bg-ink-900 text-white font-semibold">Sections · {done} of {a.sections.length} ticked</span><span className="px-3.5 py-2 rounded-full border bg-white">Products · {rv.products.filter((p) => p.name.trim()).length}</span>{a.saved_at && <span className="px-3.5 py-2 rounded-full border bg-white">Last saved {stamp(a.saved_at)}</span>}</div>
       <div className="grid gap-5 items-start lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="space-y-2.5"><div className="text-lg font-extrabold">1 · The text</div>
@@ -50,7 +50,8 @@ export default function ArticleReview({ a, ro, onSaved, onBack }: { a: Article; 
                 <label className="text-[13px] text-slate-600">Dosage or tip for this use<input className={inp + " mt-1"} disabled={lock} placeholder="Optional" value={p.dosage} onChange={(e) => setProd(k, { dosage: e.target.value })} /></label>
               </div>
               {p.files.length > 0 && <div className="flex flex-wrap gap-2">{p.files.map((f) => <a key={f.url} href={f.url} target="_blank" rel="noopener" className="text-sm underline text-brand-700">📎 {f.name}</a>)}</div>}
-              {!lock && <label className={B + "bg-white border-dashed border-ink-900 flex items-center cursor-pointer"}>{up === k ? "Uploading…" : "📎 Attach TDS / SDS"}<input type="file" className="hidden" disabled={up >= 0} onChange={(e) => { attach(k, e.target.files?.[0]); e.target.value = ""; }} /></label>}
+              {!lock && ro && <div className="text-[13px] text-slate-500">📎 Attach TDS / SDS — Federica uploads the data sheet here (switched off in preview).</div>}
+              {!lock && !ro && <label className={B + "bg-white border-dashed border-ink-900 flex items-center cursor-pointer"}>{up === k ? "Uploading…" : "📎 Attach TDS / SDS"}<input type="file" className="hidden" disabled={up >= 0} onChange={(e) => { attach(k, e.target.files?.[0]); e.target.value = ""; }} /></label>}
             </div>))}
           {!lock && <button type="button" className="w-full min-h-[48px] rounded-xl border border-dashed border-ink-900 bg-white text-[15px] font-semibold" onClick={addProd}>+ Add a Silitex product</button>}
           <label className="block text-[13px] text-slate-600">General note for Avshi<textarea className={inp + " mt-1"} rows={2} disabled={lock} placeholder="Optional" value={rv.note} onChange={(e) => { setRv((r) => ({ ...r, note: e.target.value })); setSt(""); }} /></label>
@@ -59,8 +60,9 @@ export default function ArticleReview({ a, ro, onSaved, onBack }: { a: Article; 
       </div>
       {!lock && (
         <div className="flex flex-wrap items-center gap-3 sticky bottom-0 bg-slate-100/95 border-t py-3">
-          <button type="button" className="min-h-[48px] px-5 rounded-xl border border-ink-900 bg-white text-base font-semibold disabled:opacity-40" disabled={st === "busy"} onClick={() => save(false)}>{st === "busy" ? "Saving…" : "Save and continue later"}</button>
-          <button type="button" className="min-h-[48px] px-6 rounded-xl bg-brand-500 text-white text-base font-extrabold disabled:opacity-40" disabled={st === "busy" || !all} onClick={() => save(true)}>Approve: reviewed by Silitex</button>
+          {ro && <span className="text-sm font-semibold text-amber-800">Preview: the two buttons below are switched off for you.</span>}
+          <button type="button" className="min-h-[48px] px-5 rounded-xl border border-ink-900 bg-white text-base font-semibold disabled:opacity-40" disabled={ro || st === "busy"} onClick={() => save(false)}>{st === "busy" ? "Saving…" : "Save and continue later"}</button>
+          <button type="button" className="min-h-[48px] px-6 rounded-xl bg-brand-500 text-white text-base font-extrabold disabled:opacity-40" disabled={ro || st === "busy" || !all} onClick={() => save(true)}>Approve: reviewed by Silitex</button>
           {!all && <span className="text-sm text-slate-500">Approve opens when every section is ticked ({a.sections.length - done} left).</span>}
           {st === "saved" && <span className="text-sm text-emerald-700 font-semibold">✓ Saved. You can close the page and continue later.</span>}
           {err && <span className="text-sm text-red-700">⚠ {err}</span>}

@@ -1,9 +1,9 @@
-// desk-articles.ts (src/lib/desk-articles.ts) · created 07.12.2026 10:15 (Asia/Jerusalem) — v1.33.0 📰 server only · VERIFIED ARTICLES (table desk_articles). Owner: create / send / take back. Partner (Federica): sees only sent + approved articles, saves her review at any time, approves when every section is ticked. On approval: the verified text + confirmed products go to the knowledge base (WITHOUT prices), ONE owner task + WhatsApp. Prices are shown to the owner only and are never exported or published.
+// desk-articles.ts (src/lib/desk-articles.ts) · updated 07.12.2026 10:40 (Asia/Jerusalem) — v1.33.1 owner {id, resplit} re-splits an article Federica has not started · created 07.12.2026 10:15 — v1.33.0 📰 server only · VERIFIED ARTICLES (table desk_articles). Owner: create / send / take back. Partner (Federica): sees only sent + approved articles, saves her review at any time, approves when every section is ticked. On approval: the verified text + confirmed products go to the knowledge base (WITHOUT prices), ONE owner task + WhatsApp. Prices are shown to the owner only and are never exported or published.
 import { serviceClient } from "./server-data";
 import { kbSave, ownerTask } from "./desk-file";
 import { sendWhatsApp, oneLine } from "./whatsapp";
 import { stamp } from "./desk-types";
-import { emptyReview, verifiedText, type Article, type ArtReview, type ArtSection, type ArtProduct, type SecMark } from "./article-types";
+import { emptyReview, verifiedText, splitArticle, type Article, type ArtReview, type ArtSection, type ArtProduct, type SecMark } from "./article-types";
 type Row = Record<string, unknown>;
 const toArt = (r: Row): Article => { const rv = (r.review || {}) as Partial<ArtReview>; return { id: String(r.id), title: String(r.title || ""), industry: String(r.industry || ""), sections: (Array.isArray(r.sections) ? r.sections : []) as ArtSection[], review: { sections: rv.sections || {}, products: Array.isArray(rv.products) ? rv.products : [], note: rv.note || "" }, status: (["draft", "sent", "approved"].includes(String(r.status)) ? r.status : "draft") as Article["status"], by: String(r.by || ""), sent_at: (r.sent_at as string) || null, saved_at: (r.saved_at as string) || null, approved_at: (r.approved_at as string) || null, created_at: (r.created_at as string) || null }; };
 export async function listArticles(partner: string | null): Promise<Article[]> {
@@ -13,11 +13,13 @@ export async function listArticles(partner: string | null): Promise<Article[]> {
 }
 async function one(id: string): Promise<Article | null> { const sb = serviceClient(); if (!sb) return null; const { data } = await sb.from("desk_articles").select("*").eq("id", id).maybeSingle(); return data ? toArt(data as Row) : null; }
 /** owner: {create:{title, industry, sections}} · {id, send:true|false} */
-export async function ownerArticle(b: { create?: { title?: string; industry?: string; sections?: ArtSection[] }; id?: string; send?: boolean }): Promise<Article | null> {
+export async function ownerArticle(b: { create?: { title?: string; industry?: string; sections?: ArtSection[] }; id?: string; send?: boolean; resplit?: boolean }): Promise<Article | null> {
   const sb = serviceClient(); if (!sb) return null; const now = new Date().toISOString();
   if (b.create) { const secs = (Array.isArray(b.create.sections) ? b.create.sections : []).map((s, k) => ({ i: k + 1, title: String(s.title || "").slice(0, 200), text: String(s.text || "").slice(0, 12000) })).filter((s) => s.text).slice(0, 40);
     const title = String(b.create.title || "").trim().slice(0, 200); if (!title || !secs.length) return null; const id = "art-" + Date.now().toString(36);
     const w = await sb.from("desk_articles").insert({ id, title, industry: String(b.create.industry || "").slice(0, 120), sections: secs, review: emptyReview(), status: "sent", sent_at: now, updated_at: now }); return w.error ? null : one(id); }
+  if (b.id && b.resplit) { const a = await one(b.id); if (!a || a.status === "approved" || a.saved_at) return a; const sp = splitArticle(a.title + "\n\n" + a.sections.map((x) => (x.title === "Introduction" ? "" : x.title + "\n") + x.text).join("\n\n")); if (sp.sections.length <= a.sections.length) return a;
+    const w = await sb.from("desk_articles").update({ sections: sp.sections, updated_at: now }).eq("id", a.id); return w.error ? null : one(a.id); }
   if (b.id && typeof b.send === "boolean") { const a = await one(b.id); if (!a || a.status === "approved") return a; const w = await sb.from("desk_articles").update({ status: b.send ? "sent" : "draft", sent_at: b.send ? now : a.sent_at, updated_at: now }).eq("id", a.id); return w.error ? null : one(a.id); }
   return null;
 }

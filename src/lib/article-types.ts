@@ -1,4 +1,4 @@
-// article-types.ts (src/lib/article-types.ts) · created 07.12.2026 10:15 (Asia/Jerusalem) — v1.33.0 📰 VERIFIED ARTICLES — client-safe types + helpers. An English industry article is split into sections at its headings; Federica ticks each section (correct / needs a fix / remove), names the Silitex products that fit (price guide, dosage tip, data sheets) and approves.
+// article-types.ts (src/lib/article-types.ts) · updated 07.12.2026 10:40 (Asia/Jerusalem) — v1.33.1 splitter also finds headings in PLAIN pasted text (Part N, short numbered titles, Title-Case lines), not only markdown # · created 07.12.2026 10:15 — v1.33.0 📰 VERIFIED ARTICLES — client-safe types + helpers. An English industry article is split into sections at its headings; Federica ticks each section (correct / needs a fix / remove), names the Silitex products that fit (price guide, dosage tip, data sheets) and approves.
 import type { FqFile } from "./fq-types";
 import { stamp } from "./desk-types";
 export type ArtSection = { i: number; title: string; text: string };
@@ -8,15 +8,26 @@ export type ArtReview = { sections: Record<string, { mark: SecMark; remark: stri
 export type Article = { id: string; title: string; industry: string; sections: ArtSection[]; review: ArtReview; status: "draft" | "sent" | "approved"; by: string; sent_at: string | null; saved_at: string | null; approved_at: string | null; created_at: string | null };
 export const emptyReview = (): ArtReview => ({ sections: {}, products: [], note: "" });
 export const cleanMd = (s: string) => s.replace(/\*\*/g, "").replace(/^\s*---+\s*$/gm, "").replace(/^(\s*)\* /gm, "$1• ").replace(/\n{3,}/g, "\n\n").trim();
+/** a heading line: markdown (#…), "Part 2: …", a short numbered title ("3. Dosages, Testing"), or a short Title-Case line with no end punctuation */
+function heading(ln: string): { level: number; text: string } | null {
+  const md = ln.match(/^(#{1,4})\s+(.*)$/); if (md) return { level: md[1].length, text: cleanMd(md[2]) };
+  const t = cleanMd(ln); if (!t || t.length > 110 || /[\t|]/.test(ln) || /^[•\-–*]/.test(t) || /[.;,!?]$/.test(t)) return null;
+  if (/^(part|chapter|section)\s+\d+\b/i.test(t)) return { level: 2, text: t };
+  if (/^\d+[.)]\s+\S/.test(t)) return t.includes(": ") && t.length > 70 ? null : { level: 3, text: t };
+  const w = t.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)); if (w.length < 2 || w.length > 14) return null;
+  const caps = w.filter((x) => /^[("“]?[A-Z0-9]/.test(x)).length; return caps / w.length >= 0.6 ? { level: 2, text: t } : null;
+}
 /** split a pasted article (markdown or plain text) into title + sections at heading lines */
 export function splitArticle(raw: string): { title: string; sections: ArtSection[] } {
-  const lines = raw.replace(/\r/g, "").split("\n"); let title = ""; const out: ArtSection[] = []; let cur: { title: string; buf: string[] } | null = null; let part = "";
+  const lines = raw.replace(/\r/g, "").split("\n"); let title = ""; const out: ArtSection[] = []; let cur: { title: string; buf: string[] } | null = null; let part = ""; let seen = false;
   const push = () => { if (cur) { const text = cleanMd(cur.buf.join("\n")); if (text) out.push({ i: out.length + 1, title: cur.title, text }); } };
-  for (const ln of lines) {
-    const h = ln.match(/^(#{1,4})\s+(.*)$/);
-    if (h) { const t = cleanMd(h[2]); if (h[1].length === 1 && !title) { title = t; push(); cur = { title: "Introduction", buf: [] }; continue; }
-      push(); if (h[1].length <= 2) part = t; cur = { title: h[1].length > 2 && part ? part.replace(/:.*$/, "") + " · " + t : t, buf: [] }; continue; }
-    if (!cur) cur = { title: "Introduction", buf: [] }; cur.buf.push(ln);
+  for (let n = 0; n < lines.length; n++) { const ln = lines[n];
+    const next = lines.slice(n + 1).find((x) => x.trim()) || ""; const h = heading(ln);
+    if (h && next) {
+      if (!title && !seen && (h.level === 1 || !/^#/.test(ln))) { title = h.text; seen = true; push(); cur = { title: "Introduction", buf: [] }; continue; }
+      if (h.text === title) { push(); cur = { title: "Introduction", buf: [] }; continue; }
+      push(); if (h.level <= 2) part = h.text; cur = { title: h.level > 2 && part ? part.replace(/:.*$/, "") + " · " + h.text : h.text, buf: [] }; continue; }
+    if (ln.trim()) seen = true; if (!cur) cur = { title: "Introduction", buf: [] }; cur.buf.push(ln);
   }
   push();
   if (!title) { const first = lines.find((l) => l.trim()) || ""; title = cleanMd(first).slice(0, 140); }
