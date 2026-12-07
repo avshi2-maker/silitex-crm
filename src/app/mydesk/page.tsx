@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/mydesk/page.tsx) · updated 07.12.2026 10:15 (Asia/Jerusalem) — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
+// page.tsx (src/app/mydesk/page.tsx) · updated 07.12.2026 10:55 (Asia/Jerusalem) — v1.33.2 opens on a tab from the address (?tab=a|f|p) · 07.12.2026 10:15 — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
 import { useLang } from "@/i18n";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -15,6 +15,7 @@ export default function MyDesk() {
   const { t: tr, lang } = useLang(); void lang;
   const { state, ready } = useStore();
   const [items, setItems] = useState<DeskQ[] | null>(null); const [tab, setTab] = useState<"q" | "p" | "f" | "a">("q"); const [all, setAll] = useState(false); const [err, setErr] = useState("");
+  useEffect(() => { const t = new URLSearchParams(window.location.search).get("tab"); if (t === "a" || t === "f" || t === "p") setTab(t); }, []);
   useEffect(() => { fetch("/api/desk").then((r) => r.json()).then((j) => setItems(j.items || [])).catch(() => setErr(tr("הדסק לא נטען — נסו לרענן"))); }, []);
   const change = (q: DeskQ) => setItems((x) => (x || []).map((y) => (y.id === q.id ? q : y)));
   const pending = (items || []).filter(isPending).sort((a, b) => Number(b.fresh) - Number(a.fresh) || a.asked_at.localeCompare(b.asked_at));

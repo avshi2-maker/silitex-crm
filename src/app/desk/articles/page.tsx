@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/desk/articles/page.tsx) · created 07.12.2026 10:15 (Asia/Jerusalem) — v1.33.0 📰 VERIFIED ARTICLES — Federica's side (English): the industry articles Avshi sent for review; open one to tick, correct, add Silitex products and approve. The owner sees the same page as a read-only preview.
+// page.tsx (src/app/desk/articles/page.tsx) · updated 07.12.2026 10:55 (Asia/Jerusalem) — v1.33.2 owner preview: button to add a new article (/mydesk?tab=a) · created 07.12.2026 10:15 — v1.33.0 📰 VERIFIED ARTICLES — Federica's side (English): the industry articles Avshi sent for review; open one to tick, correct, add Silitex products and approve. The owner sees the same page as a read-only preview.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ArticleReview from "@/components/desk/ArticleReview";
@@ -21,7 +21,7 @@ export default function DeskArticles() {
     <div dir="ltr" className="space-y-4 text-left max-w-4xl">
       <div><Link href="/desk" className="text-sm underline text-slate-600">← Silitex Desk</Link><h1 className="text-3xl font-extrabold text-ink-900">Articles for your review</h1>
         <p className="text-slate-600">Avshi writes one technical article per industry for Israeli customers. Your review turns it from an AI text into an article &quot;Technically reviewed by Silitex&quot;, with the right Silitex products and data sheets.</p></div>
-      {ro && <div className="rounded-xl border-2 border-amber-400 bg-amber-50 px-4 py-3 text-sm">Owner preview — read-only. Drafts are not shown here.</div>}
+      {ro && <div className="rounded-xl border-2 border-amber-400 bg-amber-50 px-4 py-3 text-sm flex flex-wrap items-center gap-3"><span className="flex-1"><b>Owner preview.</b> This is Federica&apos;s list. Open an article to try her screen. New articles are added on your own Desk.</span><Link href="/mydesk?tab=a" className="min-h-[44px] px-4 inline-flex items-center rounded-xl bg-brand-500 text-white font-bold">＋ Add a new article</Link></div>}
       {err && <div className="text-red-700">{err}</div>}
       {items && !items.length && <div className="rounded-2xl border bg-white p-5 text-lg">No articles waiting. Thank you.</div>}
       {wait.length > 0 && <><h2 className="text-xl font-bold">Waiting for you ({wait.length})</h2><div className="space-y-2.5">{wait.map(card)}</div></>}
