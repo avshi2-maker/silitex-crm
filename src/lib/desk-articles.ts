@@ -1,4 +1,4 @@
-// desk-articles.ts (src/lib/desk-articles.ts) · updated 07.12.2026 10:40 (Asia/Jerusalem) — v1.33.1 owner {id, resplit} re-splits an article Federica has not started · created 07.12.2026 10:15 — v1.33.0 📰 server only · VERIFIED ARTICLES (table desk_articles). Owner: create / send / take back. Partner (Federica): sees only sent + approved articles, saves her review at any time, approves when every section is ticked. On approval: the verified text + confirmed products go to the knowledge base (WITHOUT prices), ONE owner task + WhatsApp. Prices are shown to the owner only and are never exported or published.
+// desk-articles.ts (src/lib/desk-articles.ts) · updated 07.12.2026 11:25 (Asia/Jerusalem) — v1.33.4 listArticles re-splits by itself any article stored as one block (not started by Federica) · 07.12.2026 10:40 — v1.33.1 owner {id, resplit} re-splits an article Federica has not started · created 07.12.2026 10:15 — v1.33.0 📰 server only · VERIFIED ARTICLES (table desk_articles). Owner: create / send / take back. Partner (Federica): sees only sent + approved articles, saves her review at any time, approves when every section is ticked. On approval: the verified text + confirmed products go to the knowledge base (WITHOUT prices), ONE owner task + WhatsApp. Prices are shown to the owner only and are never exported or published.
 import { serviceClient } from "./server-data";
 import { kbSave, ownerTask } from "./desk-file";
 import { sendWhatsApp, oneLine } from "./whatsapp";
@@ -9,7 +9,10 @@ const toArt = (r: Row): Article => { const rv = (r.review || {}) as Partial<ArtR
 export async function listArticles(partner: string | null): Promise<Article[]> {
   const sb = serviceClient(); if (!sb) return [];
   const { data } = await sb.from("desk_articles").select("*").order("created_at", { ascending: false });
-  return ((data || []) as Row[]).map(toArt).filter((a) => !partner || a.status !== "draft");
+  const all = ((data || []) as Row[]).map(toArt);
+  // self-heal: an article stored as 1–2 giant sections that Federica has not started is re-split with the current splitter
+  for (const x of all) { if (x.sections.length < 3 && x.status !== "approved" && !x.saved_at) { const txt = x.sections.map((q) => q.text).join("\n\n"); const sp = splitArticle(txt.startsWith(x.title) ? txt : x.title + ".\n\n" + txt); const first = sp.sections[0]; if (sp.sections.length > 2 && first) { const w = await sb.from("desk_articles").update({ sections: sp.sections, updated_at: new Date().toISOString() }).eq("id", x.id); if (!w.error) x.sections = sp.sections; } } }
+  return all.filter((a) => !partner || a.status !== "draft");
 }
 async function one(id: string): Promise<Article | null> { const sb = serviceClient(); if (!sb) return null; const { data } = await sb.from("desk_articles").select("*").eq("id", id).maybeSingle(); return data ? toArt(data as Row) : null; }
 /** owner: {create:{title, industry, sections}} · {id, send:true|false} */

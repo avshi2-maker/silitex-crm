@@ -1,4 +1,4 @@
-// article-types.ts (src/lib/article-types.ts) · updated 07.12.2026 10:40 (Asia/Jerusalem) — v1.33.1 splitter also finds headings in PLAIN pasted text (Part N, short numbered titles, Title-Case lines), not only markdown # · created 07.12.2026 10:15 — v1.33.0 📰 VERIFIED ARTICLES — client-safe types + helpers. An English industry article is split into sections at its headings; Federica ticks each section (correct / needs a fix / remove), names the Silitex products that fit (price guide, dosage tip, data sheets) and approves.
+// article-types.ts (src/lib/article-types.ts) · updated 07.12.2026 11:25 (Asia/Jerusalem) — v1.33.4 a run-on block with no line breaks (copy lost them) is cut into sections too (splitFlat) · 07.12.2026 10:40 — v1.33.1 splitter also finds headings in PLAIN pasted text (Part N, short numbered titles, Title-Case lines), not only markdown # · created 07.12.2026 10:15 — v1.33.0 📰 VERIFIED ARTICLES — client-safe types + helpers. An English industry article is split into sections at its headings; Federica ticks each section (correct / needs a fix / remove), names the Silitex products that fit (price guide, dosage tip, data sheets) and approves.
 import type { FqFile } from "./fq-types";
 import { stamp } from "./desk-types";
 export type ArtSection = { i: number; title: string; text: string };
@@ -17,8 +17,25 @@ function heading(ln: string): { level: number; text: string } | null {
   const w = t.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)); if (w.length < 2 || w.length > 14) return null;
   const caps = w.filter((x) => /^[("“]?[A-Z0-9]/.test(x)).length; return caps / w.length >= 0.6 ? { level: 2, text: t } : null;
 }
-/** split a pasted article (markdown or plain text) into title + sections at heading lines */
+/** text that arrived as ONE run-on block (line breaks lost in the copy): put the breaks back where a sentence is glued to the next one ("agents).Detergent") and before numbered points (" 2. Synergy …"), then cut into readable sections — a new section at every numbered point, or after ~900 characters */
+function splitFlat(raw: string): { title: string; sections: ArtSection[] } {
+  const t = raw.replace(/\s+/g, " ").trim().replace(/([.:)”"])(?=[A-Z][a-z])/g, "$1\n").replace(/ (?=\d{1,2}\.\s+[A-Z][a-z])/g, "\n");
+  const lines = t.split("\n").map((x) => x.trim()).filter(Boolean); if (!lines.length) return { title: "", sections: [] };
+  let title = ""; const m = lines[0].match(/^(.{20,170}?[.:])\s+(.*)$/); if (m) { title = m[1].replace(/[.:]$/, ""); lines[0] = m[2]; } else { title = lines[0].slice(0, 140); lines.shift(); }
+  const name = (l: string) => { const n = l.match(/^(\d{1,2}\.\s+[^:.]{4,90})[:.]/); if (n) return n[1]; const w = l.split(" "); return w.slice(0, 8).join(" ").replace(/[,;:.]$/, "") + (w.length > 8 ? "…" : ""); };
+  const out: ArtSection[] = []; let buf: string[] = [];
+  const push = () => { if (buf.length) { out.push({ i: out.length + 1, title: name(buf[0]), text: buf.join("\n") }); buf = []; } };
+  for (const l of lines) { const len = buf.join("\n").length; if (buf.length && (/^\d{1,2}\.\s+[A-Z]/.test(l) || len + l.length > 1100 || len > 800)) push(); buf.push(l); }
+  push(); return { title, sections: out };
+}
+/** split a pasted article (markdown or plain text) into title + sections at heading lines; a run-on block with (almost) no line breaks goes to splitFlat */
 export function splitArticle(raw: string): { title: string; sections: ArtSection[] } {
+  const body = raw.replace(/\r/g, "").trim(); const nl = (body.match(/\n/g) || []).length;
+  if (body.length > 1500 && nl < body.length / 900) return splitFlat(body);
+  const r = splitLines(body); if (r.sections.length < 3 && body.length > 2500) { const f = splitFlat(body); if (f.sections.length > r.sections.length) return f; }
+  return r;
+}
+function splitLines(raw: string): { title: string; sections: ArtSection[] } {
   const lines = raw.replace(/\r/g, "").split("\n"); let title = ""; const out: ArtSection[] = []; let cur: { title: string; buf: string[] } | null = null; let part = ""; let seen = false;
   const push = () => { if (cur) { const text = cleanMd(cur.buf.join("\n")); if (text) out.push({ i: out.length + 1, title: cur.title, text }); } };
   for (let n = 0; n < lines.length; n++) { const ln = lines[n];
