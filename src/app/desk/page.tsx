@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/desk/page.tsx) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
+// page.tsx (src/app/desk/page.tsx) · updated 07.12.2026 10:15 (Asia/Jerusalem) — v1.33.0 + 📰 Articles card · 06.12.2026 18:40 — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import QCard from "@/components/desk/QCard";
@@ -35,6 +35,7 @@ export default function DeskPage() {
           {done.length > 3 && <button type="button" className="text-sm underline text-slate-600" onClick={() => setAll(!all)}>{all ? "Show fewer" : "Show all " + done.length + " answers"}</button>}
         </div>
         <div className="flex-[1_1_280px] min-w-0 space-y-3">
+          <Link href="/desk/articles" className="block rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-4 hover:bg-emerald-100"><div className="font-bold text-lg">📰 Articles for your review →</div><div className="text-sm text-slate-700">One technical article per industry. Tick, correct, add the Silitex products and data sheets.</div></Link>
           <Link href="/desk/focus" className="block rounded-2xl border-2 border-amber-500 bg-amber-50 p-4 hover:bg-amber-100"><div className="font-bold text-lg">🎯 Focus map →</div><div className="text-sm text-slate-700">Avshi&apos;s whole prospect list by industry. One tick per industry: where is Silitex strong?</div></Link>
           <Link href="/desk/prospects" className="block rounded-2xl border-2 border-ink-900 bg-white p-4 hover:bg-amber-50"><div className="font-bold text-lg">Prospect review →</div><div className="text-sm text-slate-600">Israeli customers Avshi would like your view on: where is Silitex strong?</div></Link>
           <AskAvshi />
