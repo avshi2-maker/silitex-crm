@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/mydesk/page.tsx) · updated 07.12.2026 10:55 (Asia/Jerusalem) — v1.33.2 opens on a tab from the address (?tab=a|f|p) · 07.12.2026 10:15 — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
+// page.tsx (src/app/mydesk/page.tsx) · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered English tabs (1 Questions · 2 Articles · 3 Focus map · 4 Prospects) + Federica's link for each tab + Copy invitation · 07.12.2026 10:55 — v1.33.2 opens on a tab from the address (?tab=a|f|p) · 07.12.2026 10:15 — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
 import { useLang } from "@/i18n";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -8,6 +8,8 @@ import OwnerQ from "@/components/desk/OwnerQ";
 import OwnerProspects from "@/components/desk/OwnerProspects";
 import OwnerFocus from "@/components/desk/OwnerFocus";
 import OwnerArticles from "@/components/desk/OwnerArticles";
+import HerLink from "@/components/desk/HerLink";
+import { DESK_AREAS } from "@/lib/desk-areas";
 import { Card, H1, Badge } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { isPending, type DeskQ } from "@/lib/desk-types";
@@ -24,12 +26,13 @@ export default function MyDesk() {
   const tabCls = (on: boolean) => "px-4 py-2 rounded-full border text-sm font-bold " + (on ? "bg-ink-900 text-amber-300 border-ink-900" : "bg-white");
   return (
     <div className="space-y-4">
-      <H1 sub={tr("שואלים פעם אחת, פדריקה עונה ב-CRM בזמנה, וכל תשובה נשמרת במאגר. בלי לרדוף אחרי מיילים.")}>{tr("📬 דסק Silitex")}</H1>
-      <div className="flex flex-wrap items-center gap-2 text-sm">
+      <H1 sub={tr("שואלים פעם אחת, פדריקה עונה ב-CRM בזמנה, וכל תשובה נשמרת במאגר. בלי לרדוף אחרי מיילים.")}>📬 Federica Desk — my side</H1>
+      <nav dir="ltr" aria-label="Federica Desk" className="flex flex-wrap gap-2">{DESK_AREAS.map((a) => <button key={a.k} type="button" aria-pressed={tab === a.k} className={"min-h-[48px] px-5 rounded-xl border-2 text-base font-bold " + (tab === a.k ? "bg-ink-900 text-amber-300 border-ink-900" : "bg-white border-slate-300 hover:border-ink-900")} onClick={() => setTab(a.k)}>{a.n} · {a.icon} {a.t}</button>)}</nav>
+      <HerLink area={DESK_AREAS.find((a) => a.k === tab) || DESK_AREAS[0]} />
+      {tab === "q" && <div className="flex flex-wrap items-center gap-2 text-sm">
         <Badge tone="amber">{pending.length} {tr("ממתינות (")}{pending.filter((q) => q.fresh).length} {tr("חדשות)")}</Badge><Badge tone="green">{doneToday} {tr("נענו היום")}</Badge><Badge tone="slate">{done.length} {tr("תשובות שמורות")}</Badge>
-        <Link href="/desk" className="underline text-brand-700">{tr("👁️ מה פדריקה רואה")}</Link><Link href="/partners" className="underline text-brand-700">{tr("שאלות מפדריקה אליי")}</Link>
-        <span className="ms-auto flex gap-2"><button type="button" className={tabCls(tab === "q")} onClick={() => setTab("q")}>{tr("שאלות ותשובות")}</button><button type="button" className={tabCls(tab === "f")} onClick={() => setTab("f")}>{tr("🎯 מפת המיקוד")}</button><button type="button" className={tabCls(tab === "a")} onClick={() => setTab("a")}>{tr("📰 מאמרים מאומתים")}</button><button type="button" className={tabCls(tab === "p")} onClick={() => setTab("p")}>{tr("לקוחות לפדריקה")}</button></span>
-      </div>
+        <Link href="/partners" className="underline text-brand-700">{tr("שאלות מפדריקה אליי")}</Link>
+      </div>}
       {err && <Card className="text-red-700">{err}</Card>}
       {tab === "q" && (<>
         <AskBox leads={ready ? state.leads.map((l) => ({ id: l.id, name: l.name })) : []} onCreated={(q) => setItems((x) => [q, ...(x || [])])} />

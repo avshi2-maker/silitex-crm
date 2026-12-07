@@ -1,5 +1,6 @@
 "use client";
-// page.tsx (src/app/desk/page.tsx) · updated 07.12.2026 10:15 (Asia/Jerusalem) — v1.33.0 + 📰 Articles card · 06.12.2026 18:40 — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
+// page.tsx (src/app/desk/page.tsx) · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered tabs on top (FedTabs) replace the three side cards · 07.12.2026 10:15 — v1.33.0 + 📰 Articles card · 06.12.2026 18:40 — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
+import FedTabs from "@/components/desk/FedTabs";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import QCard from "@/components/desk/QCard";
@@ -22,6 +23,7 @@ export default function DeskPage() {
   const fresh = pending.filter((q) => q.fresh).length; const name = who ? who.charAt(0).toUpperCase() + who.slice(1) : "Federica";
   return (
     <div dir="ltr" className="space-y-4 text-left max-w-6xl">
+      <FedTabs on="q" />
       <div><div className="text-sm text-slate-500">Hello {name}{!who && " (owner preview — this is what Federica sees)"}</div>
         <h1 className="text-3xl font-extrabold text-ink-900">Silitex Desk — {items ? pending.length : "…"} {pending.length === 1 ? "question is" : "questions are"} waiting{fresh > 0 && <span className="ms-2 align-middle text-sm px-2.5 py-1 rounded-full bg-amber-500 text-ink-900 font-extrabold">{fresh} NEW</span>}</h1></div>
       <div className="rounded-2xl bg-ink-900 text-white px-5 py-4 text-base">✍️ <b className="text-amber-300">Federica, please fill and send at your own pace.</b> No deadline, one question at a time. A short answer is fine, in English or Italian. Nothing is sent by e-mail — Avshi sees each answer in his CRM, and it is kept so he never asks the same thing twice.</div>
@@ -35,9 +37,6 @@ export default function DeskPage() {
           {done.length > 3 && <button type="button" className="text-sm underline text-slate-600" onClick={() => setAll(!all)}>{all ? "Show fewer" : "Show all " + done.length + " answers"}</button>}
         </div>
         <div className="flex-[1_1_280px] min-w-0 space-y-3">
-          <Link href="/desk/articles" className="block rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-4 hover:bg-emerald-100"><div className="font-bold text-lg">📰 Articles for your review →</div><div className="text-sm text-slate-700">One technical article per industry. Tick, correct, add the Silitex products and data sheets.</div></Link>
-          <Link href="/desk/focus" className="block rounded-2xl border-2 border-amber-500 bg-amber-50 p-4 hover:bg-amber-100"><div className="font-bold text-lg">🎯 Focus map →</div><div className="text-sm text-slate-700">Avshi&apos;s whole prospect list by industry. One tick per industry: where is Silitex strong?</div></Link>
-          <Link href="/desk/prospects" className="block rounded-2xl border-2 border-ink-900 bg-white p-4 hover:bg-amber-50"><div className="font-bold text-lg">Prospect review →</div><div className="text-sm text-slate-600">Israeli customers Avshi would like your view on: where is Silitex strong?</div></Link>
           <AskAvshi />
           <div className="rounded-2xl border bg-white p-4 text-sm text-slate-600 space-y-2"><div className="font-bold text-ink-900">What you can open here</div>
             {OPEN.map((o) => <Link key={o.href} href={o.href} className={openCls}><span className="text-xl">{o.icon}</span><span><b className="block text-ink-900">{o.t}</b>{o.d}</span></Link>)}

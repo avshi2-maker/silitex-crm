@@ -1,5 +1,6 @@
 "use client";
-// page.tsx (src/app/desk/focus/page.tsx) · updated 06.12.2026 19:00 (Asia/Jerusalem) — v1.32.1 numbers now come from the Potential engine (website scans: matched, est. t/yr, top Silitex grades) · company names OFF by default (Silitex distributor rule) — Avshi switches them on · created 06.12.2026 18:40 — v1.32.0 🎯 FOCUS MAP — Federica's side (English): Avshi's whole prospect list by industry; one tick per industry (Strong / Possible / Not for us) + a remark; an industry opens to its customers (name, city, website, short note) with a "start with this one" tick; visible "Save my ticks" button. The owner sees the same page as a read-only preview.
+// page.tsx (src/app/desk/focus/page.tsx) · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 FedTabs on top · updated 06.12.2026 19:00 (Asia/Jerusalem) — v1.32.1 numbers now come from the Potential engine (website scans: matched, est. t/yr, top Silitex grades) · company names OFF by default (Silitex distributor rule) — Avshi switches them on · created 06.12.2026 18:40 — v1.32.0 🎯 FOCUS MAP — Federica's side (English): Avshi's whole prospect list by industry; one tick per industry (Strong / Possible / Not for us) + a remark; an industry opens to its customers (name, city, website, short note) with a "start with this one" tick; visible "Save my ticks" button. The owner sees the same page as a read-only preview.
+import FedTabs from "@/components/desk/FedTabs";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { MARKS, stamp, type Mark } from "@/lib/desk-types";
@@ -39,7 +40,7 @@ export default function DeskFocus() {
   const chip = (k: typeof flt, t: string) => <button type="button" className={"px-3.5 py-2 rounded-full text-sm border " + (flt === k ? "bg-ink-900 text-white border-ink-900 font-semibold" : "bg-white")} onClick={() => setFlt(k)}>{t}</button>;
   return (
     <div dir="ltr" className="space-y-4 text-left max-w-6xl">
-      <div><Link href="/desk" className="text-sm underline text-slate-600">← Silitex Desk</Link>
+      <div><FedTabs on="f" />
         <h1 className="text-3xl font-extrabold text-ink-900">Where is Silitex strong in Israel?</h1>
         <p className="text-slate-600 max-w-4xl">Avshi&apos;s full prospect list: {d ? d.total : "…"} Israeli producers in {items.length || "…"} industries. One tick per industry, and a short remark where you know more. Sapirim is small, so your ticks decide where the next years of sales effort go.</p></div>
       <div className="rounded-2xl bg-ink-900 text-white px-5 py-4 text-[15px]"><b className="text-amber-300">Federica, please tick at your own pace.</b> Strong = our product fits technically and the price can win. Possible = fits, but price or approval is hard. Not for us = do not spend time here.</div>
