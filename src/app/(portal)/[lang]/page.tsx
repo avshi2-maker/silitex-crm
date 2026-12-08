@@ -1,4 +1,4 @@
-// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 08.12.2026 12:10 (Asia/Jerusalem) — v1.39.1 light-green page, alternate bands lighter · 08.12.2026 12:00 — v1.39.0 + foam-control band (3 pictures + silent clip) · 08.12.2026 11:40 — v1.38.0 NEW LOOK home: navy first screen (headline · commitment text · two buttons · silent hair clip), numbers strip, one finder box (search + AI), 14 industry photo tiles, technologies, manufacturer band (ISO), packs, regulation · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 meta description carries the supply pitch · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
+// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 08.12.2026 16:35 (Asia/Jerusalem) — v1.43.2 hero clip through AutoVideo (plays on Android when autoplay is refused) · 08.12.2026 12:10 — v1.39.1 light-green page, alternate bands lighter · 08.12.2026 12:00 — v1.39.0 + foam-control band (3 pictures + silent clip) · 08.12.2026 11:40 — v1.38.0 NEW LOOK home: navy first screen (headline · commitment text · two buttons · silent hair clip), numbers strip, one finder box (search + AI), 14 industry photo tiles, technologies, manufacturer band (ISO), packs, regulation · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 meta description carries the supply pitch · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
 import Link from "next/link";
 import type { Metadata } from "next";
 import PortalPage from "@/portal/components/PortalPage";
@@ -6,6 +6,7 @@ import CodeFinder from "@/portal/components/CodeFinder";
 import IndustryTiles from "@/portal/components/IndustryTiles";
 import SupplyPitch from "@/portal/components/SupplyPitch";
 import FoamDemo from "@/portal/components/FoamDemo";
+import AutoVideo from "@/portal/components/AutoVideo";
 import { MT } from "@/portal/match";
 import { pt } from "@/portal/i18n";
 import { meta } from "@/portal/seo";
@@ -20,7 +21,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: PLa
 export default async function Home({ params }: { params: Promise<{ lang: PLang }> }) {
   const { lang } = await params; const t = (k: string) => pt(lang, k); const h = (k: string) => ht(lang, k); const b = "/" + lang;
   const wrap = "max-w-7xl mx-auto px-4"; const h2 = "text-[28px] font-bold";
-  const video = '<video src="/assets/portal/hero-hair.mp4" poster="/assets/portal/hero-hair.jpg" autoplay muted loop playsinline preload="metadata" aria-label="' + h("video").replace(/"/g, "") + '" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#17406B"></video>';
   const stats: [string | number, string][] = [[35, h("years")], [P_PRODUCTS.length, t("products")], [P_FAMILIES.length, t("alternatives")], [P_INDUSTRIES.length, t("industries")]];
   const arrow = lang === "he" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6";
   return (
@@ -37,7 +37,7 @@ export default async function Home({ params }: { params: Promise<{ lang: PLang }
               <a href="#finder" className="min-h-[52px] px-7 inline-flex items-center rounded-md border-2 border-white text-white font-bold text-lg hover:bg-white/10">{h("cta2")}</a>
             </div>
           </div>
-          <div className="flex-[0_1_340px] min-w-[240px] mx-auto" dangerouslySetInnerHTML={{ __html: video }} />
+          <div className="flex-[0_1_340px] min-w-[240px] mx-auto"><AutoVideo src="/assets/portal/hero-hair.mp4" poster="/assets/portal/hero-hair.jpg" label={h("video")} bg="#17406B" /></div>
         </div>
       </section>
       <section className="border-b border-slate-200">
