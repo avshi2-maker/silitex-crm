@@ -1,10 +1,11 @@
-// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 08.12.2026 11:40 (Asia/Jerusalem) — v1.38.0 NEW LOOK home: navy first screen (headline · commitment text · two buttons · silent hair clip), numbers strip, one finder box (search + AI), 14 industry photo tiles, technologies, manufacturer band (ISO), packs, regulation · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 meta description carries the supply pitch · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
+// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 08.12.2026 12:00 (Asia/Jerusalem) — v1.39.0 + foam-control band (3 pictures + silent clip) · 08.12.2026 11:40 — v1.38.0 NEW LOOK home: navy first screen (headline · commitment text · two buttons · silent hair clip), numbers strip, one finder box (search + AI), 14 industry photo tiles, technologies, manufacturer band (ISO), packs, regulation · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 meta description carries the supply pitch · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
 import Link from "next/link";
 import type { Metadata } from "next";
 import PortalPage from "@/portal/components/PortalPage";
 import CodeFinder from "@/portal/components/CodeFinder";
 import IndustryTiles from "@/portal/components/IndustryTiles";
 import SupplyPitch from "@/portal/components/SupplyPitch";
+import FoamDemo from "@/portal/components/FoamDemo";
 import { MT } from "@/portal/match";
 import { pt } from "@/portal/i18n";
 import { meta } from "@/portal/seo";
@@ -53,6 +54,7 @@ export default async function Home({ params }: { params: Promise<{ lang: PLang }
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">{SX_TECH.map((x) => <Link key={x.key} href={b + "/technologies"} className="min-h-[56px] px-4 flex items-center justify-between gap-3 border border-slate-300 rounded-md font-bold bg-white hover:border-brand-500"><span>{tx(x.title, lang)}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" className="shrink-0 stroke-brand-500"><path d={arrow} /></svg></Link>)}</div>
         </div>
       </section>
+      <FoamDemo lang={lang} clip />
       <section className="border-t border-slate-200">
         <div className={wrap + " py-14 space-y-5"}>
           <div><h2 className={h2}>{h("maker")}</h2><p className="mt-1 text-slate-600 max-w-3xl">{h("makerLead")}</p></div>

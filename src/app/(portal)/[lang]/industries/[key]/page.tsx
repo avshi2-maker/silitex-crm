@@ -1,4 +1,4 @@
-// page.tsx (src/app/(portal)/[lang]/industries/[key]/page.tsx) · updated 08.12.2026 11:40 (Asia/Jerusalem) — v1.38.0 NEW LOOK: industry picture on top; leather / oil & gas / print pages = Silitex range block only (no catalogue table) · 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 cosmetics = full landing text (CosmeticsLanding); every industry: 'The Silitex range' block parsed from silitex.it (SilitexRange) · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 LANDING PAGE: heading '<industry> — industrial silicones', contact buttons in the first screen, 📦 supply pitch box, product count · 18.10.2026 18:35 (Asia/Jerusalem) — phone layout — PUBLIC PORTAL industry page: typical questions + matching Silitex products (catalogue 2026) with key data and links
+// page.tsx (src/app/(portal)/[lang]/industries/[key]/page.tsx) · updated 08.12.2026 12:00 (Asia/Jerusalem) — v1.39.0 foam-control band on the antifoam industries · 08.12.2026 11:40 — v1.38.0 NEW LOOK: industry picture on top; leather / oil & gas / print pages = Silitex range block only (no catalogue table) · 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 cosmetics = full landing text (CosmeticsLanding); every industry: 'The Silitex range' block parsed from silitex.it (SilitexRange) · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 LANDING PAGE: heading '<industry> — industrial silicones', contact buttons in the first screen, 📦 supply pitch box, product count · 18.10.2026 18:35 (Asia/Jerusalem) — phone layout — PUBLIC PORTAL industry page: typical questions + matching Silitex products (catalogue 2026) with key data and links
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -12,6 +12,7 @@ import ContactButtons from "@/portal/components/ContactButtons";
 import SupplyPitch from "@/portal/components/SupplyPitch";
 import CosmeticsLanding from "@/portal/components/CosmeticsLanding";
 import SilitexRange from "@/portal/components/SilitexRange";
+import FoamDemo, { FOAM_INDUSTRIES } from "@/portal/components/FoamDemo";
 import { IND, PITCH } from "@/portal/pitch";
 export const dynamicParams = false;
 export function generateStaticParams() { return PORTAL_LANGS.flatMap((lang) => P_INDUSTRIES.map((i) => ({ lang, key: i.key }))); }
@@ -29,6 +30,7 @@ export default async function Industry({ params }: { params: Promise<{ lang: PLa
       <section className="space-y-2"><h1 className="text-3xl font-bold">{i.name[lang]} — {IND.suffix[lang]}</h1><p className="text-slate-700">{rows.length ? t("indIntro") : IND_SUB[key]?.[lang]}</p>{rows.length > 0 && <p className="text-sm text-slate-500">{rows.length} {IND.count[lang]}</p>}
         <ContactButtons lang={lang} place={"industry-" + key} /></section>
       {key === "cosm" && <CosmeticsLanding lang={lang} />}
+      {FOAM_INDUSTRIES.includes(key) && <FoamDemo lang={lang} />}
       <SupplyPitch lang={lang} />
       <SilitexRange lang={lang} ind={key} appKey={isExtraInd(key) ? key : undefined} />
       {qs.length > 0 && <section><h2 className="font-bold mb-1">{t("typicalQ")}</h2><ul className="list-disc ps-6 text-slate-700">{qs.map((q) => <li key={q}>{q}</li>)}</ul></section>}
