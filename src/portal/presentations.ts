@@ -1,10 +1,10 @@
-// presentations.ts (src/portal/presentations.ts) · updated 08.12.2026 17:15 (Asia/Jerusalem) — v1.45.0 + third talk: Jessica (Silitex commercial back office) at Making Cosmetics 2026, Milan — from the Hebrew page + Italian transcript Avshi supplied; only what she says, the "benefits for distributors" layer and the form addressed to the Silitex back office are left out; exhibition name and year now confirmed by this transcript · 08.12.2026 17:00 — v1.44.0 + second talk: a Silitex sales representative on tailor-made products, purchasing policy and the lean company (from the Hebrew page Avshi supplied; "Seatex" corrected to Silitex; only what the speaker says, no added benefit claims; his name left out until confirmed) · 08.12.2026 13:10 — v1.43.0 the LinkedIn embed (Italian lecture) is removed (Avshi); the page now shows the lecture as a written summary in the page language. Source: Silitex video on LinkedIn (Making Cosmetics), Hebrew text supplied by Avshi 08/12/2026; ingredient names corrected against the Silitex 2026 cosmetics catalogue. "Not flammable" for the 1.5 cSt dimethicone is as stated in the Silitex catalogue. Speaker name and booth number are left out until confirmed with Silitex. · created 08.12.2026 12:50 — v1.42.0
+// presentations.ts (src/portal/presentations.ts) · updated 08.12.2026 17:25 (Asia/Jerusalem) — v1.46.0 each talk gets its own page (/presentations/<key>); date = day published on sapirim.com · 08.12.2026 17:15 — v1.45.0 + third talk: Jessica (Silitex commercial back office) at Making Cosmetics 2026, Milan — from the Hebrew page + Italian transcript Avshi supplied; only what she says, the "benefits for distributors" layer and the form addressed to the Silitex back office are left out; exhibition name and year now confirmed by this transcript · 08.12.2026 17:00 — v1.44.0 + second talk: a Silitex sales representative on tailor-made products, purchasing policy and the lean company (from the Hebrew page Avshi supplied; "Seatex" corrected to Silitex; only what the speaker says, no added benefit claims; his name left out until confirmed) · 08.12.2026 13:10 — v1.43.0 the LinkedIn embed (Italian lecture) is removed (Avshi); the page now shows the lecture as a written summary in the page language. Source: Silitex video on LinkedIn (Making Cosmetics), Hebrew text supplied by Avshi 08/12/2026; ingredient names corrected against the Silitex 2026 cosmetics catalogue. "Not flammable" for the 1.5 cSt dimethicone is as stated in the Silitex catalogue. Speaker name and booth number are left out until confirmed with Silitex. · created 08.12.2026 12:50 — v1.42.0
 import type { PLang } from "./config";
 type T = Record<PLang, string>;
-export type Talk = { key: string; title: T; intro: T; points: { h: T; p: T; products: string[] }[]; quote?: T; ctaH: T; ctaP: T; source: T };
+export type Talk = { key: string; date: string; title: T; intro: T; points: { h: T; p: T; products: string[] }[]; quote?: T; ctaH: T; ctaP: T; source: T };
 export const TALKS: Talk[] = [
   {
-    key: "hair-serums",
+    key: "hair-serums", date: "2026-12-08",
     title: { he: "פתרונות סיליקון לפורמולציות שיער מבית Silitex", en: "Silitex silicone solutions for hair-care formulations", ru: "Силиконовые решения Silitex для рецептур по уходу за волосами", it: "Soluzioni siliconiche Silitex per formulazioni capelli" },
     intro: {
       he: "בתערוכת Making Cosmetics 2026 במילאנו הציג הקוסמטולוג של Silitex דוגמאות של מוצרים מוגמרים, שמראות איך משלבים את חומרי הגלם של Silitex בפיתוח פורמולציות קוסמטיות לשיער.",
@@ -39,7 +39,7 @@ export const TALKS: Talk[] = [
     source: { he: "מקור: הרצאה מצולמת של Silitex (באיטלקית), LinkedIn. סיכום ותרגום: ספירים.", en: "Source: a recorded Silitex talk (in Italian), LinkedIn. Summary and translation: Sapirim.", ru: "Источник: видеозапись выступления Silitex (на итальянском), LinkedIn. Краткое изложение и перевод: Sapirim.", it: "Fonte: intervento video di Silitex (in italiano), LinkedIn. Sintesi e traduzione: Sapirim." },
   },
   {
-    key: "partner-view",
+    key: "partner-view", date: "2026-12-08",
     title: { he: "למה עובדים עם Silitex: מבט של איש מכירות מהשטח", en: "Why work with Silitex: a sales representative's view from the field", ru: "Почему работают с Silitex: взгляд торгового представителя", it: "Perché lavorare con Silitex: il punto di vista di un agente sul campo" },
     intro: {
       he: "נציג מכירות שעובד עם Silitex ארבע שנים ברחבי איטליה, בעיקר במרכז ובדרום, מסביר בסרטון מה הלקוחות שלו מעריכים בחברה. אלה שלוש הנקודות שהוא מעלה.",
@@ -75,7 +75,7 @@ export const TALKS: Talk[] = [
     source: { he: "מקור: סרטון של Silitex (באיטלקית), LinkedIn. סיכום ותרגום חופשי: ספירים.", en: "Source: a Silitex video (in Italian), LinkedIn. Summary and free translation: Sapirim.", ru: "Источник: видео Silitex (на итальянском), LinkedIn. Краткое изложение и вольный перевод: Sapirim.", it: "Fonte: video di Silitex (in italiano), LinkedIn. Sintesi e traduzione libera: Sapirim." },
   },
   {
-    key: "back-office",
+    key: "back-office", date: "2026-12-08",
     title: { he: "מהתערוכה לפרויקט: איך Silitex מלווה לקוח", en: "From the exhibition to a project: how Silitex follows up with a customer", ru: "От выставки к проекту: как Silitex сопровождает клиента", it: "Dalla fiera al progetto: come Silitex segue il cliente" },
     intro: {
       he: "ג'סיקה מצוות הבק-אופיס המסחרי של Silitex מסכמת בסרטון את היום השני בתערוכת Making Cosmetics 2026 במילאנו, ומתארת איך החברה עובדת עם לקוחות.",
@@ -111,7 +111,9 @@ export const TALKS: Talk[] = [
     source: { he: "מקור: סרטון של Silitex (באיטלקית), Making Cosmetics 2026, LinkedIn. סיכום ותרגום: ספירים.", en: "Source: a Silitex video (in Italian), Making Cosmetics 2026, LinkedIn. Summary and translation: Sapirim.", ru: "Источник: видео Silitex (на итальянском), Making Cosmetics 2026, LinkedIn. Краткое изложение и перевод: Sapirim.", it: "Fonte: video di Silitex, Making Cosmetics 2026, LinkedIn. Sintesi: Sapirim." },
   },
 ];
-export const PR: Record<"nav" | "title" | "lead" | "ask" | "prods", T> = {
+export const PR: Record<"nav" | "title" | "lead" | "ask" | "prods" | "read" | "all", T> = {
+  read: { he: "לקריאה", en: "Read", ru: "Читать", it: "Leggi" },
+  all: { he: "כל המצגות", en: "All presentations", ru: "Все презентации", it: "Tutte le presentazioni" },
   nav: { he: "מצגות", en: "Presentations", ru: "Презентации", it: "Presentazioni" },
   title: { he: "מצגות Silitex", en: "Silitex presentations", ru: "Презентации Silitex", it: "Presentazioni Silitex" },
   lead: { he: "מצגות והרצאות של Silitex, מסוכמות בשפה שלכם.", en: "Silitex presentations and talks, summarised in your language.", ru: "Презентации и выступления Silitex в кратком изложении на вашем языке.", it: "Presentazioni e interventi di Silitex, riassunti nella vostra lingua." },
