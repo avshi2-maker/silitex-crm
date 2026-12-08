@@ -1,4 +1,4 @@
-// FoamDemo.tsx (src/portal/components/FoamDemo.tsx) · created 08.12.2026 12:00 (Asia/Jerusalem) — v1.39.0 foam-control band: three pictures (drop · foam collapsing · calm liquid) + optional silent clip. Home page (with clip) and the industry pages where antifoams lead (agro · detergents · water · paper · paints · oil & gas). Pictures are illustrations and labelled so.
+// FoamDemo.tsx (src/portal/components/FoamDemo.tsx) · updated 08.12.2026 12:25 (Asia/Jerusalem) — v1.40.0 button opens the antifoams list (/products?f=antifoam) · created 08.12.2026 12:00 — v1.39.0 foam-control band: three pictures (drop · foam collapsing · calm liquid) + optional silent clip. Home page (with clip) and the industry pages where antifoams lead (agro · detergents · water · paper · paints · oil & gas). Pictures are illustrations and labelled so.
 import Link from "next/link";
 import type { PLang } from "../config";
 import { ht } from "../home";
@@ -17,7 +17,7 @@ export default function FoamDemo({ lang, clip }: { lang: PLang; clip?: boolean }
               <img src={"/assets/portal/foam-" + n + ".jpg"} alt="" loading="lazy" width={640} height={800} className="block w-full aspect-[4/5] object-cover rounded-md" />
               <div className="mt-2 text-sm font-semibold"><span className="text-amber-300">{n}.</span> {h("foam" + n)}</div>
             </li>))}</ol>
-          <div className="flex flex-wrap items-center gap-4"><Link href={"/" + lang + "#finder"} className="min-h-[48px] px-6 inline-flex items-center rounded-md bg-white text-ink-900 font-bold hover:bg-slate-100">{h("foamBtn")}</Link><span className="text-xs text-slate-400">{h("foamNote")}</span></div>
+          <div className="flex flex-wrap items-center gap-4"><Link href={"/" + lang + "/products?f=antifoam"} className="min-h-[48px] px-6 inline-flex items-center rounded-md bg-white text-ink-900 font-bold hover:bg-slate-100">{h("foamBtn")}</Link><span className="text-xs text-slate-400">{h("foamNote")}</span></div>
         </div>
         {clip && <div className="flex-[0_1_260px] min-w-[200px] mx-auto" dangerouslySetInnerHTML={{ __html: video }} />}
       </div>
