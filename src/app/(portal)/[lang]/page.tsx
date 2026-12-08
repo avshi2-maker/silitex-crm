@@ -1,4 +1,4 @@
-// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 08.12.2026 12:00 (Asia/Jerusalem) — v1.39.0 + foam-control band (3 pictures + silent clip) · 08.12.2026 11:40 — v1.38.0 NEW LOOK home: navy first screen (headline · commitment text · two buttons · silent hair clip), numbers strip, one finder box (search + AI), 14 industry photo tiles, technologies, manufacturer band (ISO), packs, regulation · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 meta description carries the supply pitch · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
+// page.tsx (src/app/(portal)/[lang]/page.tsx) · updated 08.12.2026 12:10 (Asia/Jerusalem) — v1.39.1 light-green page, alternate bands lighter · 08.12.2026 12:00 — v1.39.0 + foam-control band (3 pictures + silent clip) · 08.12.2026 11:40 — v1.38.0 NEW LOOK home: navy first screen (headline · commitment text · two buttons · silent hair clip), numbers strip, one finder box (search + AI), 14 industry photo tiles, technologies, manufacturer band (ISO), packs, regulation · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 meta description carries the supply pitch · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 📦 supply pitch box under the first screen; industries: cosmetics first, rest A–Z · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 contact buttons in the first screen (WhatsApp · call · form) · 20.10.2026 18:40 (Asia/Jerusalem) — finder: free-text example chip · 18:30 — free match report banner · 18.10.2026 18:05 — PUBLIC PORTAL home: who we are, competitor-code finder, industries grid, regulation teaser, latest FAQ.
 import Link from "next/link";
 import type { Metadata } from "next";
 import PortalPage from "@/portal/components/PortalPage";
@@ -43,7 +43,7 @@ export default async function Home({ params }: { params: Promise<{ lang: PLang }
       <section className="border-b border-slate-200">
         <div className={wrap + " py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"}>{stats.map(([n, label]) => <div key={label}><div className="text-[40px] leading-tight font-bold text-brand-500">{n}</div><div className="text-slate-600">{label}</div></div>)}</div>
       </section>
-      <section className="bg-slate-50">
+      <section className="bg-white/60">
         <div className={wrap + " py-14"}><CodeFinder lang={lang} title={t("finder")} hint={t("finderHint")} none={t("finderNone")} note={h("aiNote")} examples={["DOWSIL 1520", "Dow Corning 556", "SILFOAM SE 47", "BELSIL", "TEGO Antifoam", NEED_EX[lang]]} /></div>
       </section>
       <section id="industries" className="scroll-mt-4">
@@ -61,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ lang: PLang }
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">{MAKER_CERTS.map((c) => <div key={c.code} className="border border-slate-300 rounded-lg p-4"><div className="text-lg font-bold text-brand-500" dir="ltr">{c.code}</div><div className="text-slate-600">{c.what[lang]}</div></div>)}</div>
         </div>
       </section>
-      <section className="bg-slate-50"><div className={wrap + " py-14"}><SupplyPitch lang={lang} /></div></section>
+      <section className="bg-white/60"><div className={wrap + " py-14"}><SupplyPitch lang={lang} /></div></section>
       <section>
         <div className={wrap + " py-14 flex flex-wrap items-center justify-between gap-6"}>
           <div className="flex-[999_1_520px] min-w-0"><h2 className="text-[26px] font-bold">{t("regulation")}</h2><p className="mt-1 text-slate-600">{t("regIntro")}</p></div>
