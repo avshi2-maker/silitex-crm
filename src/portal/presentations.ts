@@ -1,4 +1,4 @@
-// presentations.ts (src/portal/presentations.ts) · updated 08.12.2026 17:00 (Asia/Jerusalem) — v1.44.0 + second talk: a Silitex sales representative on tailor-made products, purchasing policy and the lean company (from the Hebrew page Avshi supplied; "Seatex" corrected to Silitex; only what the speaker says, no added benefit claims; his name left out until confirmed) · 08.12.2026 13:10 — v1.43.0 the LinkedIn embed (Italian lecture) is removed (Avshi); the page now shows the lecture as a written summary in the page language. Source: Silitex video on LinkedIn (Making Cosmetics), Hebrew text supplied by Avshi 08/12/2026; ingredient names corrected against the Silitex 2026 cosmetics catalogue. "Not flammable" for the 1.5 cSt dimethicone is as stated in the Silitex catalogue. Speaker name and booth number are left out until confirmed with Silitex. · created 08.12.2026 12:50 — v1.42.0
+// presentations.ts (src/portal/presentations.ts) · updated 08.12.2026 17:15 (Asia/Jerusalem) — v1.45.0 + third talk: Jessica (Silitex commercial back office) at Making Cosmetics 2026, Milan — from the Hebrew page + Italian transcript Avshi supplied; only what she says, the "benefits for distributors" layer and the form addressed to the Silitex back office are left out; exhibition name and year now confirmed by this transcript · 08.12.2026 17:00 — v1.44.0 + second talk: a Silitex sales representative on tailor-made products, purchasing policy and the lean company (from the Hebrew page Avshi supplied; "Seatex" corrected to Silitex; only what the speaker says, no added benefit claims; his name left out until confirmed) · 08.12.2026 13:10 — v1.43.0 the LinkedIn embed (Italian lecture) is removed (Avshi); the page now shows the lecture as a written summary in the page language. Source: Silitex video on LinkedIn (Making Cosmetics), Hebrew text supplied by Avshi 08/12/2026; ingredient names corrected against the Silitex 2026 cosmetics catalogue. "Not flammable" for the 1.5 cSt dimethicone is as stated in the Silitex catalogue. Speaker name and booth number are left out until confirmed with Silitex. · created 08.12.2026 12:50 — v1.42.0
 import type { PLang } from "./config";
 type T = Record<PLang, string>;
 export type Talk = { key: string; title: T; intro: T; points: { h: T; p: T; products: string[] }[]; quote?: T; ctaH: T; ctaP: T; source: T };
@@ -7,10 +7,10 @@ export const TALKS: Talk[] = [
     key: "hair-serums",
     title: { he: "פתרונות סיליקון לפורמולציות שיער מבית Silitex", en: "Silitex silicone solutions for hair-care formulations", ru: "Силиконовые решения Silitex для рецептур по уходу за волосами", it: "Soluzioni siliconiche Silitex per formulazioni capelli" },
     intro: {
-      he: "בתערוכת Making Cosmetics הציג הקוסמטולוג של Silitex דוגמאות של מוצרים מוגמרים, שמראות איך משלבים את חומרי הגלם של Silitex בפיתוח פורמולציות קוסמטיות לשיער.",
-      en: "At the Making Cosmetics exhibition, the Silitex cosmetologist presented finished-product examples showing how Silitex raw materials are used in developing hair-care formulations.",
-      ru: "На выставке Making Cosmetics косметолог Silitex представил примеры готовых продуктов, показывающие, как сырьё Silitex используется при разработке рецептур по уходу за волосами.",
-      it: "Alla fiera Making Cosmetics il cosmetologo di Silitex ha presentato esempi di prodotti finiti che mostrano come le materie prime Silitex si inseriscono nello sviluppo di formulazioni per capelli.",
+      he: "בתערוכת Making Cosmetics 2026 במילאנו הציג הקוסמטולוג של Silitex דוגמאות של מוצרים מוגמרים, שמראות איך משלבים את חומרי הגלם של Silitex בפיתוח פורמולציות קוסמטיות לשיער.",
+      en: "At the Making Cosmetics 2026 exhibition in Milan, the Silitex cosmetologist presented finished-product examples showing how Silitex raw materials are used in developing hair-care formulations.",
+      ru: "На выставке Making Cosmetics 2026 в Милане косметолог Silitex представил примеры готовых продуктов, показывающие, как сырьё Silitex используется при разработке рецептур по уходу за волосами.",
+      it: "Alla fiera Making Cosmetics 2026 di Milano il cosmetologo di Silitex ha presentato esempi di prodotti finiti che mostrano come le materie prime Silitex si inseriscono nello sviluppo di formulazioni per capelli.",
     },
     points: [
       {
@@ -73,6 +73,42 @@ export const TALKS: Talk[] = [
     ctaH: { he: "יש לכם דרישה מיוחדת בפורמולציה?", en: "Do you have a special formulation requirement?", ru: "У вас особое требование к рецептуре?", it: "Avete un'esigenza formulativa particolare?" },
     ctaP: { he: "ספרו לנו מה נדרש, ונבדוק מול Silitex מה אפשר להתאים.", en: "Tell us what you need and we will check with Silitex what can be tailored.", ru: "Расскажите, что требуется, и мы уточним у Silitex, что можно адаптировать.", it: "Diteci che cosa vi serve e verificheremo con Silitex che cosa si può adattare." },
     source: { he: "מקור: סרטון של Silitex (באיטלקית), LinkedIn. סיכום ותרגום חופשי: ספירים.", en: "Source: a Silitex video (in Italian), LinkedIn. Summary and free translation: Sapirim.", ru: "Источник: видео Silitex (на итальянском), LinkedIn. Краткое изложение и вольный перевод: Sapirim.", it: "Fonte: video di Silitex (in italiano), LinkedIn. Sintesi e traduzione libera: Sapirim." },
+  },
+  {
+    key: "back-office",
+    title: { he: "מהתערוכה לפרויקט: איך Silitex מלווה לקוח", en: "From the exhibition to a project: how Silitex follows up with a customer", ru: "От выставки к проекту: как Silitex сопровождает клиента", it: "Dalla fiera al progetto: come Silitex segue il cliente" },
+    intro: {
+      he: "ג'סיקה מצוות הבק-אופיס המסחרי של Silitex מסכמת בסרטון את היום השני בתערוכת Making Cosmetics 2026 במילאנו, ומתארת איך החברה עובדת עם לקוחות.",
+      en: "Jessica, from the Silitex commercial back office, sums up day two of Making Cosmetics 2026 in Milan in a video and describes how the company works with customers.",
+      ru: "Джессика из коммерческого бэк-офиса Silitex подводит в видео итоги второго дня выставки Making Cosmetics 2026 в Милане и рассказывает, как компания работает с клиентами.",
+      it: "Jessica, del back office commerciale di Silitex, riassume in un video il secondo giorno di Making Cosmetics 2026 a Milano e racconta come l'azienda lavora con i clienti.",
+    },
+    points: [
+      {
+        h: { he: "קודם מקשיבים, אחר כך מפתחים", en: "Listen first, then develop", ru: "Сначала слушать, потом разрабатывать", it: "Prima l'ascolto, poi lo sviluppo" },
+        p: { he: "לדבריה, המפגש עם הלקוחות הוא הזדמנות להבין מה מעניין אותם במוצרים ובטכנולוגיות החדשות, מה הם צריכים בפועל, ולפתח עבורם פתרון ייעודי.", en: "In her words, meeting customers is a chance to understand what interests them in the products and new technologies, what they actually need, and to develop a dedicated solution for them.", ru: "По её словам, встреча с клиентами — это возможность понять, что их интересует в продуктах и новых технологиях, что им действительно нужно, и разработать для них специальное решение.", it: "A suo dire, l'incontro con i clienti è l'occasione per capire l'interesse sui prodotti e sulle nuove tecnologie, le loro reali esigenze, e sviluppare per loro qualcosa di dedicato." },
+        products: [],
+      },
+      {
+        h: { he: "המחלקה המסחרית והמחלקה הטכנית עובדות יחד", en: "The commercial and technical departments work together", ru: "Коммерческий и технический отделы работают вместе", it: "Reparto commerciale e reparto tecnico lavorano insieme" },
+        p: { he: "היא מתארת אווירת שיתוף פעולה טובה בין אנשי המסחר לאנשי הטכני, ומבקרים שרוצים להבין מה החברה עושה, איך, ובאילו טכנולוגיות.", en: "She describes a good climate of cooperation between the commercial and technical colleagues, and visitors curious to understand what the company does, how, and with which technologies.", ru: "Она описывает хорошую атмосферу сотрудничества между коммерческими и техническими коллегами и посетителей, которым интересно понять, что делает компания, как и с помощью каких технологий.", it: "Descrive un ottimo clima di collaborazione tra i colleghi del reparto commerciale e del reparto tecnico, e visitatori curiosi di capire che cosa fa l'azienda, come lo fa e con quali tecnologie." },
+        products: [],
+      },
+      {
+        h: { he: "המשך בטלפון ובדוא\"ל, עד פרויקט חדש", en: "Follow-up by phone and e-mail, through to a new project", ru: "Продолжение по телефону и почте — до нового проекта", it: "Il seguito al telefono e via mail, fino a un nuovo progetto" },
+        p: { he: "אחרי התערוכה היא ממשיכה את הקשר עם הלקוחות בטלפון ובדוא\"ל, כדי להעמיק בנושאים שעלו ולפתח פרויקטים ושיתופי פעולה חדשים.", en: "After the exhibition she continues with customers by phone and e-mail, to go deeper into the topics raised and develop new projects and collaborations.", ru: "После выставки она продолжает общение с клиентами по телефону и почте, чтобы углубиться в затронутые темы и развивать новые проекты и сотрудничество.", it: "Dopo la fiera prosegue con i clienti al telefono e via mail, per approfondire gli argomenti trattati e sviluppare nuovi progetti e nuove collaborazioni." },
+        products: [],
+      },
+    ],
+    quote: {
+      he: "התערוכה היא גם רגע של הקשבה, שבו אנחנו יכולים להבין באמת את הצרכים של הלקוחות שלנו ולפתח עבורם משהו ייעודי.",
+      en: "The exhibition is also a moment of listening, where we can really understand the needs our customers have and then develop something dedicated for them.",
+      ru: "Выставка — это ещё и момент, когда мы слушаем: мы можем по-настоящему понять потребности наших клиентов и затем разработать для них что-то специальное.",
+      it: "La fiera è anche un momento di ascolto dove possiamo capire effettivamente le esigenze che hanno i nostri clienti e sviluppare poi per loro qualcosa di dedicato.",
+    },
+    ctaH: { he: "רוצים לבדוק פתרון ייעודי למוצר שלכם?", en: "Want to explore a dedicated solution for your product?", ru: "Хотите обсудить специальное решение для вашего продукта?", it: "Volete valutare una soluzione dedicata per il vostro prodotto?" },
+    ctaP: { he: "ספירים היא הכתובת שלכם בישראל: נעביר את הדרישה ל-Silitex ונלווה אתכם בעברית.", en: "Sapirim is your contact in Israel: we pass the requirement to Silitex and stay with you through the process.", ru: "Sapirim — ваш контакт в Израиле: мы передадим запрос в Silitex и будем сопровождать вас.", it: "Sapirim è il vostro riferimento in Israele: trasmettiamo la richiesta a Silitex e vi seguiamo nel percorso." },
+    source: { he: "מקור: סרטון של Silitex (באיטלקית), Making Cosmetics 2026, LinkedIn. סיכום ותרגום: ספירים.", en: "Source: a Silitex video (in Italian), Making Cosmetics 2026, LinkedIn. Summary and translation: Sapirim.", ru: "Источник: видео Silitex (на итальянском), Making Cosmetics 2026, LinkedIn. Краткое изложение и перевод: Sapirim.", it: "Fonte: video di Silitex, Making Cosmetics 2026, LinkedIn. Sintesi: Sapirim." },
   },
 ];
 export const PR: Record<"nav" | "title" | "lead" | "ask" | "prods", T> = {
