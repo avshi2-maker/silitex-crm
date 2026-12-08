@@ -1,4 +1,4 @@
-// route.ts (src/app/api/portal/llms/route.ts) · updated 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 + supply terms (any quantity · any pack · no minimum order), industry landing pages with links (cosmetics first), technologies page, free match report, competitor-code finder, Hebrew pointers · 18.10.2026 18:20 — llms.txt for the PUBLIC PORTAL: a short plain-text map of the site for AI assistants (who we are, what is where, contact)
+// route.ts (src/app/api/portal/llms/route.ts) · updated 08.12.2026 13:25 (Asia/Jerusalem) — v1.43.1 + antifoams list and presentations in the key pages · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 + supply terms (any quantity · any pack · no minimum order), industry landing pages with links (cosmetics first), technologies page, free match report, competitor-code finder, Hebrew pointers · 18.10.2026 18:20 — llms.txt for the PUBLIC PORTAL: a short plain-text map of the site for AI assistants (who we are, what is where, contact)
 import { PORTAL_URL, CONTACT } from "@/portal/config";
 import { P_FAMILIES, P_PRODUCTS, industriesFor } from "@/portal/data";
 import { PITCH } from "@/portal/pitch";
@@ -23,6 +23,8 @@ export function GET() {
     "- [Alternatives to known codes](" + u("/alternatives") + "): " + P_FAMILIES.length + " product families mapping Dow/DOWSIL/XIAMETER, Wacker, Momentive, Shin-Etsu, Evonik, Elkem codes to the Silitex equivalent",
     "- [Find an alternative by competitor code](" + u("/codes") + ")",
     "- [Products](" + u("/products") + "): " + P_PRODUCTS.length + " products with INCI, active matter, application and compliance",
+    "- [Antifoams](" + u("/products?f=antifoam") + "): the largest family in the range (silicone, polyether-modified, silicone-free, powder, eco-friendly and special-use antifoams), filterable by type and sector",
+    "- [Presentations](" + u("/presentations") + "): Silitex talks summarised, e.g. hair-care serums with 1.5 cSt dimethicone as an alternative to cyclopentasiloxane (D5)",
     "- [Technologies](" + u("/technologies") + "): " + SX_TECH.map((t) => t.title.en).join(", "),
     "- [D4 / D5 / D6 regulation](" + u("/regulation") + "): EU limits on cyclic siloxanes and what they mean for formulators, with an INCI checker",
     "- [Free match report](" + u("/match") + "): a manufacturer leaves its website and gets a report of matching Silitex products, checked personally",
