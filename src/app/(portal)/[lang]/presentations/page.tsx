@@ -1,21 +1,34 @@
-// page.tsx (src/app/(portal)/[lang]/presentations/page.tsx) · created 08.12.2026 12:50 (Asia/Jerusalem) — v1.42.0 PUBLIC PORTAL presentations page: Silitex posts / decks as official LinkedIn embeds (loaded lazily), each with "open on LinkedIn" and a contact link.
+// page.tsx (src/app/(portal)/[lang]/presentations/page.tsx) · updated 08.12.2026 13:10 (Asia/Jerusalem) — v1.43.0 LinkedIn embed removed; Silitex talks shown as written summaries in the page language, with links to the catalogue products they mention · created 08.12.2026 12:50 — v1.42.0
+import Link from "next/link";
 import type { Metadata } from "next";
 import PortalPage from "@/portal/components/PortalPage";
 import { pt } from "@/portal/i18n";
 import { meta } from "@/portal/seo";
-import { PRESENTATIONS, PR, embedUrl, postUrl } from "@/portal/presentations";
+import { TALKS, PR } from "@/portal/presentations";
+import { productSlugFor } from "@/portal/data";
 import type { PLang } from "@/portal/config";
-export async function generateMetadata({ params }: { params: Promise<{ lang: PLang }> }): Promise<Metadata> { const { lang } = await params; return meta(lang, "/presentations", PR.title[lang], PR.lead[lang]); }
+export async function generateMetadata({ params }: { params: Promise<{ lang: PLang }> }): Promise<Metadata> { const { lang } = await params; return meta(lang, "/presentations", PR.title[lang], TALKS.map((t) => t.title[lang]).join(" · ") + ". " + PR.lead[lang]); }
 export default async function Presentations({ params }: { params: Promise<{ lang: PLang }> }) {
   const { lang } = await params; const b = "/" + lang;
   return (
     <PortalPage lang={lang} path="/presentations" crumbs={[{ name: pt(lang, "home"), url: b }, { name: PR.nav[lang], url: b + "/presentations" }]}>
       <div><h1 className="text-3xl font-bold">{PR.title[lang]}</h1><p className="mt-2 text-slate-700 max-w-3xl">{PR.lead[lang]}</p></div>
-      <div className="grid lg:grid-cols-2 gap-6 items-start">{PRESENTATIONS.map((p) => (
-        <section key={p.urn} className="rounded-lg border border-slate-200 bg-white p-4 space-y-3">
-          <iframe src={embedUrl(p.urn)} title={PR.frame[lang]} loading="lazy" allowFullScreen className="block w-full max-w-[504px] mx-auto border-0 rounded-md" style={{ height: p.height }} />
-          <div className="flex flex-wrap gap-3 justify-center"><a href={postUrl(p.urn)} target="_blank" rel="noopener" className="min-h-[44px] px-5 inline-flex items-center rounded-md border-2 border-ink-900 font-bold hover:bg-slate-50">{PR.open[lang]}</a><a href="#contact" className="min-h-[44px] px-5 inline-flex items-center rounded-md bg-brand-500 text-white font-bold hover:bg-brand-600">{PR.ask[lang]}</a></div>
-        </section>))}</div>
+      {TALKS.map((t) => (
+        <article key={t.key} className="max-w-3xl rounded-lg border border-slate-200 bg-white p-6 md:p-7 space-y-5">
+          <h2 className="text-2xl font-bold">{t.title[lang]}</h2>
+          <p className="text-slate-700">{t.intro[lang]}</p>
+          <ul className="space-y-4">{t.points.map((p) => (
+            <li key={p.h.en} className="border-s-4 border-brand-500 ps-4 space-y-1">
+              <h3 className="font-bold text-lg">{p.h[lang]}</h3>
+              <p className="text-slate-700">{p.p[lang]}</p>
+              <div className="flex flex-wrap items-center gap-2 text-sm pt-1"><span className="text-slate-600">{PR.prods[lang]}</span>{p.products.map((n) => { const s = productSlugFor(n); return s ? <Link key={n} href={b + "/products/" + s} dir="ltr" className="px-2.5 py-1 rounded-full border border-slate-300 font-semibold text-brand-700 hover:border-brand-500">{n}</Link> : <span key={n} dir="ltr" className="px-2.5 py-1 rounded-full border border-slate-300">{n}</span>; })}</div>
+            </li>))}</ul>
+          <div className="rounded-md bg-brand-50 p-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="min-w-0"><div className="font-bold">{t.ctaH[lang]}</div><div className="text-slate-700">{t.ctaP[lang]}</div></div>
+            <a href="#contact" className="min-h-[44px] px-5 inline-flex items-center rounded-md bg-brand-500 text-white font-bold hover:bg-brand-600">{PR.ask[lang]}</a>
+          </div>
+          <p className="text-xs text-slate-500">{t.source[lang]}</p>
+        </article>))}
     </PortalPage>
   );
 }
