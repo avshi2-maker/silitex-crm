@@ -1,9 +1,13 @@
-// desk-types.ts (src/lib/desk-types.ts) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 SILITEX DESK types (client-safe): one question as Federica / Avshi see it, date stamps, prospect review rows.
+// desk-types.ts (src/lib/desk-types.ts) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 SILITEX DESK types (client-safe): one question as Federica / Avshi see it, date stamps, prospect review rows.
 import type { FqFile, FqLog, FqPrio, FqStatus } from "./fq-types";
 export type DeskQ = { id: string; q: string; cat: string; who: string; prio: FqPrio; status: FqStatus; created_at: string; asked_at: string; answer: string; answered_at: string | null; fresh: boolean; files: FqFile[]; log: FqLog[]; by: string; fwd: { to: string; at: string } | null; product: string; project: string; kb: boolean; he?: string; note?: string; leads?: string[] };
 /** dd/mm/yyyy HH:MM (Israel). A date-only value (old register rows) shows the date alone. */
 /** partner screens never show Hebrew: drop a "(= …)" part or any run of Hebrew letters from a data label */
 export const noHeb = (s: string): string => (/[\u0590-\u05FF]/.test(s) ? s.replace(/\s*\([^()]*[\u0590-\u05FF][^()]*\)/g, "").replace(/[\u0590-\u05FF][\u0590-\u05FF\s"'.,/–-]*/g, " ").replace(/\s+/g, " ").replace(/^[\s·,;:(=–-]+|[\s·,;:(=–-]+$/g, "").trim() : s);
+/** who an item is for: "Federica" · "Eleonora" · "Federica + Eleonora" (both). Old items with another name count for everyone. */
+export const FOR_WHO = ["Federica", "Eleonora", "Federica + Eleonora"] as const;
+export const whoOf = (v: unknown): string => { const s = String(v || "").toLowerCase(); return s === "both" || (s.includes("federica") && s.includes("eleonora")) ? FOR_WHO[2] : s.includes("eleonora") ? FOR_WHO[1] : FOR_WHO[0]; };
+export const forMe = (who: string, partner: string): boolean => { const w = (who || "").toLowerCase(); const p = (partner || "").toLowerCase(); if (!p) return true; const f = w.includes("federica"); const e = w.includes("eleonora"); if (f === e) return true; return e ? p === "eleonora" : p === "federica"; };
 export function stamp(iso?: string | null): string {
   if (!iso) return ""; const d = new Date(iso); if (isNaN(d.getTime())) return "";
   if (iso.length <= 10) return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);

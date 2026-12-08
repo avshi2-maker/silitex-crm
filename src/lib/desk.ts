@@ -1,9 +1,9 @@
-// desk.ts (src/lib/desk.ts) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
+// desk.ts (src/lib/desk.ts) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
 import { listFq, saveFq } from "./fq";
 import { fileAnswer } from "./desk-file";
 import { deskMail, ELEONORA, DESK_URL } from "./desk-mail";
 import type { Fq, FqFile, FqPrio } from "./fq-types";
-import type { DeskQ } from "./desk-types";
+import { whoOf, type DeskQ } from "./desk-types";
 const now = () => new Date().toISOString();
 const log = (f: Fq, by: string, text: string): Fq => ({ ...f, x: { ...(f.x || {}), log: [...(f.x?.log || []), { at: now(), by, text }] } });
 export async function deskAll(): Promise<Fq[]> { const r = await listFq(); return "items" in r ? r.items.filter((f) => f.party === "silitex") : []; }
@@ -32,9 +32,9 @@ export async function forwardQ(id: string, by: string): Promise<{ ok: true; q: F
   const w = await saveFq([n]); if ("error" in w) return { error: w.error };
   return { ok: true, q: n, mailed: m.sent };
 }
-export async function createQ(b: { q: string; he?: string; product?: string; project?: string; lead?: string; prio?: FqPrio; cat?: string }): Promise<{ ok: true; q: Fq } | { error: string }> {
+export async function createQ(b: { q: string; he?: string; product?: string; project?: string; lead?: string; prio?: FqPrio; cat?: string; who?: string }): Promise<{ ok: true; q: Fq } | { error: string }> {
   const q = String(b.q || "").trim().slice(0, 2000); if (q.length < 8) return { error: "question too short" };
-  let f: Fq = { id: "fq-d" + Date.now().toString(36), q, cat: b.cat || "Products & grades", who: "Federica", prio: b.prio || "important", party: "silitex", status: "asked", asked: [now()], answer: "", answered_at: null, leads: b.lead ? [b.lead] : [], note: b.project ? "#" + b.project.replace(/^#/, "") : "", created_at: now(), due: null, x: { fresh: true, he: (b.he || "").slice(0, 2000), ref: { product: (b.product || "").slice(0, 80), project: (b.project || "").replace(/^#/, "").toUpperCase().slice(0, 20) } } };
+  let f: Fq = { id: "fq-d" + Date.now().toString(36), q, cat: b.cat || "Products & grades", who: whoOf(b.who), prio: b.prio || "important", party: "silitex", status: "asked", asked: [now()], answer: "", answered_at: null, leads: b.lead ? [b.lead] : [], note: b.project ? "#" + b.project.replace(/^#/, "") : "", created_at: now(), due: null, x: { fresh: true, he: (b.he || "").slice(0, 2000), ref: { product: (b.product || "").slice(0, 80), project: (b.project || "").replace(/^#/, "").toUpperCase().slice(0, 20) } } };
   f = log(f, "Avshi", "asked");
   const w = await saveFq([f]); return "error" in w ? { error: w.error } : { ok: true, q: f };
 }

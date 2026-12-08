@@ -1,5 +1,5 @@
 "use client";
-// QCard.tsx (src/components/desk/QCard.tsx) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
+// QCard.tsx (src/components/desk/QCard.tsx) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
 import { useRef, useState } from "react";
 import Ticker from "./Ticker";
 import { useLang } from "@/i18n";
@@ -24,6 +24,7 @@ export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) 
         {!open ? <span className="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold">{tr("ANSWERED")}</span> : q.fresh ? <span className="px-2.5 py-1 rounded-full bg-amber-500 text-ink-900 font-extrabold tracking-wide">{tr("NEW")}</span> : <span className="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-bold">{tr("PENDING")}</span>}
         {q.prio === "blocker" && open && <span className="px-2.5 py-1 rounded-full bg-red-100 text-red-800 font-bold">{tr("Urgent for a customer")}</span>}
         <span className="px-2.5 py-1 rounded-full border bg-white">{tr(q.cat)}</span>
+        {q.who && <span className="px-2.5 py-1 rounded-full border bg-white font-semibold">{tr("For")} {q.who}</span>}
         {q.product && <span className="px-2.5 py-1 rounded-full border bg-white">{tr("Product")} · {q.product}</span>}
         {q.project && <span className="px-2.5 py-1 rounded-full border bg-white">{tr("Project")} · #{q.project}</span>}
         {q.fwd && open && <span className="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 font-bold">{tr("With")} {q.fwd.to} {tr("(e-mail)")}</span>}

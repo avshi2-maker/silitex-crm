@@ -1,5 +1,5 @@
 "use client";
-// AskBox.tsx (src/components/desk/AskBox.tsx) · updated 08.12.2026 06:00 (Asia/Jerusalem) — v1.34.2 the check answers in the CRM language; answer box direction follows its text · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 Avshi asks: type or 🎙 dictate (Hebrew) → "בדוק במאגר" (answer-first check, AI) → found: the saved answer with sources · not found: the English text for Federica (editable) → visible "שלח לפדריקה" button. Token meter + export bar under the AI result.
+// AskBox.tsx (src/components/desk/AskBox.tsx) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 06:00 (Asia/Jerusalem) — v1.34.2 the check answers in the CRM language; answer box direction follows its text · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 Avshi asks: type or 🎙 dictate (Hebrew) → "בדוק במאגר" (answer-first check, AI) → found: the saved answer with sources · not found: the English text for Federica (editable) → visible "שלח לפדריקה" button. Token meter + export bar under the AI result.
 import { useLang } from "@/i18n";
 import { useRef, useState } from "react";
 import TokenMeter from "@/components/TokenMeter";
@@ -11,7 +11,7 @@ type Check = { found: boolean; answer_he: string; sources: { title: string; text
 type SR = { lang: string; interimResults: boolean; continuous: boolean; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; start: () => void; stop: () => void };
 export default function AskBox({ leads, onCreated }: { leads: { id: string; name: string }[]; onCreated: (q: DeskQ) => void }) {
   const { t: tr, lang } = useLang(); void lang;
-  const [q, setQ] = useState(""); const [product, setProduct] = useState(""); const [project, setProject] = useState(""); const [lead, setLead] = useState(""); const [prio, setPrio] = useState("important");
+  const [q, setQ] = useState(""); const [product, setProduct] = useState(""); const [project, setProject] = useState(""); const [lead, setLead] = useState(""); const [prio, setPrio] = useState("important"); const [who, setWho] = useState("Federica");
   const [busy, setBusy] = useState(""); const [err, setErr] = useState(""); const [res, setRes] = useState<Check | null>(null); const [en, setEn] = useState(""); const [tot, setTot] = useState({ t: 0, c: 0 }); const [rec, setRec] = useState(false); const [sent, setSent] = useState(false);
   const sr = useRef<SR | null>(null);
   const dictate = () => {
@@ -29,7 +29,7 @@ export default function AskBox({ leads, onCreated }: { leads: { id: string; name
   };
   const send = async () => {
     setBusy("send"); setErr("");
-    try { const id = leads.find((l) => l.name === lead)?.id || ""; const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create", q: en, he: q, product, project, lead: id, prio }) }); const j = await r.json(); if (!r.ok || !j.item) throw new Error(j.error || tr("לא נשלח")); onCreated(j.item as DeskQ); setQ(""); setProduct(""); setProject(""); setLead(""); setRes(null); setEn(""); setSent(true); }
+    try { const id = leads.find((l) => l.name === lead)?.id || ""; const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create", q: en, he: q, product, project, lead: id, prio, who }) }); const j = await r.json(); if (!r.ok || !j.item) throw new Error(j.error || tr("לא נשלח")); onCreated(j.item as DeskQ); setQ(""); setProduct(""); setProject(""); setLead(""); setRes(null); setEn(""); setSent(true); }
     catch (e: unknown) { setErr(e instanceof Error ? e.message : tr("שגיאה")); } finally { setBusy(""); }
   };
   const out = res ? (res.found ? tr("תשובה מהמאגר:\n") + res.answer_he + tr("\n\nמקורות:\n") + res.sources.map((s) => "• " + s.title).join("\n") : tr("שאלה ל-Silitex:\n") + en) : "";
@@ -37,11 +37,12 @@ export default function AskBox({ leads, onCreated }: { leads: { id: string; name
     <Card className="space-y-3 border-2 border-ink-900">
       <div className="flex items-center gap-2"><h3 className="font-bold text-lg flex-1">{tr("שאלה חדשה ל-Silitex")}</h3><button type="button" onClick={dictate} className={btnGhost + (rec ? " !bg-red-600 !text-white animate-pulse" : "")}>{rec ? tr("⏹ עצור הכתבה") : tr("🎙 הכתבה בקול")}</button></div>
       <textarea className={inputCls + " text-base"} rows={3} placeholder={tr("כתבו או הכתיבו בעברית. למשל: מה ה-TDS והצהרת D4/D5/D6 ל-PEG-12 Dimethicone PO667?")} value={q} onChange={(e) => { setQ(e.target.value); setRes(null); }} />
-      <div className="grid md:grid-cols-4 gap-2">
+      <div className="grid md:grid-cols-5 gap-2">
         <input className={inputCls} dir="ltr" placeholder={tr("מוצר / קוד (PO667)")} value={product} onChange={(e) => setProduct(e.target.value)} />
         <input className={inputCls} dir="ltr" placeholder={tr("פרויקט (SPR-0004)")} value={project} onChange={(e) => setProject(e.target.value)} />
         <input className={inputCls} list="desk-leads" placeholder={tr("לקוח (לא חובה)")} value={lead} onChange={(e) => setLead(e.target.value)} /><datalist id="desk-leads">{leads.slice(0, 600).map((l) => <option key={l.id} value={l.name} />)}</datalist>
         <select className={inputCls} value={prio} onChange={(e) => setPrio(e.target.value)} aria-label={tr("דחיפות")}><option value="blocker">{tr("🔴 דחוף — לקוח מחכה")}</option><option value="important">{tr("🟠 חשוב")}</option><option value="nice">{tr("🟢 כשאפשר")}</option></select>
+        <select className={inputCls} dir="ltr" value={who} onChange={(e) => setWho(e.target.value)} aria-label={tr("למי השאלה")}><option value="Federica">{tr("עבור:")} Federica</option><option value="Eleonora">{tr("עבור:")} Eleonora</option><option value="Federica + Eleonora">{tr("עבור:")} Federica + Eleonora</option></select>
       </div>
       <div className="flex flex-wrap items-center gap-3"><button type="button" className={btnPrimary + " !px-6 !py-3 !text-base"} disabled={!!busy || q.trim().length < 8} onClick={check}>{busy === "check" ? tr("בודק במאגר…") : tr("🔎 בדוק במאגר לפני ששולחים")}</button>{sent && <span className="text-sm text-emerald-700">{tr("✓ נשלחה לדסק של פדריקה")}</span>}{err && <span className="text-sm text-red-700">⚠ {err}</span>}</div>
       {res && (

@@ -1,4 +1,4 @@
-// it.ts (src/i18n/it.ts) · updated 08.12.2026 09:30 (Asia/Jerusalem) — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 20.10.2026 18:05 — + back link · 18.10.2026 12:55 — + Expo share Excel · 12:45 — + Expo send session · 12:15 — + Silitex Expo strings · 10:55 — + field mode strings · 15.10.2026 15:00 — + quick match, R&D stages, sample request · 15.10.2026 13:35 — + certifications strings · 10.10.2026 06:55 (Asia/Jerusalem)
+// it.ts (src/i18n/it.ts) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:30 (Asia/Jerusalem) — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 20.10.2026 18:05 — + back link · 18.10.2026 12:55 — + Expo share Excel · 12:45 — + Expo send session · 12:15 — + Silitex Expo strings · 10:55 — + field mode strings · 15.10.2026 15:00 — + quick match, R&D stages, sample request · 15.10.2026 13:35 — + certifications strings · 10.10.2026 06:55 (Asia/Jerusalem)
 // Hebrew source string → Italian (for Silitex staff). Same keys as en.ts.
 export const IT: Record<string, string> = {
   "Israel portal · Phase 2 preview": "Portale Israele · anteprima Fase 2",
@@ -2610,4 +2610,10 @@ export const IT: Record<string, string> = {
   "✓ Link copied": "✓ Link copiato",
   "Copy failed — select the address and copy it by hand": "Copia non riuscita — selezioni l'indirizzo e lo copi a mano",
   "✓ Invitation copied — paste it into an e-mail to Federica": "✓ Invito copiato — lo incolli in un'e-mail a Federica",
+  // ── "For Federica / Eleonora" · added 08.12.2026 — v1.37.0
+  "עבור:": "Per:",
+  "למי השאלה": "Per chi è la domanda",
+  "למי המאמר": "Per chi è l'articolo",
+  "For": "Per",
+  "not for you; open only if you want to help": "non per lei; apra solo se vuole aiutare",
 };
