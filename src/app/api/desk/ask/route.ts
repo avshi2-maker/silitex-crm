@@ -6,6 +6,6 @@ export async function POST(req: Request) {
   if (req.headers.get("x-partner")) return NextResponse.json({ error: "owner only" }, { status: 403 });
   const b = await req.json().catch(() => ({})); const q = String(b.q || "").trim();
   if (q.length < 8) return NextResponse.json({ error: "question too short" }, { status: 400 });
-  try { return NextResponse.json(await checkFirst(q.slice(0, 2000), String(b.product || "").slice(0, 80))); }
+  try { return NextResponse.json(await checkFirst(q.slice(0, 2000), String(b.product || "").slice(0, 80), ["he", "en", "it", "ru"].includes(b.lang) ? b.lang : "he")); }
   catch (e: unknown) { return NextResponse.json({ error: e instanceof Error ? e.message : "ai error" }, { status: 500 }); }
 }

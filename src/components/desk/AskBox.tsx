@@ -1,5 +1,5 @@
 "use client";
-// AskBox.tsx (src/components/desk/AskBox.tsx) · updated 06.12.2026 19:20 (Asia/Jerusalem) — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 Avshi asks: type or 🎙 dictate (Hebrew) → "בדוק במאגר" (answer-first check, AI) → found: the saved answer with sources · not found: the English text for Federica (editable) → visible "שלח לפדריקה" button. Token meter + export bar under the AI result.
+// AskBox.tsx (src/components/desk/AskBox.tsx) · updated 08.12.2026 06:00 (Asia/Jerusalem) — v1.34.2 the check answers in the CRM language; answer box direction follows its text · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 Avshi asks: type or 🎙 dictate (Hebrew) → "בדוק במאגר" (answer-first check, AI) → found: the saved answer with sources · not found: the English text for Federica (editable) → visible "שלח לפדריקה" button. Token meter + export bar under the AI result.
 import { useLang } from "@/i18n";
 import { useRef, useState } from "react";
 import TokenMeter from "@/components/TokenMeter";
@@ -24,7 +24,7 @@ export default function AskBox({ leads, onCreated }: { leads: { id: string; name
   };
   const check = async () => {
     setBusy("check"); setErr(""); setRes(null); setSent(false);
-    try { const r = await fetch("/api/desk/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, product }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || tr("שגיאה")); setRes(j as Check); setEn(j.q_en || ""); setTot((x) => ({ t: x.t + j.usage.input_tokens + j.usage.output_tokens, c: x.c + j.usage.cost_usd })); }
+    try { const r = await fetch("/api/desk/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, product, lang }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || tr("שגיאה")); setRes(j as Check); setEn(j.q_en || ""); setTot((x) => ({ t: x.t + j.usage.input_tokens + j.usage.output_tokens, c: x.c + j.usage.cost_usd })); }
     catch (e: unknown) { setErr(e instanceof Error ? e.message : tr("שגיאה")); } finally { setBusy(""); }
   };
   const send = async () => {
@@ -48,7 +48,7 @@ export default function AskBox({ leads, onCreated }: { leads: { id: string; name
         <div className={"rounded-xl border-2 p-3 space-y-3 " + (res.found ? "border-emerald-400 bg-emerald-50" : "border-amber-400 bg-amber-50")}>
           {res.found ? (<>
             <div className="font-bold text-emerald-900">{tr("✓ כבר נענה — זו התשובה מהמאגר:")}</div>
-            <div className="bg-white rounded-lg p-3 whitespace-pre-wrap">{res.answer_he}</div>
+            <div dir="auto" className="bg-white rounded-lg p-3 whitespace-pre-wrap text-start">{res.answer_he}</div>
             <ul className="text-xs text-slate-600 list-disc ps-5">{res.sources.map((s, i) => <li key={i}><b>{s.title}</b> — <span dir="auto">{s.text.slice(0, 160)}…</span></li>)}</ul>
             <div className="text-sm text-slate-600">{tr("לא מספיק? אפשר בכל זאת לשלוח לפדריקה:")}</div></>) : <div className="font-bold text-amber-900">{tr("אין תשובה במאגר — כך השאלה תגיע לפדריקה (אפשר לתקן):")}</div>}
           <textarea className={inputCls + " text-base"} dir="ltr" rows={3} value={en} onChange={(e) => setEn(e.target.value)} placeholder="English question for Federica" />
