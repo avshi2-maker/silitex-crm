@@ -1,14 +1,14 @@
-// SilitexRange.tsx (src/portal/components/SilitexRange.tsx) · created 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 industry landing page block: what Silitex offers this industry (short explanation + product families, parsed from www.silitex.it). A product with a page in our catalogue links to it; otherwise to its Silitex page.
+// SilitexRange.tsx (src/portal/components/SilitexRange.tsx) · updated 08.12.2026 11:30 (Asia/Jerusalem) — v1.38.0 appKey: show one Silitex application block (leather / oil & gas / print pages) · created 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 industry landing page block: what Silitex offers this industry (short explanation + product families, parsed from www.silitex.it). A product with a page in our catalogue links to it; otherwise to its Silitex page.
 import Link from "next/link";
 import type { PLang } from "../config";
-import { appsFor, tx, SXL } from "../silitexSite";
+import { appsFor, tx, SXL, SX_APPS } from "../silitexSite";
 import { productSlugFor } from "../data";
-export default function SilitexRange({ lang, ind }: { lang: PLang; ind: string }) {
-  const apps = appsFor(ind); if (!apps.length) return null;
+export default function SilitexRange({ lang, ind, appKey }: { lang: PLang; ind: string; appKey?: string }) {
+  const apps = appKey ? SX_APPS.filter((a) => a.key === appKey) : appsFor(ind); if (!apps.length) return null;
   const chip = "inline-block px-2 py-0.5 rounded-lg border text-xs bg-white hover:border-brand-500";
   return (
     <>{apps.map((a) => (
-      <section key={a.key} className="rounded-2xl border bg-white/80 p-5 space-y-3">
+      <section key={a.key} className="rounded-lg border bg-white p-5 space-y-3">
         <h2 className="text-2xl font-bold">{SXL.range[lang]} — {tx(a.title, lang)}</h2>
         <p className="text-slate-700">{tx(a.summary, lang)}</p>
         <div className="grid md:grid-cols-2 gap-3">{a.families.map((f) => (

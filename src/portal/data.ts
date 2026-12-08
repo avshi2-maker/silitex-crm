@@ -1,4 +1,4 @@
-// data.ts (src/portal/data.ts) · updated 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 industriesFor(lang): cosmetics first, the rest alphabetical in the page language · 20.10.2026 19:05 (Asia/Jerusalem) — no food-grade product pages (CPL 250 FOOD) · 20.10.2026 17:55 (Asia/Jerusalem) — + Italian industry names · 16:30 — + /complementary /flooring · 13:50 — + /group /ai in sitemap · 18.10.2026 17:50 — PUBLIC PORTAL data, built from the same files as the CRM (catalogue 2026, offsets table, FAQ, industry lines). Public-safe: no customer records, no owner strategy, no Israel market pitch, no food sector (on hold).
+// data.ts (src/portal/data.ts) · updated 08.12.2026 11:30 (Asia/Jerusalem) — v1.38.0 + 3 public-only industries from the Silitex site (leather · oil & gas · print) → 14 · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 industriesFor(lang): cosmetics first, the rest alphabetical in the page language · 20.10.2026 19:05 (Asia/Jerusalem) — no food-grade product pages (CPL 250 FOOD) · 20.10.2026 17:55 (Asia/Jerusalem) — + Italian industry names · 16:30 — + /complementary /flooring · 13:50 — + /group /ai in sitemap · 18.10.2026 17:50 — PUBLIC PORTAL data, built from the same files as the CRM (catalogue 2026, offsets table, FAQ, industry lines). Public-safe: no customer records, no owner strategy, no Israel market pitch, no food sector (on hold).
 import offsets from "@/data/offsets.json";
 import faq from "@/data/faq.json";
 import { CAT26, type CatRow } from "@/lib/catalog";
@@ -15,7 +15,14 @@ const IND_NAMES: Record<string, { en: string; ru: string; it: string }> = {
   cosm: { en: "Cosmetics", ru: "Косметика", it: "Cosmetica" }, metal: { en: "Metal & heavy industry", ru: "Металлообработка и тяжёлая промышленность", it: "Metalli e industria pesante" },
 };
 export type PInd = { key: string; name: Record<PLang, string> };
-export const P_INDUSTRIES: PInd[] = INDUSTRIES.filter((i) => i.key !== "food" && IND_NAMES[i.key]).map((i) => ({ key: i.key, name: { he: i.he, en: IND_NAMES[i.key].en, ru: IND_NAMES[i.key].ru, it: IND_NAMES[i.key].it } }));
+/** three more Silitex markets (www.silitex.it applications) — public site only, not CRM industries: the page shows the Silitex range block, no catalogue table */
+export const P_EXTRA: PInd[] = [
+  { key: "leather", name: { he: "עור ובורסקאות", en: "Leather finishing & tanneries", ru: "Отделка кожи и кожевенное производство", it: "Rifinizione pelle e concerie" } },
+  { key: "oilgas", name: { he: "נפט וגז", en: "Oil & gas", ru: "Нефть и газ", it: "Oil & gas" } },
+  { key: "print", name: { he: "דפוס", en: "Print", ru: "Полиграфия", it: "Stampa" } },
+];
+export const isExtraInd = (key: string) => P_EXTRA.some((e) => e.key === key);
+export const P_INDUSTRIES: PInd[] = [...INDUSTRIES.filter((i) => i.key !== "food" && IND_NAMES[i.key]).map((i) => ({ key: i.key, name: { he: i.he, en: IND_NAMES[i.key].en, ru: IND_NAMES[i.key].ru, it: IND_NAMES[i.key].it } })), ...P_EXTRA];
 /** display order (Avshi 06/12/2026): cosmetics first, the rest alphabetical in the page language */
 export const industriesFor = (lang: PLang): PInd[] => [...P_INDUSTRIES.filter((i) => i.key === "cosm"), ...P_INDUSTRIES.filter((i) => i.key !== "cosm").sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang))];
 export const industryRows = (key: string) => industryLine(key).rows;

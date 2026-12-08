@@ -1,5 +1,5 @@
 "use client";
-// ContactBar.tsx (src/portal/components/ContactBar.tsx) · created 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 always-visible contact bar on every public page: phone = full-width bottom bar (WhatsApp · call · form), desktop = floating buttons in the bottom corner. Every click is counted (track.ts).
+// ContactBar.tsx (src/portal/components/ContactBar.tsx) · updated 08.12.2026 11:35 (Asia/Jerusalem) — v1.38.0 NEW LOOK: no emoji, blue form button · created 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 always-visible contact bar on every public page: phone = full-width bottom bar (WhatsApp · call · form), desktop = floating buttons in the bottom corner. Every click is counted (track.ts).
 import type { PLang } from "../config";
 import { waLink, telLink, formLink, CL, LOCAL_PHONE } from "../contact";
 import { track } from "../track";
@@ -8,9 +8,9 @@ export default function ContactBar({ lang }: { lang: PLang }) {
   return (
     <div className="fixed bottom-0 inset-x-0 md:inset-x-auto md:bottom-5 md:left-5 z-40 print:hidden" role="navigation" aria-label="contact">
       <div className="flex md:flex-col md:gap-2 shadow-[0_-4px_16px_rgba(0,0,0,0.25)] md:shadow-none">
-        <a href={waLink(lang)} rel="nofollow" onClick={() => track("whatsapp", "bar")} className={b + " bg-green-600 text-white hover:bg-green-700"}>💬 {CL.wa[lang]}</a>
-        <a href={telLink} onClick={() => track("call", "bar")} className={b + " bg-ink-900 text-white hover:bg-ink-700"}>📞 <span className="md:hidden">{CL.call[lang]}</span><span className="hidden md:inline" dir="ltr">{LOCAL_PHONE}</span></a>
-        <a href={formLink(lang)} onClick={() => track("form_open", "bar")} className={b + " bg-amber-400 text-ink-900 hover:bg-amber-300"}>📝 {CL.form[lang]}</a>
+        <a href={waLink(lang)} rel="nofollow" onClick={() => track("whatsapp", "bar")} className={b + " bg-green-700 text-white hover:bg-green-800"}>{CL.wa[lang]}</a>
+        <a href={telLink} onClick={() => track("call", "bar")} className={b + " bg-ink-900 text-white hover:bg-ink-700 md:ring-2 md:ring-white"}><span className="md:hidden">{CL.call[lang]}</span><span className="hidden md:inline" dir="ltr">{LOCAL_PHONE}</span></a>
+        <a href={formLink(lang)} onClick={() => track("form_open", "bar")} className={b + " bg-brand-500 text-white hover:bg-brand-600"}>{CL.form[lang]}</a>
       </div>
     </div>
   );

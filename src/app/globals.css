@@ -1,6 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* 08.12.2026 — v1.38.0 colour variables. :root = CRM (Silitex magenta, charcoal, stock amber). .portal = public site www.sapirim.com (navy + blue, light-blue instead of gold). */
+:root { --c-brand-50: 253 242 248; --c-brand-100: 252 231 243; --c-brand-500: 226 0 122; --c-brand-600: 190 0 104; --c-brand-700: 155 0 87; --c-brand-900: 59 0 34; --c-ink-700: 58 58 66; --c-ink-800: 42 42 49; --c-ink-900: 27 27 32; --c-amber-50: 255 251 235; --c-amber-300: 252 211 77; --c-amber-400: 251 191 36; --c-amber-600: 217 119 6; }
+.portal { --c-brand-50: 238 244 253; --c-brand-100: 220 232 251; --c-brand-500: 26 98 214; --c-brand-600: 21 83 184; --c-brand-700: 17 69 153; --c-brand-900: 11 42 74; --c-ink-700: 23 64 107; --c-ink-800: 18 59 99; --c-ink-900: 11 42 74; --c-amber-50: 238 244 253; --c-amber-300: 169 200 245; --c-amber-400: 187 211 247; --c-amber-600: 26 98 214; color: #0B2A4A; line-height: 1.7; }
+.portal h1, .portal h2, .portal h3 { line-height: 1.25; }
 body { @apply bg-slate-100 text-slate-800; font-family: "Heebo", "Segoe UI", Arial, sans-serif; }
 @media print { aside, .print\:hidden { display: none !important; } body { background: white; } }
 
