@@ -1,8 +1,8 @@
-// desk-focus.ts (src/lib/desk-focus.ts) · updated 06.12.2026 19:00 (Asia/Jerusalem) — v1.32.1 numbers now come from the Potential engine (website scans: matched, est. t/yr, top Silitex grades) · company names OFF by default (Silitex distributor rule) — Avshi switches them on · created 06.12.2026 18:40 — v1.32.0 🎯 server only · FOCUS MAP: the whole prospect list grouped by industry (food excluded, own / Silitex contacts excluded) + Federica's ticks (table desk_focus). She sees per customer only: name, city, website, short note — never prices, contacts or private notes. Her ticks are saved to the knowledge base; ONE task + WhatsApp per save, not per industry.
+// desk-focus.ts (src/lib/desk-focus.ts) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 06.12.2026 19:00 (Asia/Jerusalem) — v1.32.1 numbers now come from the Potential engine (website scans: matched, est. t/yr, top Silitex grades) · company names OFF by default (Silitex distributor rule) — Avshi switches them on · created 06.12.2026 18:40 — v1.32.0 🎯 server only · FOCUS MAP: the whole prospect list grouped by industry (food excluded, own / Silitex contacts excluded) + Federica's ticks (table desk_focus). She sees per customer only: name, city, website, short note — never prices, contacts or private notes. Her ticks are saved to the knowledge base; ONE task + WhatsApp per save, not per industry.
 import { serviceClient } from "./server-data";
 import { kbSave, ownerTask } from "./desk-file";
 import { sendWhatsApp, oneLine } from "./whatsapp";
-import { stamp, type Mark } from "./desk-types";
+import { stamp, noHeb, type Mark } from "./desk-types";
 import type { FocusData, FocusRow } from "./focus-types";
 import { rowsOf, matched } from "./potential";
 import type { Lead } from "./types";
@@ -27,7 +27,7 @@ export async function focusData(partner: string | null): Promise<FocusData> {
     r.n++; r.tons += pr.s.tons; if (pr.scanned) r.scanned++; if (pr.s.grade === "A") r.a++; if (matched(pr)) { r.matched++; r.tonsMatched += pr.s.tons; }
     const g = gc.get(ind) || new Map<string, number>(); for (const x of pr.grades) g.set(x, (g.get(x) || 0) + 1); gc.set(ind, g);
     if (!partner || names) r.customers.push({ id: l.id, name: l.name, city: l.city || "", website: l.website || "", note: (blurbs.get(l.id) || l.use_case || "").slice(0, 220) }); by.set(ind, r); }
-  for (const r of by.values()) { r.tons = Math.round(r.tons * 10) / 10; r.tonsMatched = Math.round(r.tonsMatched * 10) / 10; r.grades = [...(gc.get(r.industry) || new Map<string, number>()).entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]); if (partner && !names) r.picks = []; }
+  for (const r of by.values()) { r.tons = Math.round(r.tons * 10) / 10; r.tonsMatched = Math.round(r.tonsMatched * 10) / 10; r.grades = [...(gc.get(r.industry) || new Map<string, number>()).entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]); if (partner) { r.grades = Array.from(new Set(r.grades.map(noHeb).filter(Boolean))); r.customers = r.customers.map((c) => ({ ...c, city: noHeb(c.city), note: noHeb(c.note) })); } if (partner && !names) r.picks = []; }
   const items = [...by.values()].sort((a, b) => b.tonsMatched - a.tonsMatched || b.n - a.n || a.industry.localeCompare(b.industry));
   return { names, shared, shared_at: sh?.fed_at || null, items, missing: fm.get(MISSING)?.remark || "", partner, total: items.reduce((a, r) => a + r.n, 0) };
 }

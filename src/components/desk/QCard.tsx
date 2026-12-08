@@ -1,12 +1,14 @@
 "use client";
-// QCard.tsx (src/components/desk/QCard.tsx) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
+// QCard.tsx (src/components/desk/QCard.tsx) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
 import { useRef, useState } from "react";
 import Ticker from "./Ticker";
+import { useLang } from "@/i18n";
 import { uploadDeskFile } from "./upload";
 import { isPending, stamp, type DeskQ } from "@/lib/desk-types";
 import type { FqFile } from "@/lib/fq-types";
 const btn = "min-h-[44px] px-4 rounded-xl border border-ink-900 bg-white text-sm hover:bg-slate-50 disabled:opacity-40";
 export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) => void }) {
+  const { t: tr } = useLang();
   const [text, setText] = useState(""); const [files, setFiles] = useState<FqFile[]>([]); const [busy, setBusy] = useState(""); const [err, setErr] = useState(""); const [edit, setEdit] = useState(false);
   const pick = useRef<HTMLInputElement>(null); const open = isPending(q);
   const post = async (body: Record<string, unknown>, label: string) => {
@@ -19,32 +21,32 @@ export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) 
   return (
     <div className={"rounded-2xl border-2 p-4 space-y-3 " + tone}>
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        {!open ? <span className="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold">ANSWERED</span> : q.fresh ? <span className="px-2.5 py-1 rounded-full bg-amber-500 text-ink-900 font-extrabold tracking-wide">NEW</span> : <span className="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-bold">PENDING</span>}
-        {q.prio === "blocker" && open && <span className="px-2.5 py-1 rounded-full bg-red-100 text-red-800 font-bold">Urgent for a customer</span>}
-        <span className="px-2.5 py-1 rounded-full border bg-white">{q.cat}</span>
-        {q.product && <span className="px-2.5 py-1 rounded-full border bg-white">Product · {q.product}</span>}
-        {q.project && <span className="px-2.5 py-1 rounded-full border bg-white">Project · #{q.project}</span>}
-        {q.fwd && open && <span className="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 font-bold">With {q.fwd.to} (e-mail)</span>}
+        {!open ? <span className="px-2.5 py-1 rounded-full bg-emerald-700 text-white font-bold">{tr("ANSWERED")}</span> : q.fresh ? <span className="px-2.5 py-1 rounded-full bg-amber-500 text-ink-900 font-extrabold tracking-wide">{tr("NEW")}</span> : <span className="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-bold">{tr("PENDING")}</span>}
+        {q.prio === "blocker" && open && <span className="px-2.5 py-1 rounded-full bg-red-100 text-red-800 font-bold">{tr("Urgent for a customer")}</span>}
+        <span className="px-2.5 py-1 rounded-full border bg-white">{tr(q.cat)}</span>
+        {q.product && <span className="px-2.5 py-1 rounded-full border bg-white">{tr("Product")} · {q.product}</span>}
+        {q.project && <span className="px-2.5 py-1 rounded-full border bg-white">{tr("Project")} · #{q.project}</span>}
+        {q.fwd && open && <span className="px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 font-bold">{tr("With")} {q.fwd.to} {tr("(e-mail)")}</span>}
       </div>
       <div className={"leading-snug " + (q.fresh && open ? "text-xl font-bold text-ink-900" : "text-lg font-semibold text-slate-800")}>{q.q}</div>
       <Ticker q={q} />
       {!open && !edit && (
         <div className="space-y-2">
-          <div className="rounded-xl bg-white border p-3 text-[15px] whitespace-pre-wrap">{q.answer}<div className="text-xs text-slate-500 mt-1">— {q.by || "Silitex"}, {stamp(q.answered_at)}{q.kb && " · saved to the knowledge base"}</div></div>
+          <div className="rounded-xl bg-white border p-3 text-[15px] whitespace-pre-wrap">{q.answer}<div className="text-xs text-slate-500 mt-1">— {q.by || "Silitex"}, {stamp(q.answered_at)}{q.kb && " · " + tr("saved to the knowledge base")}</div></div>
           {q.files.length > 0 && <div className="flex flex-wrap gap-2">{q.files.map((f) => <a key={f.url} href={f.url} target="_blank" rel="noopener" className="text-sm underline text-brand-700">📎 {f.name}</a>)}</div>}
-          <button type="button" className="text-sm underline text-slate-600" onClick={() => { setText(q.answer); setEdit(true); }}>Correct this answer</button>
+          <button type="button" className="text-sm underline text-slate-600" onClick={() => { setText(q.answer); setEdit(true); }}>{tr("Correct this answer")}</button>
         </div>)}
       {(open || edit) && (
         <div className="space-y-2">
-          <label className="block text-sm font-semibold">Your answer<textarea className="mt-1 w-full border rounded-xl p-3 text-base font-normal bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" rows={3} placeholder="Type here, in English or Italian. A short answer is fine." value={text} onChange={(e) => setText(e.target.value)} /></label>
+          <label className="block text-sm font-semibold">{tr("Your answer")}<textarea className="mt-1 w-full border rounded-xl p-3 text-base font-normal bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" rows={3} placeholder={tr("Type here, in English or Italian. A short answer is fine.")} value={text} onChange={(e) => setText(e.target.value)} /></label>
           {files.length > 0 && <div className="flex flex-wrap gap-2 text-sm">{files.map((f) => <span key={f.url} className="px-2 py-1 rounded-lg bg-white border">📎 {f.name}</span>)}</div>}
           <input ref={pick} type="file" multiple className="hidden" onChange={(e) => attach(e.target.files)} />
           <div className="flex flex-wrap gap-2 items-center">
-            <button type="button" className={btn} disabled={!!busy} onClick={() => pick.current?.click()}>{busy === "file" ? "Uploading…" : "📎 Attach a file (TDS, SDS, price list)"}</button>
-            {open && <button type="button" className={btn} disabled={!!busy} onClick={() => post({ action: "forward" }, "fwd")}>{busy === "fwd" ? "Sending…" : "✉️ Ask Eleonora by e-mail"}</button>}
-            {open && <button type="button" className={btn} disabled={!!busy} onClick={() => post({ action: "answer", none: true, answer: text, files }, "none")}>We don&apos;t have this</button>}
-            {edit && <button type="button" className={btn} onClick={() => setEdit(false)}>Cancel</button>}
-            <button type="button" className="ms-auto min-h-[44px] px-6 rounded-xl bg-brand-500 text-white font-bold hover:bg-brand-600 disabled:opacity-40" disabled={!!busy || (!text.trim() && !files.length)} onClick={() => post({ action: "answer", answer: text, files }, "send")}>{busy === "send" ? "Sending…" : "Send answer"}</button>
+            <button type="button" className={btn} disabled={!!busy} onClick={() => pick.current?.click()}>{busy === "file" ? tr("Uploading…") : tr("📎 Attach a file (TDS, SDS, price list)")}</button>
+            {open && <button type="button" className={btn} disabled={!!busy} onClick={() => post({ action: "forward" }, "fwd")}>{busy === "fwd" ? tr("Sending…") : tr("✉️ Ask Eleonora by e-mail")}</button>}
+            {open && <button type="button" className={btn} disabled={!!busy} onClick={() => post({ action: "answer", none: true, answer: text, files }, "none")}>{tr("We don't have this")}</button>}
+            {edit && <button type="button" className={btn} onClick={() => setEdit(false)}>{tr("Cancel")}</button>}
+            <button type="button" className="ms-auto min-h-[44px] px-6 rounded-xl bg-brand-500 text-white font-bold hover:bg-brand-600 disabled:opacity-40" disabled={!!busy || (!text.trim() && !files.length)} onClick={() => post({ action: "answer", answer: text, files }, "send")}>{busy === "send" ? tr("Sending…") : tr("Send answer")}</button>
           </div>
           {err && <div className="text-sm text-red-700">⚠ {err}</div>}
         </div>)}
