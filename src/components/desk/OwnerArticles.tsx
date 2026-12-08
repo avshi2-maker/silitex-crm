@@ -1,5 +1,5 @@
 "use client";
-// OwnerArticles.tsx (src/components/desk/OwnerArticles.tsx) · updated 07.12.2026 11:10 (Asia/Jerusalem) — v1.33.3 clear action box right under the title: industry + Save draft + Send, with a red not-saved-yet line · 07.12.2026 10:40 — v1.33.1 + re-split button, try-out link · created 07.12.2026 10:15 — v1.33.0 📰 מאמרים מאומתים — Avshi's side: paste / load an ENGLISH article (no translation step), pick the industry, see how it splits into sections (drop the ones Federica should not get), send. List of articles with Federica's progress, her marks, corrections, products, price guide (owner only) and data sheets; take back while not approved; export bar with the verified text (never includes prices).
+// OwnerArticles.tsx (src/components/desk/OwnerArticles.tsx) · updated 08.12.2026 09:30 (Asia/Jerusalem) — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 07.12.2026 11:10 (Asia/Jerusalem) — v1.33.3 clear action box right under the title: industry + Save draft + Send, with a red not-saved-yet line · 07.12.2026 10:40 — v1.33.1 + re-split button, try-out link · created 07.12.2026 10:15 — v1.33.0 📰 מאמרים מאומתים — Avshi's side: paste / load an ENGLISH article (no translation step), pick the industry, see how it splits into sections (drop the ones Federica should not get), send. List of articles with Federica's progress, her marks, corrections, products, price guide (owner only) and data sheets; take back while not approved; export bar with the verified text (never includes prices).
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ExportBar from "@/components/ExportBar";
@@ -9,14 +9,15 @@ import { stamp } from "@/lib/desk-types";
 import { IND_HE } from "@/lib/focus-types";
 import { splitArticle, ticked, verifiedText, type Article, type ArtSection } from "@/lib/article-types";
 const MARK: Record<string, string> = { ok: "✓", fix: "✏", remove: "✗" };
-function One({ a, onChange }: { a: Article; onChange: (a: Article) => void }) {
-  const { t: tr } = useLang(); const [open, setOpen] = useState(false); const [busy, setBusy] = useState(false);
+function One({ a, onChange, onDelete }: { a: Article; onChange: (a: Article) => void; onDelete: (id: string) => void }) {
+  const { t: tr } = useLang(); const [open, setOpen] = useState(false); const [busy, setBusy] = useState(false); const [ask, setAsk] = useState(false); const [dmsg, setDmsg] = useState("");
+  const del = async () => { if (!ask) { setAsk(true); setDmsg(""); return; } setBusy(true); try { const r = await fetch("/api/desk/articles", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: a.id, del: true }) }); if (r.ok) onDelete(a.id); else setDmsg(tr("לא נמחק — מאמר שפדריקה כבר עבדה עליו לא נמחק מכאן")); } catch { setDmsg(tr("לא נמחק — מאמר שפדריקה כבר עבדה עליו לא נמחק מכאן")); } finally { setBusy(false); setAsk(false); } };
   const act = async (body: { send?: boolean; resplit?: boolean }) => { setBusy(true); try { const r = await fetch("/api/desk/articles", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: a.id, ...body }) }); const j = await r.json(); if (r.ok && j.item) onChange(j.item); } finally { setBusy(false); } };
   const tone = a.status === "approved" ? "border-emerald-400 bg-emerald-50/40" : a.status === "sent" ? "border-amber-500 bg-amber-50" : "border-slate-300 bg-white";
   const label = a.status === "approved" ? tr("מאומת ע״י Silitex") : a.status === "sent" ? tr("אצל פדריקה") : tr("טיוטה — לא נשלח");
   return (
     <div className={"rounded-xl border-2 p-3 space-y-2 " + tone}>
-      <div className="flex flex-wrap items-center gap-2 text-xs"><span className={"px-2 py-0.5 rounded-full font-bold " + (a.status === "approved" ? "bg-emerald-700 text-white" : a.status === "sent" ? "bg-amber-500 text-ink-900" : "bg-slate-200 text-slate-700")}>{label}</span>{a.industry && <span className="px-2 py-0.5 rounded-full border bg-white" dir="ltr">{a.industry}</span>}<span className="font-mono text-slate-500" dir="ltr">🕓 {a.sent_at ? "sent " + stamp(a.sent_at) : "created " + stamp(a.created_at)}{a.saved_at && " · " + (a.by || "Silitex") + " saved " + stamp(a.saved_at)}{a.approved_at && " · approved " + stamp(a.approved_at)}</span></div>
+      <div className="flex flex-wrap items-center gap-2 text-xs"><span className={"px-2 py-0.5 rounded-full font-bold " + (a.status === "approved" ? "bg-emerald-700 text-white" : a.status === "sent" ? "bg-amber-500 text-ink-900" : "bg-slate-200 text-slate-700")}>{label}</span>{a.industry && <span className="px-2 py-0.5 rounded-full border bg-white" dir="ltr">{tr(a.industry)}</span>}<span className="font-mono text-slate-500" dir="ltr">🕓 {a.sent_at ? tr("sent") + " " + stamp(a.sent_at) : tr("added") + " " + stamp(a.created_at)}{a.saved_at && " · " + (a.by || "Silitex") + " · " + tr("Last saved") + " " + stamp(a.saved_at)}{a.approved_at && " · " + tr("approved") + " " + stamp(a.approved_at)}</span></div>
       <button type="button" className="text-start font-bold text-lg w-full" dir="ltr" onClick={() => setOpen(!open)} aria-expanded={open}>{a.title} {open ? "▲" : "▼"}</button>
       {a.sections.length < 3 && a.status !== "approved" && <div className="text-sm text-red-700">⚠ {tr("המאמר נשמר כחלק אחד — פדריקה תצטרך לסמן הכול בבת אחת. לחצו ״חלק מחדש״.")}</div>}
       <div className="text-sm text-slate-600">{ticked(a)} / {a.sections.length} {tr("חלקים סומנו")} · {a.review.products.length} {tr("מוצרים")}</div>
@@ -32,6 +33,8 @@ function One({ a, onChange }: { a: Article; onChange: (a: Article) => void }) {
         {a.status === "draft" && <button type="button" className={btnPrimary} disabled={busy} onClick={() => act({ send: true })}>{tr("שלח לבדיקה של פדריקה")}</button>}
         {a.status !== "approved" && !a.saved_at && a.sections.length < 3 && <button type="button" className={btnPrimary} disabled={busy} onClick={() => act({ resplit: true })}>{tr("✂️ חלק מחדש לחלקים")}</button>}
         {a.status !== "draft" && <Link href="/desk/articles" className={btnGhost}>{tr("👁️ נסה את המסך של פדריקה")}</Link>}
+        {a.status !== "approved" && !a.saved_at && <button type="button" className={btnGhost + " ms-auto " + (ask ? "!bg-red-700 !text-white !border-red-700" : "text-red-700")} disabled={busy} onClick={del} onBlur={() => setAsk(false)}>{ask ? tr("למחוק? לחצו שוב לאישור") : tr("🗑 מחק")}</button>}
+        {dmsg && <div className="w-full text-sm text-red-700">⚠ {dmsg}</div>}
       </div>
     </div>
   );
@@ -68,7 +71,7 @@ export default function OwnerArticles() {
           </div>)}
         {!secs.length && raw === "" && msg && <div className="text-sm font-bold text-emerald-700">{msg}</div>}
       </Card>
-      {(items || []).map((a) => <One key={a.id} a={a} onChange={(n) => setItems((x) => (x || []).map((y) => (y.id === n.id ? n : y)))} />)}
+      {(items || []).map((a) => <One key={a.id} a={a} onChange={(n) => setItems((x) => (x || []).map((y) => (y.id === n.id ? n : y)))} onDelete={(id) => { setItems((x) => (x || []).filter((y) => y.id !== id)); setMsg(tr("המאמר נמחק (נשמר עותק גיבוי)")); }} />)}
       {items && !items.length && <Card className="text-sm text-slate-500">{tr("עוד לא נשלחו מאמרים.")}</Card>}
     </div>
   );

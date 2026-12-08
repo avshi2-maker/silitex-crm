@@ -1,4 +1,4 @@
-// en.ts (src/i18n/en.ts) · updated 10.11.2026 14:15 (Asia/Jerusalem) — + 📁 Projects strings · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 21.10.2026 11:35 — + daily hunt, comparison links · 11:15 — + promotion & Google page, smart Google search card · 20.10.2026 18:40 — + automatic match run · 18:30 — + match requests · 18:05 — + back link · 17:40 — + form validation · 13:20 — + roadmap · 10:55 — + scan monitor · 10:45 — + scan failures · 09:40 — + market matrix · 18.10.2026 18:55 — + Social plan · 19:10 — + AI visibility · 18:40 — + portal nav · 17:30 — + Post Studio · 12:55 — + Expo share Excel · 12:45 — + Expo send session · 12:15 — + Silitex Expo · 07:50 — + industry lines · mobile apps · field capture/inbox · field mode · 17.10.2026 08:30 — + My day / lead import · 15.10.2026 15:00 (Asia/Jerusalem)
+// en.ts (src/i18n/en.ts) · updated 08.12.2026 09:30 (Asia/Jerusalem) — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 10.11.2026 14:15 (Asia/Jerusalem) — + 📁 Projects strings · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 22.10.2026 08:50 — + all missing UI strings (whole CRM) · 21.10.2026 11:35 — + daily hunt, comparison links · 11:15 — + promotion & Google page, smart Google search card · 20.10.2026 18:40 — + automatic match run · 18:30 — + match requests · 18:05 — + back link · 17:40 — + form validation · 13:20 — + roadmap · 10:55 — + scan monitor · 10:45 — + scan failures · 09:40 — + market matrix · 18.10.2026 18:55 — + Social plan · 19:10 — + AI visibility · 18:40 — + portal nav · 17:30 — + Post Studio · 12:55 — + Expo share Excel · 12:45 — + Expo send session · 12:15 — + Silitex Expo · 07:50 — + industry lines · mobile apps · field capture/inbox · field mode · 17.10.2026 08:30 — + My day / lead import · 15.10.2026 15:00 (Asia/Jerusalem)
 // Hebrew source string → English. Missing key = Hebrew shown. Add a line here for every new UI string.
 export const EN: Record<string, string> = {
   "ציד יומי — 5 לידים בלי איש קשר": "Daily hunt — 5 leads without a contact",
@@ -2596,4 +2596,11 @@ export const EN: Record<string, string> = {
   "המאמר עוד לא נשמר. בחרו תעשייה ולחצו ״שלח״, או לחצו ״שמור טיוטה״.": "The article is not saved yet. Choose an industry and press “Send”, or press “Save draft”.",
   "המאמר עוד לא נשמר — לחצו על אחד הכפתורים.": "The article is not saved yet — press one of the buttons.",
   "✓ נשמר כטיוטה — מופיע ברשימה למטה": "✓ Saved as a draft — it is in the list below",
+  // ── Federica Desk, owner side · added 08.12.2026 — v1.36.0
+  "נשאלה": "Asked",
+  "ממתינה ": "waiting ",
+  "🗑 מחק": "🗑 Delete",
+  "למחוק? לחצו שוב לאישור": "Delete? Press again to confirm",
+  "המאמר נמחק (נשמר עותק גיבוי)": "Article deleted (a backup copy is kept)",
+  "לא נמחק — מאמר שפדריקה כבר עבדה עליו לא נמחק מכאן": "Not deleted — an article Federica already worked on cannot be deleted here",
 };

@@ -1,4 +1,4 @@
-// desk-articles.ts (src/lib/desk-articles.ts) · updated 07.12.2026 11:25 (Asia/Jerusalem) — v1.33.4 listArticles re-splits by itself any article stored as one block (not started by Federica) · 07.12.2026 10:40 — v1.33.1 owner {id, resplit} re-splits an article Federica has not started · created 07.12.2026 10:15 — v1.33.0 📰 server only · VERIFIED ARTICLES (table desk_articles). Owner: create / send / take back. Partner (Federica): sees only sent + approved articles, saves her review at any time, approves when every section is ticked. On approval: the verified text + confirmed products go to the knowledge base (WITHOUT prices), ONE owner task + WhatsApp. Prices are shown to the owner only and are never exported or published.
+// desk-articles.ts (src/lib/desk-articles.ts) · updated 08.12.2026 09:30 (Asia/Jerusalem) — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 07.12.2026 11:25 (Asia/Jerusalem) — v1.33.4 listArticles re-splits by itself any article stored as one block (not started by Federica) · 07.12.2026 10:40 — v1.33.1 owner {id, resplit} re-splits an article Federica has not started · created 07.12.2026 10:15 — v1.33.0 📰 server only · VERIFIED ARTICLES (table desk_articles). Owner: create / send / take back. Partner (Federica): sees only sent + approved articles, saves her review at any time, approves when every section is ticked. On approval: the verified text + confirmed products go to the knowledge base (WITHOUT prices), ONE owner task + WhatsApp. Prices are shown to the owner only and are never exported or published.
 import { serviceClient } from "./server-data";
 import { kbSave, ownerTask } from "./desk-file";
 import { sendWhatsApp, oneLine } from "./whatsapp";
@@ -25,6 +25,13 @@ export async function ownerArticle(b: { create?: { title?: string; industry?: st
     const w = await sb.from("desk_articles").update({ sections: sp.sections, updated_at: now }).eq("id", a.id); return w.error ? null : one(a.id); }
   if (b.id && typeof b.send === "boolean") { const a = await one(b.id); if (!a || a.status === "approved") return a; const w = await sb.from("desk_articles").update({ status: b.send ? "sent" : "draft", sent_at: b.send ? now : a.sent_at, updated_at: now }).eq("id", a.id); return w.error ? null : one(a.id); }
   return null;
+}
+/** owner deletes an article: never one Federica saved or approved; the row is copied to desk_articles_trash first */
+export async function deleteArticle(id: string): Promise<"ok" | "kept" | "error"> {
+  const sb = serviceClient(); if (!sb || !id) return "error"; const { data } = await sb.from("desk_articles").select("*").eq("id", id).maybeSingle(); if (!data) return "error";
+  const a = toArt(data as Row); if (a.status === "approved" || a.saved_at) return "kept";
+  const bk = await sb.from("desk_articles_trash").insert({ id: a.id + "-" + Date.now().toString(36), article_id: a.id, title: a.title, data }); if (bk.error) return "error";
+  const d = await sb.from("desk_articles").delete().eq("id", a.id); return d.error ? "error" : "ok";
 }
 const mk = (v: unknown) => (["ok", "fix", "remove"].includes(String(v)) ? String(v) : "") as SecMark;
 function cleanReview(a: Article, r: Partial<ArtReview>): ArtReview {
