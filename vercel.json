@@ -30,7 +30,7 @@
     },
     {
       "path": "/api/cron/desk-mail",
-      "schedule": "30 6 * * 0-5"
+      "schedule": "30 6 * * *"
     }
   ],
   "$schema": "https://openapi.vercel.sh/vercel.json",
