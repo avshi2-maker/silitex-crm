@@ -1,5 +1,5 @@
 "use client";
-// AppShell.tsx (src/components/AppShell.tsx) · updated 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 public customer forms (/request, /survey) render bare — no CRM footer / version / 'mockup' line · 23.11.2026 11:20 (Asia/Jerusalem) — v1.23.1 …/print pages render bare (no side menu → clean A4 form + PDF) · 16.11.2026 20:30 — v1.14.2 🚨 SecurityNudge on top of every page · 28.10.2026 18:15 — menu collapsed (◀ ▶) → page uses the full screen width · 26.10.2026 05:50 — /outlook-callback renders bare (Microsoft sign-in popup) · 24.10.2026 06:00 — loads radar-added industries on start · 23.10.2026 08:30 — + 📞 QuickBrief (Ctrl+K customer brief) · 06:55 — + ScanPulse (live server-scan signal + timer on every page) · 22.10.2026 17:20 (Asia/Jerusalem) — + SaveToast (green save echo on every page) · 18.10.2026 18:15 (Asia/Jerusalem) — CRM frame (sidebar, floating notes, footer) around every page — EXCEPT the public portal (/he /en /ru), which renders bare with its own header/footer.
+// AppShell.tsx (src/components/AppShell.tsx) · updated 09.12.2026 05:05 (Asia/Jerusalem) — v1.47.2 footer: 'mockup' tag removed (partners live) · 06.12.2026 11:00 — v1.27.0 public customer forms (/request, /survey) render bare — no CRM footer / version / 'mockup' line · 23.11.2026 11:20 (Asia/Jerusalem) — v1.23.1 …/print pages render bare (no side menu → clean A4 form + PDF) · 16.11.2026 20:30 — v1.14.2 🚨 SecurityNudge on top of every page · 28.10.2026 18:15 — menu collapsed (◀ ▶) → page uses the full screen width · 26.10.2026 05:50 — /outlook-callback renders bare (Microsoft sign-in popup) · 24.10.2026 06:00 — loads radar-added industries on start · 23.10.2026 08:30 — + 📞 QuickBrief (Ctrl+K customer brief) · 06:55 — + ScanPulse (live server-scan signal + timer on every page) · 22.10.2026 17:20 (Asia/Jerusalem) — + SaveToast (green save echo on every page) · 18.10.2026 18:15 (Asia/Jerusalem) — CRM frame (sidebar, floating notes, footer) around every page — EXCEPT the public portal (/he /en /ru), which renders bare with its own header/footer.
 import type { ReactNode } from "react";
 import SecurityNudge from "./agent/SecurityNudge";
 import { usePathname } from "next/navigation";
@@ -32,7 +32,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <main className={"flex-1 min-w-0 p-6 " + (wide ? "max-w-none" : "max-w-[1400px]")}>
         <SecurityNudge />
         {children}
-        <footer className="mt-10 text-[11px] text-slate-400 print:hidden">Silitex CRM {BUILD} · mockup</footer>
+        <footer className="mt-10 text-[11px] text-slate-400 print:hidden">Silitex CRM {BUILD}</footer>
       </main>
     </div>
   );
