@@ -1,11 +1,12 @@
 "use client";
-// page.tsx (src/app/mydesk/page.tsx) · updated 09.12.2026 15:45 (Asia/Jerusalem) — v1.52.0 💬 notes from Federica / Eleonora with reply + make-it-a-Desk-question, on top of tab 1 · 09.12.2026 05:40 — v1.49.0 waiting list: tick boxes + select all + 🗑 remove selected (two clicks; kept and restorable) · removed questions folded at the bottom with ↩ restore · 08.12.2026 09:30 — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered English tabs (1 Questions · 2 Articles · 3 Focus map · 4 Prospects) + Federica's link for each tab + Copy invitation · 07.12.2026 10:55 — v1.33.2 opens on a tab from the address (?tab=a|f|p) · 07.12.2026 10:15 — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
+// page.tsx (src/app/mydesk/page.tsx) · updated 09.12.2026 16:05 (Asia/Jerusalem) — v1.53.0 📋 call summary → Desk questions under the Ask box · 09.12.2026 15:45 — v1.52.0 💬 notes from Federica / Eleonora with reply + make-it-a-Desk-question, on top of tab 1 · 09.12.2026 05:40 — v1.49.0 waiting list: tick boxes + select all + 🗑 remove selected (two clicks; kept and restorable) · removed questions folded at the bottom with ↩ restore · 08.12.2026 09:30 — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered English tabs (1 Questions · 2 Articles · 3 Focus map · 4 Prospects) + Federica's link for each tab + Copy invitation · 07.12.2026 10:55 — v1.33.2 opens on a tab from the address (?tab=a|f|p) · 07.12.2026 10:15 — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
 import { useLang } from "@/i18n";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import AskBox from "@/components/desk/AskBox";
 import OwnerQ from "@/components/desk/OwnerQ";
 import OwnerNotes from "@/components/desk/OwnerNotes";
+import SummaryImport from "@/components/desk/SummaryImport";
 import OwnerProspects from "@/components/desk/OwnerProspects";
 import OwnerFocus from "@/components/desk/OwnerFocus";
 import OwnerArticles from "@/components/desk/OwnerArticles";
@@ -41,6 +42,7 @@ export default function MyDesk() {
       {tab === "q" && (<>
         <OwnerNotes onQuestion={(q) => setItems((x) => [q, ...(x || [])])} />
         <AskBox leads={ready ? state.leads.map((l) => ({ id: l.id, name: l.name })) : []} onCreated={(q) => setItems((x) => [q, ...(x || [])])} />
+        <SummaryImport waiting={pending} onCreated={(q) => setItems((x) => [q, ...(x || [])])} />
         <h2 className="text-xl font-bold">{tr("ממתינות ל-Silitex (")}{pending.length})</h2>
         {items && !pending.length && <Card className="text-sm text-slate-500">{tr("אין שאלות ממתינות ✓")}</Card>}
         {pending.length > 0 && <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-xl border bg-white/95 p-2 text-sm">

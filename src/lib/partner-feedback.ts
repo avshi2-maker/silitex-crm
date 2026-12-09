@@ -1,4 +1,4 @@
-// partner-feedback.ts (src/lib/partner-feedback.ts) · updated 09.12.2026 15:45 (Asia/Jerusalem) — v1.52.0 💬 reply inside the portal: replyFeedback (reply + replied_at, columns reply / reply_by), notesFor(partner) for her Desk, partnerNotes() for /mydesk; mail link → /mydesk · 19.10.2026 12:05 — + deleteFeedback (owner) · 13.10.2026 07:20 — server only. "Ask Sapirim" notes from Silitex partners: Supabase partner_feedback + email via Resend to FORMS_TO (avshi@sapirim.com). Owner can mark replied.
+// partner-feedback.ts (src/lib/partner-feedback.ts) · updated 09.12.2026 16:05 (Asia/Jerusalem) — v1.53.0 a reply or Done also closes the ⏰ Hub task (sh_tasks note24:<id>) · 09.12.2026 15:45 — v1.52.0 💬 reply inside the portal: replyFeedback (reply + replied_at, columns reply / reply_by), notesFor(partner) for her Desk, partnerNotes() for /mydesk; mail link → /mydesk · 19.10.2026 12:05 — + deleteFeedback (owner) · 13.10.2026 07:20 — server only. "Ask Sapirim" notes from Silitex partners: Supabase partner_feedback + email via Resend to FORMS_TO (avshi@sapirim.com). Owner can mark replied.
 import { serviceClient } from "./server-data";
 export type Feedback = { partner: string; page: string; topic?: string; message: string; lang?: string };
 const TO = process.env.FORMS_TO || "avshi@sapirim.com";
@@ -27,6 +27,7 @@ export async function listFeedback() {
 export async function markReplied(id: number, on: boolean) {
   const sb = serviceClient(); if (!sb) return false;
   const { error } = await sb.from("partner_feedback").update({ replied_at: on ? new Date().toISOString() : null }).eq("id", id);
+  if (!error && on) await closeHubTask(id);
   return !error;
 }
 export async function deleteFeedback(id: number) {
@@ -51,5 +52,7 @@ export async function notesFor(partner: string): Promise<Note[]> {
 export async function replyFeedback(id: number, reply: string, by = "Avshi"): Promise<Note | null> {
   const sb = serviceClient(); if (!sb) return null;
   const { data, error } = await sb.from("partner_feedback").update({ reply: reply.slice(0, 4000), reply_by: by, replied_at: new Date().toISOString() }).eq("id", id).select(COLS).single();
+  if (!error) await closeHubTask(id);
   return error ? null : (data as Note);
 }
+async function closeHubTask(id: number) { const sb = serviceClient(); if (!sb) return; await sb.from("sh_tasks").update({ done: true, done_at: new Date().toISOString() }).eq("ext_key", "note24:" + id).eq("done", false); }
