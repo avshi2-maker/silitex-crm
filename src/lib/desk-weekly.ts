@@ -1,4 +1,4 @@
-// desk-weekly.ts (src/lib/desk-weekly.ts) · created 09.12.2026 05:30 (Asia/Jerusalem) — v1.48.0 📰 Friday digest to the shared Silitex mailbox (DESK_MAIL_TO): the answers given on the Desk in the last 7 days (question · who · date · saved to the knowledge base) + how many items still wait. Sent only when there is at least one answer; once per week (hub_tokens id "desk-weekly").
+// desk-weekly.ts (src/lib/desk-weekly.ts) · updated 09.12.2026 05:45 (Asia/Jerusalem) — v1.48.1 sent Friday 18:00 Israel (winter; 19:00 in summer) · created 09.12.2026 05:30 — v1.48.0 📰 Friday digest to the shared Silitex mailbox (DESK_MAIL_TO): the answers given on the Desk in the last 7 days (question · who · date · saved to the knowledge base) + how many items still wait. Sent only when there is at least one answer; once per week (hub_tokens id "desk-weekly").
 import { serviceClient } from "./server-data";
 import { deskAll } from "./desk";
 import { deskMail, DESK_URL } from "./desk-mail";

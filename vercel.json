@@ -34,7 +34,7 @@
     },
     {
       "path": "/api/cron/desk-weekly",
-      "schedule": "45 6 * * 5"
+      "schedule": "0 16 * * 5"
     }
   ],
   "$schema": "https://openapi.vercel.sh/vercel.json",
