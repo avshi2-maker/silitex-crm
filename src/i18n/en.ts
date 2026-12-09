@@ -2306,6 +2306,7 @@ export const EN: Record<string, string> = {
   "אין פרויקטים פתוחים.": "No open projects.",
   "לכל הפרויקטים →": "All projects →",
   "לקדם או ⏸ לדחות": "move on or ⏸ hold",
+  "מאז": "since",
   "לקוחות חדשים (14 יום)": "New customers (14 days)",
   "פרויקטים פתוחים": "Open projects",
   "רק תהליכים אמיתיים פתוחים": "real open processes only",

@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/page.tsx) · updated 16.11.2026 19:30 (Asia/Jerusalem) — v1.14.0 🤖 agent cards waiting (link to /agent) · 16:50 — v1.12.0 REAL PROCESS ONLY: demo blocks removed (pipeline $ potential "19 accounts", lab / pilot / R&D / purchasing stage counters, stage bars, Tier-1 targets, priorities card, "create daily/weekly schedule" link); now: 📁 open projects (stage, ⏰ stall, 🇮🇹 answer in), 🔔 today's tasks, 🆕 new customers (14 days), offers · 08.11.2026 13:00 — v1.7.2 ⚙ demo-data button removed
+// page.tsx (src/app/page.tsx) · updated 09.12.2026 05:30 (Asia/Jerusalem) — v1.48.0 🆕 new customers card starts fresh from NEW_CUSTOMERS_FROM (09/12/2026) and never lists Silitex staff (Federica / Eleonora mail cards) · 16.11.2026 19:30 — v1.14.0 🤖 agent cards waiting (link to /agent) · 16:50 — v1.12.0 REAL PROCESS ONLY: demo blocks removed (pipeline $ potential "19 accounts", lab / pilot / R&D / purchasing stage counters, stage bars, Tier-1 targets, priorities card, "create daily/weekly schedule" link); now: 📁 open projects (stage, ⏰ stall, 🇮🇹 answer in), 🔔 today's tasks, 🆕 new customers (14 days), offers · 08.11.2026 13:00 — v1.7.2 ⚙ demo-data button removed
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
@@ -7,6 +7,7 @@ import { useProjects } from "@/lib/use-projects";
 import { Card, H1, Stat, Badge } from "@/components/ui";
 import { todayIso, fmtDate, addDays } from "@/lib/format";
 import { ENDED } from "@/config/projects";
+import { NEW_CUSTOMERS_FROM } from "@/config/app";
 import { stageText, stallInfo } from "@/lib/projects";
 import OffersCard from "@/components/OffersCard";
 import QuickMatch from "@/components/QuickMatch";
@@ -16,13 +17,14 @@ export default function Dashboard() {
   const { state, ready } = useStore(); const { list } = useProjects({ lite: true });
   const [agent, setAgent] = useState<number | null>(null); useEffect(() => { fetch("/api/agent?status=pending", { cache: "no-store" }).then((r) => r.json()).then((j) => setAgent((j.items || []).length)).catch(() => setAgent(0)); }, []);
   if (!ready) return null;
-  const today = todayIso(); const since = addDays(today, -14);
+  const today = todayIso(); const d14 = addDays(today, -14); const since = d14 > NEW_CUSTOMERS_FROM ? d14 : NEW_CUSTOMERS_FROM;
+  const staff = (l: { name?: string; contact_email?: string }) => /@silitex\.it/i.test(l.contact_email || "") || /silitex\s*s\.?r\.?l/i.test(l.name || "");
   const projects = (list || []).filter((p) => !ENDED.includes(p.stage)).sort((a, b) => b.opened_at.localeCompare(a.opened_at));
   const stalled = projects.filter((p) => stallInfo(p).stalled);
   const waiting = projects.filter((p) => p.stage === "silitex");
   const answered = projects.filter((p) => p.silitex_answer && p.stage === "offer");
   const due = state.tasks.filter((t) => !t.done && t.due <= today).sort((a, b) => a.due.localeCompare(b.due));
-  const fresh = state.leads.filter((l) => (l.created_at || "").slice(0, 10) >= since).sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+  const fresh = state.leads.filter((l) => (l.created_at || "").slice(0, 10) >= since && !staff(l)).sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
   return (
     <div className="space-y-6">
       <H1 sub={tr("היום ") + fmtDate(new Date()) + " · " + tr("רק תהליכים אמיתיים פתוחים")}>{tr("לוח בקרה — Silitex ישראל")}</H1>
@@ -49,7 +51,7 @@ export default function Dashboard() {
         </Card>
       </div>
       <Card>
-        <h3 className="font-bold mb-2">🆕 {tr("לקוחות חדשים (14 יום)")}</h3>
+        <h3 className="font-bold mb-2">🆕 {tr("לקוחות חדשים (14 יום)")} <span className="text-xs font-normal text-slate-500">· {tr("מאז")} {fmtDate(since)}</span></h3>
         {fresh.length === 0 && <p className="text-sm text-slate-500">{tr("אין לקוחות חדשים.")}</p>}
         <div className="grid md:grid-cols-3 gap-2">{fresh.slice(0, 9).map((l) => { const p = projects.find((x) => x.lead_id === l.id); return (
           <Link key={l.id} href={"/leads/" + l.id} className="border rounded-lg p-3 hover:bg-slate-50"><div className="font-medium truncate">{l.name}</div><div className="text-xs text-slate-500">{l.industry} · {l.source || "—"} · {fmtDate(l.created_at)}</div><div className="text-xs mt-1">{p ? <span className="text-brand-700" dir="ltr">📁 #{p.id}</span> : <span className="text-amber-700">{tr("אין פרויקט — 📁 לפתוח")}</span>}</div></Link>); })}</div>
