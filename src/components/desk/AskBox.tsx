@@ -1,8 +1,10 @@
 "use client";
-// AskBox.tsx (src/components/desk/AskBox.tsx) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 06:00 (Asia/Jerusalem) — v1.34.2 the check answers in the CRM language; answer box direction follows its text · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 Avshi asks: type or 🎙 dictate (Hebrew) → "בדוק במאגר" (answer-first check, AI) → found: the saved answer with sources · not found: the English text for Federica (editable) → visible "שלח לפדריקה" button. Token meter + export bar under the AI result.
+// AskBox.tsx (src/components/desk/AskBox.tsx) · updated 09.12.2026 05:55 (Asia/Jerusalem) — v1.50.0 🔗 add links (quick picks www.sapirim.com IT/EN/presentations or any https) + 📬 'send as written' (no AI check — for messages / announcements already in English) · 08.12.2026 10:20 — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 06:00 (Asia/Jerusalem) — v1.34.2 the check answers in the CRM language; answer box direction follows its text · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 Avshi asks: type or 🎙 dictate (Hebrew) → "בדוק במאגר" (answer-first check, AI) → found: the saved answer with sources · not found: the English text for Federica (editable) → visible "שלח לפדריקה" button. Token meter + export bar under the AI result.
 import { useLang } from "@/i18n";
 import { useRef, useState } from "react";
 import TokenMeter from "@/components/TokenMeter";
+import LinkEditor from "./LinkEditor";
+import type { DeskLink } from "./LinkChips";
 import ExportBar from "@/components/ExportBar";
 import { Card, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import type { Usage } from "@/lib/types";
@@ -12,7 +14,7 @@ type SR = { lang: string; interimResults: boolean; continuous: boolean; onresult
 export default function AskBox({ leads, onCreated }: { leads: { id: string; name: string }[]; onCreated: (q: DeskQ) => void }) {
   const { t: tr, lang } = useLang(); void lang;
   const [q, setQ] = useState(""); const [product, setProduct] = useState(""); const [project, setProject] = useState(""); const [lead, setLead] = useState(""); const [prio, setPrio] = useState("important"); const [who, setWho] = useState("Federica");
-  const [busy, setBusy] = useState(""); const [err, setErr] = useState(""); const [res, setRes] = useState<Check | null>(null); const [en, setEn] = useState(""); const [tot, setTot] = useState({ t: 0, c: 0 }); const [rec, setRec] = useState(false); const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(""); const [err, setErr] = useState(""); const [res, setRes] = useState<Check | null>(null); const [en, setEn] = useState(""); const [tot, setTot] = useState({ t: 0, c: 0 }); const [rec, setRec] = useState(false); const [sent, setSent] = useState(false); const [links, setLinks] = useState<DeskLink[]>([]);
   const sr = useRef<SR | null>(null);
   const dictate = () => {
     if (rec) { sr.current?.stop(); return; }
@@ -27,9 +29,9 @@ export default function AskBox({ leads, onCreated }: { leads: { id: string; name
     try { const r = await fetch("/api/desk/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, product, lang }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || tr("שגיאה")); setRes(j as Check); setEn(j.q_en || ""); setTot((x) => ({ t: x.t + j.usage.input_tokens + j.usage.output_tokens, c: x.c + j.usage.cost_usd })); }
     catch (e: unknown) { setErr(e instanceof Error ? e.message : tr("שגיאה")); } finally { setBusy(""); }
   };
-  const send = async () => {
+  const send = async (direct?: boolean) => {
     setBusy("send"); setErr("");
-    try { const id = leads.find((l) => l.name === lead)?.id || ""; const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create", q: en, he: q, product, project, lead: id, prio, who }) }); const j = await r.json(); if (!r.ok || !j.item) throw new Error(j.error || tr("לא נשלח")); onCreated(j.item as DeskQ); setQ(""); setProduct(""); setProject(""); setLead(""); setRes(null); setEn(""); setSent(true); }
+    try { const text = direct ? q.trim() : en; const id = leads.find((l) => l.name === lead)?.id || ""; const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create", q: text, he: direct ? "" : q, product, project, lead: id, prio, who, links }) }); const j = await r.json(); if (!r.ok || !j.item) throw new Error(j.error || tr("לא נשלח")); onCreated(j.item as DeskQ); setQ(""); setProduct(""); setProject(""); setLead(""); setRes(null); setEn(""); setLinks([]); setSent(true); }
     catch (e: unknown) { setErr(e instanceof Error ? e.message : tr("שגיאה")); } finally { setBusy(""); }
   };
   const out = res ? (res.found ? tr("תשובה מהמאגר:\n") + res.answer_he + tr("\n\nמקורות:\n") + res.sources.map((s) => "• " + s.title).join("\n") : tr("שאלה ל-Silitex:\n") + en) : "";
@@ -44,7 +46,8 @@ export default function AskBox({ leads, onCreated }: { leads: { id: string; name
         <select className={inputCls} value={prio} onChange={(e) => setPrio(e.target.value)} aria-label={tr("דחיפות")}><option value="blocker">{tr("🔴 דחוף — לקוח מחכה")}</option><option value="important">{tr("🟠 חשוב")}</option><option value="nice">{tr("🟢 כשאפשר")}</option></select>
         <select className={inputCls} dir="ltr" value={who} onChange={(e) => setWho(e.target.value)} aria-label={tr("למי השאלה")}><option value="Federica">{tr("עבור:")} Federica</option><option value="Eleonora">{tr("עבור:")} Eleonora</option><option value="Federica + Eleonora">{tr("עבור:")} Federica + Eleonora</option></select>
       </div>
-      <div className="flex flex-wrap items-center gap-3"><button type="button" className={btnPrimary + " !px-6 !py-3 !text-base"} disabled={!!busy || q.trim().length < 8} onClick={check}>{busy === "check" ? tr("בודק במאגר…") : tr("🔎 בדוק במאגר לפני ששולחים")}</button>{sent && <span className="text-sm text-emerald-700">{tr("✓ נשלחה לדסק של פדריקה")}</span>}{err && <span className="text-sm text-red-700">⚠ {err}</span>}</div>
+      <LinkEditor links={links} setLinks={setLinks} />
+      <div className="flex flex-wrap items-center gap-3"><button type="button" className={btnPrimary + " !px-6 !py-3 !text-base"} disabled={!!busy || q.trim().length < 8} onClick={check}>{busy === "check" ? tr("בודק במאגר…") : tr("🔎 בדוק במאגר לפני ששולחים")}</button><button type="button" className={btnGhost + " !py-3"} disabled={!!busy || q.trim().length < 8 || /[\u0590-\u05FF]/.test(q)} title={tr("לטקסט באנגלית בלבד — נשלח בדיוק כפי שנכתב, בלי בדיקה במאגר")} onClick={() => send(true)}>{busy === "send" ? tr("שולח…") : tr("📬 לשלוח כפי שנכתב (בלי בדיקה)")}</button>{sent && <span className="text-sm text-emerald-700">{tr("✓ נשלחה לדסק של פדריקה")}</span>}{err && <span className="text-sm text-red-700">⚠ {err}</span>}</div>
       {res && (
         <div className={"rounded-xl border-2 p-3 space-y-3 " + (res.found ? "border-emerald-400 bg-emerald-50" : "border-amber-400 bg-amber-50")}>
           {res.found ? (<>
@@ -53,7 +56,7 @@ export default function AskBox({ leads, onCreated }: { leads: { id: string; name
             <ul className="text-xs text-slate-600 list-disc ps-5">{res.sources.map((s, i) => <li key={i}><b>{s.title}</b> — <span dir="auto">{s.text.slice(0, 160)}…</span></li>)}</ul>
             <div className="text-sm text-slate-600">{tr("לא מספיק? אפשר בכל זאת לשלוח לפדריקה:")}</div></>) : <div className="font-bold text-amber-900">{tr("אין תשובה במאגר — כך השאלה תגיע לפדריקה (אפשר לתקן):")}</div>}
           <textarea className={inputCls + " text-base"} dir="ltr" rows={3} value={en} onChange={(e) => setEn(e.target.value)} placeholder="English question for Federica" />
-          <button type="button" className={btnPrimary + " !px-6 !py-3 !text-base"} disabled={!!busy || en.trim().length < 8} onClick={send}>{busy === "send" ? tr("שולח…") : tr("📬 שלח לפדריקה")}</button>
+          <button type="button" className={btnPrimary + " !px-6 !py-3 !text-base"} disabled={!!busy || en.trim().length < 8} onClick={() => send()}>{busy === "send" ? tr("שולח…") : tr("📬 שלח לפדריקה")}</button>
           <TokenMeter usage={res.usage} sessionTokens={tot.t} sessionCost={tot.c} busy={busy === "check"} />
           <ExportBar title="Silitex Desk" text={out} filename="silitex-desk" />
         </div>)}

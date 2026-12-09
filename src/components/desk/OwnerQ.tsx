@@ -1,8 +1,9 @@
 "use client";
-// OwnerQ.tsx (src/components/desk/OwnerQ.tsx) · updated 09.12.2026 05:40 (Asia/Jerusalem) — v1.49.0 waiting question: ☐ tick box (bulk remove on the page) · ✏️ edit text / for whom / topic · 🗑 remove (two clicks; kept and restorable) · removed card shows ↩ restore · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 one question on Avshi's side: NEW (amber) / pending (grey) / answered (green), date-stamp ticker, the answer + files + "saved to the knowledge base"; an answer that arrived by e-mail (e.g. from Eleonora) can be typed in here and is filed the same way.
+// OwnerQ.tsx (src/components/desk/OwnerQ.tsx) · updated 09.12.2026 05:55 (Asia/Jerusalem) — v1.50.0 🔗 links shown · 09.12.2026 05:40 — v1.49.0 waiting question: ☐ tick box (bulk remove on the page) · ✏️ edit text / for whom / topic · 🗑 remove (two clicks; kept and restorable) · removed card shows ↩ restore · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 one question on Avshi's side: NEW (amber) / pending (grey) / answered (green), date-stamp ticker, the answer + files + "saved to the knowledge base"; an answer that arrived by e-mail (e.g. from Eleonora) can be typed in here and is filed the same way.
 import { useLang } from "@/i18n";
 import { useState } from "react";
 import Ticker from "./Ticker";
+import LinkChips from "./LinkChips";
 import { isPending, stamp, type DeskQ } from "@/lib/desk-types";
 import { inputCls, btnGhost, btnPrimary } from "@/components/ui";
 import { CATS } from "@/lib/fq-types";
@@ -31,6 +32,7 @@ export default function OwnerQ({ q, onChange, picked, onPick }: { q: DeskQ; onCh
       {q.he && <div className="font-bold">{q.he}</div>}
       {!edit && <div dir="ltr" className={"text-left " + (q.he ? "text-sm text-slate-600" : "font-semibold")}>{q.q}</div>}
       {edit && <EditBox eq={eq} setEq={setEq} ew={ew} setEw={setEw} ec={ec} setEc={setEc} busy={busy} onSave={saveEdit} onCancel={() => { setEdit(false); setEq(q.q); setEw(q.who); setEc(q.cat); }} tr={tr} />}
+      <LinkChips links={q.links} />
       {q.note && <div className="text-xs text-slate-500" dir="auto">📝 {q.note}</div>}
       <Ticker q={q} he={lang === "he"} />
       {!pend && <div dir="ltr" className="text-left rounded-lg bg-white border p-3 text-[15px] whitespace-pre-wrap">{q.answer}<div className="text-xs text-slate-500 mt-1">— {q.by || "Silitex"}, {stamp(q.answered_at)}</div>{q.files.length > 0 && <div className="flex flex-wrap gap-2 mt-1">{q.files.map((f) => <a key={f.url} href={f.url} target="_blank" rel="noopener" className="text-sm underline text-brand-700">📎 {f.name}</a>)}</div>}</div>}
