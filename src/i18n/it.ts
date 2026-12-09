@@ -2650,6 +2650,7 @@ export const IT: Record<string, string> = {
   "Waiting for Avshi's reply": "In attesa della risposta di Avshi",
   "Show all": "Mostra tutto",
   "✓ Sent. Avshi's reply will appear below, under Your notes to Avshi.": "✓ Inviato. La risposta di Avshi apparirà qui sotto, in Le vostre note ad Avshi.",
+  "התשובה שלך אליה (אפשר לתקן)": "La tua risposta (si può correggere)",
   "ממתינה (ישנה)": "In attesa (vecchio)",
   "🔴 חוסם": "🔴 Bloccante",
   "הועברה ל-": "Inoltrato a ",

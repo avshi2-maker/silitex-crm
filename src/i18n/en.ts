@@ -2532,6 +2532,7 @@ export const EN: Record<string, string> = {
   "להפוך לשאלה בדסק": "Make it a Desk question",
   "השאלה שתופיע בדסק שלה (אפשר לתקן)": "The question that will appear on her Desk (you can correct it)",
   "📬 להוסיף לדסק שלה + לענות": "📬 Add to her Desk + reply",
+  "התשובה שלך אליה (אפשר לתקן)": "Your reply to her (you can correct it)",
   "ממתינה (ישנה)": "Pending (old)",
   "🔴 חוסם": "🔴 Blocker",
   "הועברה ל-": "Forwarded to ",

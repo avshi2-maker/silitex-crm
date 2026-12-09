@@ -2665,6 +2665,7 @@ export const RU: Record<string, string> = {
   "Waiting for Avshi's reply": "Ждёт ответа Avshi",
   "Show all": "Показать все",
   "✓ Sent. Avshi's reply will appear below, under Your notes to Avshi.": "✓ Отправлено. Ответ Avshi появится ниже, в разделе «Ваши заметки для Avshi».",
+  "התשובה שלך אליה (אפשר לתקן)": "Ваш ответ ей (можно исправить)",
   "ממתינה (ישנה)": "Ожидает (старый)",
   "🔴 חוסם": "🔴 Блокирующий",
   "הועברה ל-": "Передано: ",
