@@ -4,3 +4,31 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 _to_delete_*
+
+# 09.12.2026 — local working files: stay on Avshi's disk, never pushed to GitHub (media, data sheets, orders, customer meeting sheets, Claude outputs)
+/Claude outputs/
+/Giorgio/
+/Pini/
+/website pictures/
+/Sapirim Distributor Toolkit.*
+/meeting_sheet_*
+/docs/Federica reports/
+/docs/NuSil/
+/docs/data sheets & msds/
+/docs/facebook/
+/docs/fb/
+/docs/kling/
+/docs/kling hair spray/
+/docs/mp3/
+/docs/mp4/
+/docs/notebooklm/
+/docs/orders/
+/docs/pini/
+/docs/web backround/
+/docs/meetings/*.pdf
+/docs/INCI_Audit_Offsets_*.xlsx
+/docs/INCI_Lookup_*.xlsx
+/docs/Industry_gap_prompts_*.md
+/docs/SILITEX COSMETICS LEAFLET COUNTERTYPES.pdf
+/docs/israel_*_manufacturers.csv
+/docs/sapirim_com_zone_*.txt
