@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/mydesk/page.tsx) · updated 08.12.2026 09:30 (Asia/Jerusalem) — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered English tabs (1 Questions · 2 Articles · 3 Focus map · 4 Prospects) + Federica's link for each tab + Copy invitation · 07.12.2026 10:55 — v1.33.2 opens on a tab from the address (?tab=a|f|p) · 07.12.2026 10:15 — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
+// page.tsx (src/app/mydesk/page.tsx) · updated 09.12.2026 05:40 (Asia/Jerusalem) — v1.49.0 waiting list: tick boxes + select all + 🗑 remove selected (two clicks; kept and restorable) · removed questions folded at the bottom with ↩ restore · 08.12.2026 09:30 — v1.36.0 owner side in IT / RU + delete an article (backup kept) · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered English tabs (1 Questions · 2 Articles · 3 Focus map · 4 Prospects) + Federica's link for each tab + Copy invitation · 07.12.2026 10:55 — v1.33.2 opens on a tab from the address (?tab=a|f|p) · 07.12.2026 10:15 — v1.33.0 + 📰 מאמרים מאומתים tab · 06.12.2026 19:20 — v1.32.2 all texts through tr() (English when the CRM is in English) · updated 06.12.2026 18:40 (Asia/Jerusalem) — v1.32.0 + 🎯 מפת המיקוד tab · created 06.12.2026 17:30 — v1.30.0 📬 דסק SILITEX — Avshi's side (owner only): ask (answer-first check, voice dictation) · waiting / answered lists with date-stamp tickers · prospects for Federica. Federica's side = /desk.
 import { useLang } from "@/i18n";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -17,10 +17,13 @@ export default function MyDesk() {
   const { t: tr, lang } = useLang(); void lang;
   const { state, ready } = useStore();
   const [items, setItems] = useState<DeskQ[] | null>(null); const [tab, setTab] = useState<"q" | "p" | "f" | "a">("q"); const [all, setAll] = useState(false); const [err, setErr] = useState("");
+  const [pick, setPick] = useState<string[]>([]); const [sure, setSure] = useState(false); const [busy, setBusy] = useState(false); const [showGone, setShowGone] = useState(false);
   useEffect(() => { const t = new URLSearchParams(window.location.search).get("tab"); if (t === "a" || t === "f" || t === "p") setTab(t); }, []);
   useEffect(() => { fetch("/api/desk").then((r) => r.json()).then((j) => setItems(j.items || [])).catch(() => setErr(tr("הדסק לא נטען — נסו לרענן"))); }, []);
-  const change = (q: DeskQ) => setItems((x) => (x || []).map((y) => (y.id === q.id ? q : y)));
+  const change = (q: DeskQ) => { setItems((x) => (x || []).map((y) => (y.id === q.id ? q : y))); if (q.status === "closed") setPick((p) => p.filter((id) => id !== q.id)); };
+  const removePicked = async () => { setBusy(true); setErr(""); try { const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "close", ids: pick }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || tr("לא נשמר")); (j.items || []).forEach((q: DeskQ) => change(q)); setPick([]); } catch (e: unknown) { setErr(e instanceof Error ? e.message : tr("שגיאה")); } finally { setBusy(false); setSure(false); } };
   const pending = (items || []).filter(isPending).sort((a, b) => Number(b.fresh) - Number(a.fresh) || a.asked_at.localeCompare(b.asked_at));
+  const gone = (items || []).filter((q) => q.status === "closed");
   const done = (items || []).filter((q) => q.status === "answered").sort((a, b) => (b.answered_at || "").localeCompare(a.answered_at || ""));
   const today = new Date().toISOString().slice(0, 10); const doneToday = done.filter((q) => (q.answered_at || "").slice(0, 10) === today).length;
   const tabCls = (on: boolean) => "px-4 py-2 rounded-full border text-sm font-bold " + (on ? "bg-ink-900 text-amber-300 border-ink-900" : "bg-white");
@@ -38,9 +41,17 @@ export default function MyDesk() {
         <AskBox leads={ready ? state.leads.map((l) => ({ id: l.id, name: l.name })) : []} onCreated={(q) => setItems((x) => [q, ...(x || [])])} />
         <h2 className="text-xl font-bold">{tr("ממתינות ל-Silitex (")}{pending.length})</h2>
         {items && !pending.length && <Card className="text-sm text-slate-500">{tr("אין שאלות ממתינות ✓")}</Card>}
-        {pending.map((q) => <OwnerQ key={q.id} q={q} onChange={change} />)}
+        {pending.length > 0 && <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-xl border bg-white/95 p-2 text-sm">
+          <label className="flex items-center gap-2 font-bold"><input type="checkbox" className="w-5 h-5 accent-red-600" checked={pick.length === pending.length} onChange={(e) => setPick(e.target.checked ? pending.map((q) => q.id) : [])} />{tr("לבחור הכל")}</label>
+          <span className="text-slate-500">{pick.length} {tr("נבחרו")}</span>
+          {pick.length > 0 && (!sure ? <button type="button" className="px-3 py-1.5 rounded-lg border border-red-300 text-red-700 bg-white font-bold" onClick={() => setSure(true)}>🗑 {tr("להסיר")} {pick.length} {tr("מהרשימה")}</button> : <><button type="button" className="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold" disabled={busy} onClick={removePicked}>{busy ? tr("שומר…") : tr("לאשר הסרה?") + " (" + pick.length + ")"}</button><button type="button" className="underline text-slate-600" onClick={() => setSure(false)}>{tr("ביטול")}</button></>)}
+          <span className="text-xs text-slate-500">{tr("מוסרות נשמרות למטה וניתן להחזיר אותן; פדריקה ואלאונורה לא רואות אותן יותר.")}</span>
+        </div>}
+        {pending.map((q) => <OwnerQ key={q.id} q={q} onChange={change} picked={pick.includes(q.id)} onPick={(on) => setPick((p) => (on ? [...p, q.id] : p.filter((id) => id !== q.id)))} />)}
         <h2 className="text-xl font-bold pt-2">{tr("נענו (")}{done.length})</h2>
         {(all ? done : done.slice(0, 5)).map((q) => <OwnerQ key={q.id} q={q} onChange={change} />)}
+        {gone.length > 0 && <button type="button" className="block text-sm underline text-slate-600 pt-2" onClick={() => setShowGone(!showGone)}>{showGone ? tr("להסתיר את המוסרות") : "🗑 " + tr("מוסרות (") + gone.length + ")"}</button>}
+        {showGone && gone.map((q) => <OwnerQ key={q.id} q={q} onChange={change} />)}
         {done.length > 5 && <button type="button" className="text-sm underline text-slate-600" onClick={() => setAll(!all)}>{all ? tr("הצג פחות") : tr("הצג את כל ") + done.length + tr(" התשובות")}</button>}
       </>)}
       {tab === "f" && <OwnerFocus />}

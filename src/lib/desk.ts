@@ -1,4 +1,4 @@
-// desk.ts (src/lib/desk.ts) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
+// desk.ts (src/lib/desk.ts) · updated 09.12.2026 05:40 (Asia/Jerusalem) — v1.49.0 editQ (question text / for whom / topic) + setClosed (remove from the list = status 'closed', kept in the register and restorable; never a hard delete) · 08.12.2026 10:20 — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
 import { listFq, saveFq } from "./fq";
 import { fileAnswer } from "./desk-file";
 import { deskMail, ELEONORA, DESK_URL } from "./desk-mail";
@@ -39,3 +39,18 @@ export async function createQ(b: { q: string; he?: string; product?: string; pro
   const w = await saveFq([f]); return "error" in w ? { error: w.error } : { ok: true, q: f };
 }
 export { DESK_URL };
+/** owner only: correct the question text, who it is for and its topic — logged */
+export async function editQ(id: string, b: { q?: string; who?: string; cat?: string }): Promise<{ ok: true; q: Fq } | { error: string }> {
+  const f = await one(id); if (!f) return { error: "question not found" };
+  const q = b.q === undefined ? f.q : String(b.q).trim().slice(0, 2000); if (q.length < 8) return { error: "question too short" };
+  let n: Fq = { ...f, q, who: b.who ? whoOf(b.who) : f.who, cat: b.cat ? String(b.cat).slice(0, 60) : f.cat };
+  n = log(n, "Avshi", "edited");
+  const w = await saveFq([n]); return "error" in w ? { error: w.error } : { ok: true, q: n };
+}
+/** owner only: remove questions from the waiting list (status "closed" — kept, restorable) or bring them back ("asked") */
+export async function setClosed(ids: string[], closed: boolean): Promise<{ ok: true; items: Fq[] } | { error: string }> {
+  const all = await deskAll(); const want = new Set(ids);
+  const items = all.filter((f) => want.has(f.id) && (closed ? f.status === "new" || f.status === "asked" : f.status === "closed")).map((f) => log({ ...f, status: closed ? "closed" : "asked" } as Fq, "Avshi", closed ? "removed from the waiting list (not needed)" : "restored to the waiting list"));
+  if (!items.length) return { ok: true, items: [] };
+  const w = await saveFq(items); return "error" in w ? { error: w.error } : { ok: true, items };
+}

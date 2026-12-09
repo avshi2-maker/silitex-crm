@@ -1,7 +1,7 @@
-// route.ts (src/app/api/desk/route.ts) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 SILITEX DESK. Partner (x-partner header from the middleware) or owner (PIN gate).
+// route.ts (src/app/api/desk/route.ts) · updated 09.12.2026 05:40 (Asia/Jerusalem) — v1.49.0 owner actions "edit" {id, q, who, cat} · "close" {ids} (remove from the waiting list, restorable) · "reopen" {ids} · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 SILITEX DESK. Partner (x-partner header from the middleware) or owner (PIN gate).
 // GET → the questions (partner: no private notes). POST {action}: "answer" {id, answer, files, none, by?} · "forward" {id} (e-mail to Eleonora) · "create" (owner only) {q, he, product, project, lead, prio, cat}.
 import { NextResponse } from "next/server";
-import { deskAll, toDesk, answerQ, forwardQ, createQ } from "@/lib/desk";
+import { deskAll, toDesk, answerQ, forwardQ, createQ, editQ, setClosed } from "@/lib/desk";
 import { logPartner } from "@/lib/partner-usage";
 import type { FqFile } from "@/lib/fq-types";
 export const runtime = "nodejs"; export const dynamic = "force-dynamic"; export const maxDuration = 60;
@@ -30,6 +30,13 @@ export async function POST(req: Request) {
     if (partner) return NextResponse.json({ error: "owner only" }, { status: 403 });
     const r = await createQ(b);
     return "error" in r ? NextResponse.json(r, { status: 400 }) : NextResponse.json({ ok: true, item: toDesk(r.q, true) });
+  }
+  if (b.action === "edit" || b.action === "close" || b.action === "reopen") {
+    if (partner) return NextResponse.json({ error: "owner only" }, { status: 403 });
+    if (b.action === "edit") { const r = await editQ(String(b.id || ""), { q: b.q, who: b.who, cat: b.cat }); return "error" in r ? NextResponse.json(r, { status: 400 }) : NextResponse.json({ ok: true, item: toDesk(r.q, true) }); }
+    const ids = (Array.isArray(b.ids) ? b.ids : []).map(String).slice(0, 200);
+    const r = await setClosed(ids, b.action === "close");
+    return "error" in r ? NextResponse.json(r, { status: 400 }) : NextResponse.json({ ok: true, items: r.items.map((f) => toDesk(f, true)) });
   }
   return NextResponse.json({ error: "unknown action" }, { status: 400 });
 }
