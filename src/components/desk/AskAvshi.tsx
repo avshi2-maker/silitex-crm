@@ -12,7 +12,7 @@ export default function AskAvshi() {
       <div className="text-sm text-slate-300">{tr("It works both ways: the Israeli market, a customer, an order.")}</div>
       <textarea className="w-full rounded-lg p-2 text-sm text-ink-900" rows={3} aria-label={tr("Your question to Avshi")} value={m} onChange={(e) => { setM(e.target.value); setSt(""); }} />
       <button type="button" className="w-full min-h-[44px] rounded-xl bg-amber-400 text-ink-900 font-bold disabled:opacity-40" disabled={st === "busy" || m.trim().length < 3} onClick={send}>{st === "busy" ? tr("Sending…") : tr("Ask Avshi")}</button>
-      {st === "ok" && <div className="text-sm text-emerald-300">{tr("✓ Sent. Avshi answers by e-mail or here on the Desk.")}</div>}
+      {st === "ok" && <div className="text-sm text-emerald-300">{tr("✓ Sent. Avshi's reply will appear below, under Your notes to Avshi.")}</div>}
       {st === "err" && <div className="text-sm text-red-300">{tr("Not sent — please try again.")}</div>}
     </div>
   );

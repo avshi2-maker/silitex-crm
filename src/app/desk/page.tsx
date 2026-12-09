@@ -1,5 +1,6 @@
 "use client";
-// page.tsx (src/app/desk/page.tsx) · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered tabs on top (FedTabs) replace the three side cards · 07.12.2026 10:15 — v1.33.0 + 📰 Articles card · 06.12.2026 18:40 — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
+// page.tsx (src/app/desk/page.tsx) · updated 09.12.2026 15:45 (Asia/Jerusalem) — v1.52.0 💬 her notes to Avshi + his replies under 'Your question to Avshi' · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered tabs on top (FedTabs) replace the three side cards · 07.12.2026 10:15 — v1.33.0 + 📰 Articles card · 06.12.2026 18:40 — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
+import MyNotes from "@/components/desk/MyNotes";
 import FedTabs from "@/components/desk/FedTabs";
 import { useLang } from "@/i18n";
 import { useEffect, useState } from "react";
@@ -43,6 +44,7 @@ export default function DeskPage() {
         </div>
         <div className="flex-[1_1_280px] min-w-0 space-y-3">
           <AskAvshi />
+          <MyNotes />
           <div className="rounded-2xl border bg-white p-4 text-sm text-slate-600 space-y-2"><div className="font-bold text-ink-900">{tr("What you can open here")}</div>
             {OPEN.map((o) => <Link key={o.href} href={o.href} className={openCls}><span className="text-xl">{o.icon}</span><span><b className="block text-ink-900">{tr(o.t)}</b>{tr(o.d)}</span></Link>)}
             <div>{tr("Not visible to you: Avshi's prices to customers and his private notes.")}</div></div>
