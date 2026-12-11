@@ -1,16 +1,25 @@
-// desk.ts (src/lib/desk.ts) · updated 09.12.2026 05:55 (Asia/Jerusalem) — v1.50.0 🔗 links on a question (https only, max 6) — stored in x.links, shown to Federica as buttons · 09.12.2026 05:40 — v1.49.0 editQ (question text / for whom / topic) + setClosed (remove from the list = status 'closed', kept in the register and restorable; never a hard delete) · 08.12.2026 10:20 — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
+// desk.ts (src/lib/desk.ts) · updated 11.12.2026 12:55 (Asia/Jerusalem) — v1.55.1 projectsByLead: a question linked only to a customer shows that customer's #SPR project · updated 09.12.2026 05:55 (Asia/Jerusalem) — v1.50.0 🔗 links on a question (https only, max 6) — stored in x.links, shown to Federica as buttons · 09.12.2026 05:40 — v1.49.0 editQ (question text / for whom / topic) + setClosed (remove from the list = status 'closed', kept in the register and restorable; never a hard delete) · 08.12.2026 10:20 — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
 import { listFq, saveFq } from "./fq";
 import { fileAnswer } from "./desk-file";
 import { deskMail, ELEONORA, DESK_URL } from "./desk-mail";
 import type { Fq, FqFile, FqPrio } from "./fq-types";
 import { whoOf, type DeskQ } from "./desk-types";
+import { serviceClient } from "./server-data";
 const now = () => new Date().toISOString();
 const cleanLinks = (v: unknown) => (Array.isArray(v) ? v : []).map((l) => ({ label: String(l?.label || "").slice(0, 60), url: String(l?.url || "").trim() })).filter((l) => /^https:\/\/[^\s"<>]+$/i.test(l.url) && l.url.length < 400).slice(0, 6);
 const log = (f: Fq, by: string, text: string): Fq => ({ ...f, x: { ...(f.x || {}), log: [...(f.x?.log || []), { at: now(), by, text }] } });
 export async function deskAll(): Promise<Fq[]> { const r = await listFq(); return "items" in r ? r.items.filter((f) => f.party === "silitex") : []; }
 /** what a Silitex partner may see: the question and its trail — never Avshi's private note, customer ids or the Hebrew original */
-export function toDesk(f: Fq, owner: boolean): DeskQ {
-  const q: DeskQ = { id: f.id, q: f.q, cat: f.cat, who: f.who, prio: f.prio, status: f.status, created_at: f.created_at, asked_at: f.asked[0] || f.created_at, answer: f.answer, answered_at: f.answered_at, fresh: !!f.x?.fresh, files: f.x?.files || [], log: f.x?.log || [], by: f.x?.by || "", fwd: f.x?.fwd || null, product: f.x?.ref?.product || "", project: (f.x?.ref?.project || (f.note.match(/SPR-\d{3,}/i) || [""])[0]).toUpperCase(), kb: !!f.x?.kb, links: f.x?.links || [] };
+/** lead id → its project id (open projects first, then newest) — so a question linked only to the customer still shows #SPR-… */
+export async function projectsByLead(): Promise<Map<string, string>> {
+  const sb = serviceClient(); const m = new Map<string, string>(); if (!sb) return m;
+  const { data } = await sb.from("projects").select("id, lead_id, stage, opened_at").order("opened_at", { ascending: false }).limit(1000);
+  const closed = (s: string) => /lost|closed|done|invoiced|no_go|ended/i.test(s || "");
+  for (const p of (data || []).sort((a, b) => Number(closed(a.stage)) - Number(closed(b.stage)))) if (p.lead_id && !m.has(p.lead_id)) m.set(p.lead_id, p.id);
+  return m;
+}
+export function toDesk(f: Fq, owner: boolean, byLead?: Map<string, string>): DeskQ {
+  const q: DeskQ = { id: f.id, q: f.q, cat: f.cat, who: f.who, prio: f.prio, status: f.status, created_at: f.created_at, asked_at: f.asked[0] || f.created_at, answer: f.answer, answered_at: f.answered_at, fresh: !!f.x?.fresh, files: f.x?.files || [], log: f.x?.log || [], by: f.x?.by || "", fwd: f.x?.fwd || null, product: f.x?.ref?.product || "", project: (f.x?.ref?.project || (f.note.match(/SPR-\d{3,}/i) || [""])[0] || (f.leads || []).map((l) => byLead?.get(l) || "").find(Boolean) || "").toUpperCase(), kb: !!f.x?.kb, links: f.x?.links || [] };
   return owner ? { ...q, he: f.x?.he || "", note: f.note, leads: f.leads } : q;
 }
 async function one(id: string): Promise<Fq | null> { return (await deskAll()).find((f) => f.id === id) || null; }
