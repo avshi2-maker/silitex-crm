@@ -2789,6 +2789,8 @@ export const EN: Record<string, string> = {
   "נסגר בלי תזכורת": "Closed without a reminder",
   "בלי תזכורת": "No reminder",
   "לפתוח מעקב נוסף בעוד": "Open another follow-up in",
+  "הצעת מחיר רשמית — EXW, משלח של הלקוח": "Official price offer — EXW, customer's own forwarder",
+  "📄 בניית הצעה": "📄 Build the offer",
   "ממתינה (ישנה)": "Pending (old)",
   "🔴 חוסם": "🔴 Blocker",
   "הועברה ל-": "Forwarded to ",

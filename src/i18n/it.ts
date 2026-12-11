@@ -3132,6 +3132,8 @@ export const IT: Record<string, string> = {
   "נסגר בלי תזכורת": "Chiuso senza promemoria",
   "בלי תזכורת": "Nessun promemoria",
   "לפתוח מעקב נוסף בעוד": "Apri un altro follow-up tra",
+  "הצעת מחיר רשמית — EXW, משלח של הלקוח": "Offerta ufficiale — EXW, spedizioniere del cliente",
+  "📄 בניית הצעה": "📄 Crea l'offerta",
   "ממתינה (ישנה)": "In attesa (vecchio)",
   "🔴 חוסם": "🔴 Bloccante",
   "הועברה ל-": "Inoltrato a ",

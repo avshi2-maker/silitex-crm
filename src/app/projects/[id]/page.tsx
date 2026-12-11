@@ -1,9 +1,9 @@
 "use client";
-// page.tsx (src/app/projects/[id]/page.tsx) · updated 16.11.2026 18:10 (Asia/Jerusalem) — v1.13.0 📦 project orders card (➕ sample / product order) · 10.11.2026 14:10 — v1.10.0 ✉ customer mail (own text / ✨ quote from the Silitex answer) · 📷 PO / invoice photo · ⏰ stall · created 13:35 — v1.9.8 📁 Project card — the whole A–Z on one page
+// page.tsx (src/app/projects/[id]/page.tsx) · updated 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 official price offer button · updated 16.11.2026 18:10 (Asia/Jerusalem) — v1.13.0 📦 project orders card (➕ sample / product order) · 10.11.2026 14:10 — v1.10.0 ✉ customer mail (own text / ✨ quote from the Silitex answer) · 📷 PO / invoice photo · ⏰ stall · created 13:35 — v1.9.8 📁 Project card — the whole A–Z on one page
 // number + description · stepper · quote / PO / invoice · team · send with the number · ALL correspondence (synced from the Hub, nothing retyped) · history + tasks · export bar
 import { use, useEffect } from "react";
 import Link from "next/link";
-import { H1, Card } from "@/components/ui";
+import { H1, Card, btnPrimary } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { useProjects } from "@/lib/use-projects";
 import { projectText, refLabel } from "@/lib/projects";
@@ -36,6 +36,7 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
       <ProjectSteps p={p} onStage={(stage) => { if (stage !== p.stage) save({ stage }).catch(() => {}); }} />
       <ProjectDocs key={"d" + p.version} p={p} onSave={(x) => save(x)} spend={state.spend} addSpend={addSpend} onFile={reload} />
       <ProjectOrders p={p} />
+      <Card className="flex flex-wrap items-center gap-3"><b className="flex-1">📄 {tr("הצעת מחיר רשמית — EXW, משלח של הלקוח")}</b><Link href={"/offer?project=" + p.id} className={btnPrimary}>{tr("📄 בניית הצעה")}</Link></Card>
       <ProjectCustomerMail p={p} lead={lead} spend={state.spend} addSpend={addSpend} onLog={(t) => addActivity(p.lead_id, "mail", "#" + p.id + " · " + t)} onQuote={(q) => save({ quote_ref: q, quote_at: new Date().toISOString().slice(0, 10) })} />
       <div className="grid gap-4 lg:grid-cols-3 items-start">
         <div className="space-y-4"><ProjectTeam p={p} contacts={state.contacts} onSave={(team) => save({ team })} /><ProjectActions p={p} lead={lead} onLog={(t) => addActivity(p.lead_id, "project", "#" + p.id + " · " + t)} /></div>
