@@ -3134,6 +3134,8 @@ export const IT: Record<string, string> = {
   "לפתוח מעקב נוסף בעוד": "Apri un altro follow-up tra",
   "הצעת מחיר רשמית — EXW, משלח של הלקוח": "Offerta ufficiale — EXW, spedizioniere del cliente",
   "📄 בניית הצעה": "📄 Crea l'offerta",
+  "עוד אין הצעה בפרויקט הזה.": "Ancora nessuna offerta in questo progetto.",
+  "בתוקף עד": "valida fino al",
   "ממתינה (ישנה)": "In attesa (vecchio)",
   "🔴 חוסם": "🔴 Bloccante",
   "הועברה ל-": "Inoltrato a ",

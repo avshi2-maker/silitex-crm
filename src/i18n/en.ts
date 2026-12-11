@@ -2791,6 +2791,8 @@ export const EN: Record<string, string> = {
   "לפתוח מעקב נוסף בעוד": "Open another follow-up in",
   "הצעת מחיר רשמית — EXW, משלח של הלקוח": "Official price offer — EXW, customer's own forwarder",
   "📄 בניית הצעה": "📄 Build the offer",
+  "עוד אין הצעה בפרויקט הזה.": "No offer in this project yet.",
+  "בתוקף עד": "valid until",
   "ממתינה (ישנה)": "Pending (old)",
   "🔴 חוסם": "🔴 Blocker",
   "הועברה ל-": "Forwarded to ",

@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/offer/page.tsx) · updated 11.12.2026 12:20 (Asia/Jerusalem) — v1.54.1 a new offer for a project starts with the price-list product whose PO reference is that project · updated 11.12.2026 12:25 (Asia/Jerusalem) — v1.54.2 annex pre-filled from the price list · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER builder (owner only): /offer?project=SPR-0003 (new, prefilled from the project's customer) or &id=Q-… (edit). Left: settings; right: live A4 preview. 💾 Save · 🖨 Print / PDF (clean page /offer/<id>/print) · ✓ Mark as sent (project gets quote no. + date) · export bar. Model: EXW Silitex plant, customer's forwarder, customer pays Silitex, Sapirim commission credited.
+// page.tsx (src/app/offer/page.tsx) · updated 11.12.2026 12:40 (Asia/Jerusalem) — v1.55.0 follow-up date next to Mark as sent → Hub task; green 'sent' banner · updated 11.12.2026 12:20 (Asia/Jerusalem) — v1.54.1 a new offer for a project starts with the price-list product whose PO reference is that project · updated 11.12.2026 12:25 (Asia/Jerusalem) — v1.54.2 annex pre-filled from the price list · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER builder (owner only): /offer?project=SPR-0003 (new, prefilled from the project's customer) or &id=Q-… (edit). Left: settings; right: live A4 preview. 💾 Save · 🖨 Print / PDF (clean page /offer/<id>/print) · ✓ Mark as sent (project gets quote no. + date) · export bar. Model: EXW Silitex plant, customer's forwarder, customer pays Silitex, Sapirim commission credited.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { H1, Card, btnPrimary, btnGhost } from "@/components/ui";
@@ -24,7 +24,7 @@ export default function OfferPage() {
 }
 function Builder({ project, id }: { project: string; id: string }) {
   const { state, ready } = useStore(); const { list, patch } = useProjects(project ? { id: project } : { lite: true });
-  const [o, setO] = useState<Offer | null>(null); const [saved, setSaved] = useState<Offer[]>([]); const [terms, setTerms] = useState<string[]>([]); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
+  const [o, setO] = useState<Offer | null>(null); const [saved, setSaved] = useState<Offer[]>([]); const [terms, setTerms] = useState<string[]>([]); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false); const [fu, setFu] = useState("");
   const p = (list || []).find((x) => x.id === project);
   useEffect(() => {
     if (!ready || (project && list === null)) return;
@@ -41,7 +41,8 @@ function Builder({ project, id }: { project: string; id: string }) {
   const set = (x: Partial<Offer>) => setO({ ...o, ...x });
   const save = async (next: Offer = o): Promise<boolean> => { setBusy(true); setMsg(""); try { const r = await fetch("/api/offers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save", offer: next }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || "not saved"); setO(next); setSaved((s) => [next, ...s.filter((x) => x.id !== next.id)]); setMsg("✓ Saved " + next.id); return true; } catch (e) { setMsg("⚠ " + (e instanceof Error ? e.message : "error")); return false; } finally { setBusy(false); } };
   const print = async () => { const w = window.open("", "_blank"); if (await save()) { if (w) w.location.href = "/offer/" + encodeURIComponent(o.id) + "/print"; } else w?.close(); };
-  const sent = async () => { const n: Offer = { ...o, status: "sent", sent_at: new Date().toISOString() }; if ((await save(n)) && project) { await patch(project, { quote_ref: o.id, quote_at: o.date }).catch(() => {}); setMsg("✓ Marked as sent — project " + project + " has quote " + o.id); } };
+  const follow = fu || o.follow_up || addDaysIso(today(), 3);
+  const sent = async () => { setBusy(true); setMsg(""); try { const r = await fetch("/api/offers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "sent", offer: o, follow_up: follow }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error || "not saved"); setO(j.offer); setSaved((s) => [j.offer, ...s.filter((x) => x.id !== o.id)]); if (project) await patch(project, { quote_ref: o.id, quote_at: o.date }).catch(() => {}); setMsg("✓ Sent · 🔔 follow-up " + dmy(follow) + (j.hub ? " — task in Sapirim Hub" : " — ⚠ Hub task not created")); } catch (e) { setMsg("⚠ " + (e instanceof Error ? e.message : "error")); } finally { setBusy(false); } };
   const onTerm = async (t: string) => { const r = await fetch("/api/offers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "term", text: t }) }); if (r.ok) { setTerms((x) => [...x, t]); return true; } setMsg("⚠ Term not saved"); return false; };
   const ok = o.lines.every((l) => l.product.trim() && l.packs > 0 && l.silitexEurKg + l.commissionEurKg > 0);
   return (
@@ -50,15 +51,17 @@ function Builder({ project, id }: { project: string; id: string }) {
       <div className="flex flex-wrap items-center gap-2 sticky top-0 z-10 bg-slate-50/95 py-2">
         <button type="button" className={btnPrimary} disabled={busy} onClick={() => save()}>💾 Save</button>
         <button type="button" className={btnGhost} disabled={busy || !ok} onClick={print}>🖨 Print / PDF</button>
-        <button type="button" className={btnGhost} disabled={busy || !ok} onClick={sent}>✓ Mark as sent</button>
+        <label className="text-xs text-slate-500 flex items-center gap-1">🔔 Follow-up<input type="date" className="border rounded-lg px-2 py-1 text-sm" value={follow} onChange={(e) => setFu(e.target.value)} /></label>
+        <button type="button" className={btnGhost} disabled={busy || !ok} onClick={sent}>{o.status === "sent" ? "✓ Update sent + follow-up" : "✓ Mark as sent + follow-up in the Hub"}</button>
         <span className="text-sm text-slate-600">Total {eur(offerTotal(o))}</span>{!ok && <span className="text-xs text-amber-700">Each line needs a product, packs and a price.</span>}{msg && <span className="text-sm">{msg}</span>}
       </div>
+      {o.status === "sent" && <div className="rounded-xl border-2 border-emerald-400 bg-emerald-50 px-4 py-2 text-sm font-semibold">✓ Sent to the customer on {dmy((o.sent_at || "").slice(0, 10))}{o.follow_up ? " · 🔔 follow-up " + dmy(o.follow_up) + " (task in Sapirim Hub → My day)" : ""}</div>}
       <div className="grid xl:grid-cols-2 gap-4 items-start">
         <OfferForm o={o} set={set} terms={terms} onTerm={onTerm} />
         <div className="xl:sticky xl:top-16 space-y-2"><div className="text-xs text-slate-500">Preview — what the customer gets (the 🔒 internal figures never appear)</div><div className="rounded-xl border shadow-sm overflow-hidden"><OfferDoc o={o} /></div>
           <ExportBar title={"Price offer " + o.id} text={offerText(o)} filename={o.id} /></div>
       </div>
-      {saved.length > 0 && <Card className="space-y-1"><b>Offers{project ? " in #" + project : ""}</b>{saved.map((s) => <div key={s.id} className="text-sm flex gap-3"><a className="font-mono underline" href={"/offer?project=" + (s.project_id || "") + "&id=" + encodeURIComponent(s.id)}>{s.id}</a><span>{dmy(s.date)}</span><span>{eur(offerTotal(s))}</span><span className={s.status === "sent" ? "text-emerald-700" : "text-slate-500"}>{s.status}</span></div>)}</Card>}
+      {saved.length > 0 && <Card className="space-y-1"><b>Offers{project ? " in #" + project : ""}</b>{saved.map((s) => <div key={s.id} className="text-sm flex gap-3"><a className="font-mono underline" href={"/offer?project=" + (s.project_id || "") + "&id=" + encodeURIComponent(s.id)}>{s.id}</a><span>{dmy(s.date)}</span><span>{eur(offerTotal(s))}</span><span className={s.status === "sent" ? "text-emerald-700" : "text-slate-500"}>{s.status === "sent" ? "✓ sent " + dmy((s.sent_at || "").slice(0, 10)) : "draft"}</span>{s.follow_up && <span className="text-amber-800">🔔 {dmy(s.follow_up)}</span>}</div>)}</Card>}
     </div>
   );
 }

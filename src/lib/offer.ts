@@ -1,4 +1,4 @@
-// offer.ts (src/lib/offer.ts) · updated 11.12.2026 12:20 (Asia/Jerusalem) — v1.54.1 INCI on each line · updated 11.12.2026 12:25 (Asia/Jerusalem) — v1.54.2 annexFrom() · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER — model "EXW Silitex plant, customer's own forwarder": price to the customer = Silitex €/kg + Sapirim commission €/kg; the customer pays Silitex directly; Silitex credits Sapirim the commission. The commission and Silitex's own price are INTERNAL and never printed. Shared types + maths + default texts.
+// offer.ts (src/lib/offer.ts) · updated 11.12.2026 12:40 (Asia/Jerusalem) — v1.55.0 follow_up date · updated 11.12.2026 12:20 (Asia/Jerusalem) — v1.54.1 INCI on each line · updated 11.12.2026 12:25 (Asia/Jerusalem) — v1.54.2 annexFrom() · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER — model "EXW Silitex plant, customer's own forwarder": price to the customer = Silitex €/kg + Sapirim commission €/kg; the customer pays Silitex directly; Silitex credits Sapirim the commission. The commission and Silitex's own price are INTERNAL and never printed. Shared types + maths + default texts.
 export const SELLER = { name: "Avshalom Sapir – Sapirim", reg: "Licensed dealer (Osek Murshe) no. 052866969", address: "Kfar Shmaryahu, Israel", contact: "Avshi Sapir · avshi@sapirim.com · +972 50 523 1042", web: "www.sapirim.com" };
 export const SUPPLIER = { name: "Silitex S.r.l.", where: "Italy" };
 export type OfferLine = { product: string; code: string; inci?: string; pack: string; packKg: number; packs: number; silitexEurKg: number; commissionEurKg: number };
@@ -7,7 +7,7 @@ export type Offer = {
   customer: { company: string; contact: string; email: string; phone: string };
   lines: OfferLine[]; incoterm: string; delivery_days: number; payment: string; notes: string;
   annex: { tds: string; msds: string; instructions: string };
-  status: "draft" | "sent"; sent_at?: string | null;
+  status: "draft" | "sent"; sent_at?: string | null; follow_up?: string | null;
 };
 export const PAYMENT_DEFAULT = ["Immediate bank transfer directly to Silitex S.r.l. (Italy), before collection. Bank details are sent with Silitex's pro-forma invoice."];
 export const INCOTERM = "EXW Silitex plant, Italy (Incoterms® 2020)";
