@@ -1,5 +1,6 @@
 "use client";
-// QCard.tsx (src/components/desk/QCard.tsx) · updated 09.12.2026 06:30 (Asia/Jerusalem) — v1.51.1 question keeps its paragraphs · 09.12.2026 05:55 — v1.50.0 🔗 question links as buttons · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
+// QCard.tsx (src/components/desk/QCard.tsx) · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 file links open through fileHref (PDF 401 fix) · updated 09.12.2026 06:30 (Asia/Jerusalem) — v1.51.1 question keeps its paragraphs · 09.12.2026 05:55 — v1.50.0 🔗 question links as buttons · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
+import { fileHref } from "@/lib/desk-types";
 import LinkChips from "./LinkChips";
 import { useRef, useState } from "react";
 import Ticker from "./Ticker";
@@ -36,7 +37,7 @@ export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) 
       {!open && !edit && (
         <div className="space-y-2">
           <div className="rounded-xl bg-white border p-3 text-[15px] whitespace-pre-wrap">{q.answer}<div className="text-xs text-slate-500 mt-1">— {q.by || "Silitex"}, {stamp(q.answered_at)}{q.kb && " · " + tr("saved to the knowledge base")}</div></div>
-          {q.files.length > 0 && <div className="flex flex-wrap gap-2">{q.files.map((f) => <a key={f.url} href={f.url} target="_blank" rel="noopener" className="text-sm underline text-brand-700">📎 {f.name}</a>)}</div>}
+          {q.files.length > 0 && <div className="flex flex-wrap gap-2">{q.files.map((f) => <a key={f.url} href={fileHref(f.url)} target="_blank" rel="noopener" className="text-sm underline text-brand-700">📎 {f.name}</a>)}</div>}
           <button type="button" className="text-sm underline text-slate-600" onClick={() => { setText(q.answer); setEdit(true); }}>{tr("Correct this answer")}</button>
         </div>)}
       {(open || edit) && (

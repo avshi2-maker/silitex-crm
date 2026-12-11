@@ -1,5 +1,6 @@
 "use client";
-// ArticleReview.tsx (src/components/desk/ArticleReview.tsx) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 07.12.2026 10:40 (Asia/Jerusalem) — v1.33.1 owner preview is a working try-out (nothing saved) · created 07.12.2026 10:15 — v1.33.0 📰 ONE ARTICLE — Federica's review (English): tick each section (Correct / Needs a fix / Remove) with a correction box · Silitex products that fit (we make it / we can source it / not available, price guide for Avshi only, dosage tip, TDS / SDS upload straight to Cloudinary) · visible "Save and continue later" and "Approve: reviewed by Silitex" buttons. `ro` = owner preview / approved (read-only).
+// ArticleReview.tsx (src/components/desk/ArticleReview.tsx) · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 file links open through fileHref (PDF 401 fix) · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 07.12.2026 10:40 (Asia/Jerusalem) — v1.33.1 owner preview is a working try-out (nothing saved) · created 07.12.2026 10:15 — v1.33.0 📰 ONE ARTICLE — Federica's review (English): tick each section (Correct / Needs a fix / Remove) with a correction box · Silitex products that fit (we make it / we can source it / not available, price guide for Avshi only, dosage tip, TDS / SDS upload straight to Cloudinary) · visible "Save and continue later" and "Approve: reviewed by Silitex" buttons. `ro` = owner preview / approved (read-only).
+import { fileHref } from "@/lib/desk-types";
 import { useState } from "react";
 import { uploadDeskFile } from "./upload";
 import SecText from "./SecText";
@@ -51,7 +52,7 @@ export default function ArticleReview({ a, ro, onSaved, onBack }: { a: Article; 
                 <label className="text-[13px] text-slate-600">{tr("Price guide, EUR/kg (Avshi only)")}<input className={inp + " mt-1"} disabled={lock} placeholder={tr("e.g. per 25 kg / 200 kg")} value={p.price} onChange={(e) => setProd(k, { price: e.target.value })} /></label>
                 <label className="text-[13px] text-slate-600">{tr("Dosage or tip for this use")}<input className={inp + " mt-1"} disabled={lock} placeholder={tr("Optional")} value={p.dosage} onChange={(e) => setProd(k, { dosage: e.target.value })} /></label>
               </div>
-              {p.files.length > 0 && <div className="flex flex-wrap gap-2">{p.files.map((f) => <a key={f.url} href={f.url} target="_blank" rel="noopener" className="text-sm underline text-brand-700">📎 {f.name}</a>)}</div>}
+              {p.files.length > 0 && <div className="flex flex-wrap gap-2">{p.files.map((f) => <a key={f.url} href={fileHref(f.url)} target="_blank" rel="noopener" className="text-sm underline text-brand-700">📎 {f.name}</a>)}</div>}
               {!lock && ro && <div className="text-[13px] text-slate-500">📎 Attach TDS / SDS — Federica uploads the data sheet here (switched off in preview).</div>}
               {!lock && !ro && <label className={B + "bg-white border-dashed border-ink-900 flex items-center cursor-pointer"}>{up === k ? tr("Uploading…") : tr("📎 Attach TDS / SDS")}<input type="file" className="hidden" disabled={up >= 0} onChange={(e) => { attach(k, e.target.files?.[0]); e.target.value = ""; }} /></label>}
             </div>))}
