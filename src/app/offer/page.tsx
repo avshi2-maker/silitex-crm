@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/offer/page.tsx) · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER builder (owner only): /offer?project=SPR-0003 (new, prefilled from the project's customer) or &id=Q-… (edit). Left: settings; right: live A4 preview. 💾 Save · 🖨 Print / PDF (clean page /offer/<id>/print) · ✓ Mark as sent (project gets quote no. + date) · export bar. Model: EXW Silitex plant, customer's forwarder, customer pays Silitex, Sapirim commission credited.
+// page.tsx (src/app/offer/page.tsx) · updated 11.12.2026 12:20 (Asia/Jerusalem) — v1.54.1 a new offer for a project starts with the price-list product whose PO reference is that project · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER builder (owner only): /offer?project=SPR-0003 (new, prefilled from the project's customer) or &id=Q-… (edit). Left: settings; right: live A4 preview. 💾 Save · 🖨 Print / PDF (clean page /offer/<id>/print) · ✓ Mark as sent (project gets quote no. + date) · export bar. Model: EXW Silitex plant, customer's forwarder, customer pays Silitex, Sapirim commission credited.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { H1, Card, btnPrimary, btnGhost } from "@/components/ui";
@@ -9,7 +9,13 @@ import OfferDoc from "@/components/offer/OfferDoc";
 import { emptyLine } from "@/components/offer/OfferLines";
 import { useStore } from "@/lib/store";
 import { useProjects } from "@/lib/use-projects";
-import { PAYMENT_DEFAULT, INCOTERM, addDaysIso, dmy, eur, offerTotal, offerText, type Offer } from "@/lib/offer";
+import { PAYMENT_DEFAULT, INCOTERM, addDaysIso, dmy, eur, offerTotal, offerText, type Offer, type OfferLine } from "@/lib/offer";
+/** the price-list product whose PO reference names this project (e.g. #SPR-0003) → first offer line, pre-filled */
+async function priceFor(project: string): Promise<OfferLine | null> {
+  if (!project) return null;
+  try { const j = await (await fetch("/api/pricelist", { cache: "no-store" })).json(); const r = ((j.rows || []) as { product: string; code: string; inci?: string; po_ref?: string; packs: { label: string; kg: number; eur_kg: number }[] }[]).find((x) => (x.po_ref || "").toUpperCase().includes(project));
+    const p = r?.packs.find((x) => x.eur_kg > 0); return r && p ? { product: r.product, code: r.code, inci: r.inci || "", pack: p.label, packKg: p.kg || 25, packs: 1, silitexEurKg: p.eur_kg, commissionEurKg: 0 } : null; } catch { return null; }
+}
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
 export default function OfferPage() {
   const [q, setQ] = useState<{ project: string; id: string } | null>(null);
@@ -22,13 +28,13 @@ function Builder({ project, id }: { project: string; id: string }) {
   const p = (list || []).find((x) => x.id === project);
   useEffect(() => {
     if (!ready || (project && list === null)) return;
-    fetch("/api/offers" + (project ? "?project=" + encodeURIComponent(project) : ""), { cache: "no-store" }).then((r) => r.json()).then((j) => {
+    fetch("/api/offers" + (project ? "?project=" + encodeURIComponent(project) : ""), { cache: "no-store" }).then((r) => r.json()).then(async (j) => {
       const offers = (j.offers || []) as Offer[]; setSaved(offers); setTerms(j.terms || []);
       const have = id && offers.find((x) => x.id === id); if (have) { setO(have); return; }
-      const lead = state.leads.find((l) => l.id === p?.lead_id); const d = today();
+      const lead = state.leads.find((l) => l.id === p?.lead_id); const d = today(); const pr = await priceFor(project);
       setO({ id: project ? "Q-" + project + "-v" + (offers.length + 1) : "Q-" + d.replace(/-/g, "") + "-" + Date.now().toString(36).slice(-3).toUpperCase(), project_id: project, lead_id: p?.lead_id || "", date: d, valid_until: addDaysIso(d, 14), subject_to_stock: true,
         customer: { company: lead?.name || p?.lead_name || "", contact: lead?.contact_name || "", email: lead?.contact_email || "", phone: lead?.contact_phone || "" },
-        lines: [emptyLine()], incoterm: INCOTERM, delivery_days: 5, payment: PAYMENT_DEFAULT[0], notes: "", annex: { tds: "", msds: "", instructions: "" }, status: "draft", sent_at: null });
+        lines: [pr || emptyLine()], incoterm: INCOTERM, delivery_days: 5, payment: PAYMENT_DEFAULT[0], notes: "", annex: { tds: "", msds: "", instructions: "" }, status: "draft", sent_at: null });
     }).catch(() => setMsg("⚠ Offers could not be loaded"));
   }, [ready, list === null]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!o) return <div className="text-sm text-slate-500">⏳ Loading…</div>;

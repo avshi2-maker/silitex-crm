@@ -1,7 +1,7 @@
-// offer.ts (src/lib/offer.ts) · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER — model "EXW Silitex plant, customer's own forwarder": price to the customer = Silitex €/kg + Sapirim commission €/kg; the customer pays Silitex directly; Silitex credits Sapirim the commission. The commission and Silitex's own price are INTERNAL and never printed. Shared types + maths + default texts.
+// offer.ts (src/lib/offer.ts) · updated 11.12.2026 12:20 (Asia/Jerusalem) — v1.54.1 INCI on each line · created 11.12.2026 12:10 (Asia/Jerusalem) — v1.54.0 📄 OFFICIAL PRICE OFFER — model "EXW Silitex plant, customer's own forwarder": price to the customer = Silitex €/kg + Sapirim commission €/kg; the customer pays Silitex directly; Silitex credits Sapirim the commission. The commission and Silitex's own price are INTERNAL and never printed. Shared types + maths + default texts.
 export const SELLER = { name: "Avshalom Sapir – Sapirim", reg: "Licensed dealer (Osek Murshe) no. 052866969", address: "Kfar Shmaryahu, Israel", contact: "Avshi Sapir · avshi@sapirim.com · +972 50 523 1042", web: "www.sapirim.com" };
 export const SUPPLIER = { name: "Silitex S.r.l.", where: "Italy" };
-export type OfferLine = { product: string; code: string; pack: string; packKg: number; packs: number; silitexEurKg: number; commissionEurKg: number };
+export type OfferLine = { product: string; code: string; inci?: string; pack: string; packKg: number; packs: number; silitexEurKg: number; commissionEurKg: number };
 export type Offer = {
   id: string; project_id: string; lead_id: string; date: string; valid_until: string; subject_to_stock: boolean;
   customer: { company: string; contact: string; email: string; phone: string };
@@ -23,7 +23,7 @@ export const dmy = (iso: string) => (iso && /^\d{4}-\d{2}-\d{2}/.test(iso) ? iso
 export const addDaysIso = (iso: string, d: number) => { const t = new Date(iso + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
 /** plain-text version (for the export bar: mail / WhatsApp / save) — customer-facing only */
 export function offerText(o: Offer): string {
-  const L = o.lines.map((l, i) => (i + 1) + ". " + l.product + (l.code ? " (" + l.code + ")" : "") + " — " + l.packs + " × " + l.pack + " = " + lineKg(l) + " kg × " + eur(linePriceKg(l)) + "/kg = " + eur(lineTotal(l)));
+  const L = o.lines.map((l, i) => (i + 1) + ". " + l.product + (l.code ? " (" + l.code + ")" : "") + (l.inci ? " · INCI " + l.inci : "") + " — " + l.packs + " × " + l.pack + " = " + lineKg(l) + " kg × " + eur(linePriceKg(l)) + "/kg = " + eur(lineTotal(l)));
   return ["PRICE OFFER " + o.id + " · " + dmy(o.date), SELLER.name + " · " + SELLER.reg, "", "To: " + o.customer.company + (o.customer.contact ? " · " + o.customer.contact : ""), "", ...L, "Total: " + eur(offerTotal(o)) + " (excl. VAT, duties and transport)", "",
     "Delivery terms: " + o.incoterm + ". " + EXW_TEXT, "Ready for collection: within " + o.delivery_days + " working days after payment is received.", "Payment: " + o.payment, "Valid until: " + dmy(o.valid_until) + (o.subject_to_stock ? " · subject to stock availability" : ""),
     o.notes ? "Notes: " + o.notes : "", "", "Annex: technical data sheet (TDS)" + (o.annex.msds ? " + safety data sheet (MSDS)" : "") + (o.annex.instructions ? " + special instructions" : ""), "", SELLER.contact].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
