@@ -1,4 +1,4 @@
-// nav-groups.ts (src/config/nav-groups.ts) · updated 12.12.2026 06:00 (Asia/Jerusalem) — v1.56.0 SMART MENU: Today + 6 lettered groups (A–F), 22 lines instead of 51.
+// nav-groups.ts (src/config/nav-groups.ts) · updated 12.12.2026 06:30 (Asia/Jerusalem) — v1.57.0 + ✅ /approve Approve queue (first tab of the "who first" line) · 12.12.2026 06:00 — v1.56.0 SMART MENU: Today + 6 lettered groups (A–F), 22 lines instead of 51.
 // One menu line = one job. Pages that do the same job sit together as TABS on top of the page (components/PageTabs.tsx) — no screen was changed or deleted.
 // Finished / pitch-period pages moved to 🗄 Archive (/archive), each still opens with one click. Partner (Silitex staff) menu unchanged: PARTNER_ITEMS.
 // To move a page: change its line here. A page listed nowhere is still reachable by its address.
@@ -27,7 +27,7 @@ export const NAV_HOME: NavLine = { href: "/", he: "היום", icon: "☀️", ta
 
 export const NAV_GROUPS: NavGroup[] = [
   { id: "a", letter: "A", he: "לקוחות", open: true, lines: [
-    { href: "/potential", he: "פוטנציאל — מי קודם", icon: "🎯", tabs: [{ href: "/potential", he: "פוטנציאל — מי קודם" }, { href: "/roadmap", he: "מפת דרכים — 6 חודשים" }, { href: "/matrix", he: "מפת שוק — פיני ופדריקה" }] },
+    { href: "/approve", he: "תור אישור", icon: "✅", tabs: [{ href: "/approve", he: "תור אישור" }, { href: "/potential", he: "פוטנציאל — מי קודם" }, { href: "/roadmap", he: "מפת דרכים — 6 חודשים" }, { href: "/matrix", he: "מפת שוק — פיני ופדריקה" }] },
     { href: "/leads", he: "לקוחות", icon: "🏭", tabs: [{ href: "/leads", he: "לקוחות פוטנציאליים" }, { href: "/hub", he: "Silitex Hub — התכתבויות" }, { href: "/insight", he: "תובנות לקוחות" }] },
     { href: "/leads/prompt", he: "איתור לקוחות חדשים", icon: "🧲", tabs: [{ href: "/leads/prompt", he: "חיפוש לקוחות עם Claude" }, { href: "/radar", he: "מכ״ם פערי תעשייה" }, { href: "/scan", he: "סריקת אתרי לקוחות" }, { href: "/leads/import", he: "ייבוא" }] },
     { href: "/sheet", he: "דף פגישה להדפסה", icon: "🖨️" },

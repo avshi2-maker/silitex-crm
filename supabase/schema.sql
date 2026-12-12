@@ -76,3 +76,5 @@ alter table leads add column if not exists website text;
 alter table leads add column if not exists city text;
 alter table leads add column if not exists lat numeric;
 alter table leads add column if not exists lon numeric;
+-- 12.12.2026 v1.57.0 Approve queue: Avshi's own decision per potential customer
+alter table leads add column if not exists approval text, add column if not exists approval_at timestamptz, add column if not exists approval_note text, add column if not exists my_stars smallint;

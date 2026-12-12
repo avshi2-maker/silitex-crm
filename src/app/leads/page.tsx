@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/leads/page.tsx) · updated 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 + ClicksCard (contact clicks on the public site, 7 days) · 23.10.2026 16:10 (Asia/Jerusalem) — ✅/🟡/⚠ trust icon per customer + "אמינות" filter (⚠ verify first) · 22.10.2026 07:30 — e-mail / mobile / phone fields validated: green ✓ valid, red + hint invalid, amber when already used by another customer / contact (lib/validate.ts + ValidInput) · 17.10.2026 08:20 — + import from Excel / SAP button · 09.10.2026 19:20 (Asia/Jerusalem) — potential customers list + CRM intake (NewLeadForm) + website inbox
+// page.tsx (src/app/leads/page.tsx) · updated 12.12.2026 06:30 (Asia/Jerusalem) — v1.57.0 ✅ approval filter (waiting / approved / later / not for us, from the Approve queue) · 06.12.2026 11:00 (Asia/Jerusalem) — v1.27.0 + ClicksCard (contact clicks on the public site, 7 days) · 23.10.2026 16:10 (Asia/Jerusalem) — ✅/🟡/⚠ trust icon per customer + "אמינות" filter (⚠ verify first) · 22.10.2026 07:30 — e-mail / mobile / phone fields validated: green ✓ valid, red + hint invalid, amber when already used by another customer / contact (lib/validate.ts + ValidInput) · 17.10.2026 08:20 — + import from Excel / SAP button · 09.10.2026 19:20 (Asia/Jerusalem) — potential customers list + CRM intake (NewLeadForm) + website inbox
 import Link from "next/link";
 import { purchasesOf } from "@/components/market/PurchaseHistory";
 import { useState } from "react";
@@ -16,14 +16,15 @@ import { useLang } from "@/i18n";
 import { buildPool } from "@/lib/validate";
 import TrustChips from "@/components/leads/TrustChips";
 import { trustOf, TRUST_UI, type Trust } from "@/lib/lead-trust";
+import { APPROVAL_KEYS, APPROVAL_UI, approvalOf, type ApprovalKey } from "@/lib/approval";
 export default function LeadsPage() {
   const { t: tr } = useLang();
   const { state, ready, upsertLead, removeLead } = useStore();
-  const [q, setQ] = useState(""); const [ind, setInd] = useState(""); const [role, setRole] = useState(""); const [showNew, setShowNew] = useState(false); const [trust, setTrust] = useState<Trust | "">("");
+  const [q, setQ] = useState(""); const [ind, setInd] = useState(""); const [role, setRole] = useState(""); const [showNew, setShowNew] = useState(false); const [trust, setTrust] = useState<Trust | "">(""); const [ap, setAp] = useState<ApprovalKey | "">("");
   const [prefill, setPrefill] = useState<Record<string, string>>({});
   if (!ready) return null;
   const inds = Array.from(new Set(state.leads.map((l) => l.industry)));
-  const list = state.leads.filter((l) => (!trust || trustOf(l).level === trust) && (!ind || l.industry === ind) && (!role || roleGroupOf((l.contact_role || "") + " " + (l.department || "") + " " + (l.contact_name || "")) === role) && (!q || (l.name + l.sub_industry + l.product_match + l.use_case).toLowerCase().includes(q.toLowerCase()))).sort((a, b) => a.name.localeCompare(b.name));
+  const list = state.leads.filter((l) => (!ap || approvalOf(l) === ap) && (!trust || trustOf(l).level === trust) && (!ind || l.industry === ind) && (!role || roleGroupOf((l.contact_role || "") + " " + (l.department || "") + " " + (l.contact_name || "")) === role) && (!q || (l.name + l.sub_industry + l.product_match + l.use_case).toLowerCase().includes(q.toLowerCase()))).sort((a, b) => a.name.localeCompare(b.name));
   return (
     <div className="space-y-4">
       <H1 sub={tr("מאגר יעדים בישראל לפי תעשייה — Tier, פוטנציאל שנתי, התאמת מוצר")}>{tr("לקוחות פוטנציאליים — ")}{list.length}</H1>
@@ -31,6 +32,7 @@ export default function LeadsPage() {
         <input className={inputCls + " flex-1 min-w-[240px]"} placeholder={tr("חיפוש חברה / יישום / מוצר")} value={q} onChange={(e) => setQ(e.target.value)} />
         <select className={inputCls + " w-60"} value={ind} onChange={(e) => setInd(e.target.value)}><option value="">{tr("כל התעשיות")}</option>{inds.map((i) => <option key={i}>{i}</option>)}</select>
         <select className={inputCls + " w-48"} value={trust} onChange={(e) => setTrust(e.target.value as Trust | "")} title={tr("אמינות: בכמה כלי חיפוש נמצאה החברה + האם האתר נסרק")}><option value="">{tr("כל רמות האמינות")}</option>{(["low", "medium", "high", "manual"] as Trust[]).map((k) => <option key={k} value={k}>{TRUST_UI[k].icon} {tr(TRUST_UI[k].he)} ({state.leads.filter((l) => trustOf(l).level === k).length})</option>)}</select>
+        <select className={inputCls + " w-52"} value={ap} onChange={(e) => setAp(e.target.value as ApprovalKey | "")}><option value="">{tr("כל מצבי האישור")}</option>{APPROVAL_KEYS.map((k) => <option key={k} value={k}>{APPROVAL_UI[k].icon} {tr(APPROVAL_UI[k].he)} ({state.leads.filter((l) => approvalOf(l) === k).length})</option>)}</select>
         <select className={inputCls + " w-56"} value={role} onChange={(e) => setRole(e.target.value)}><option value="">{tr("כל התפקידים")}</option>{ROLE_GROUPS.map((g) => <option key={g.key} value={g.key}>{tr(g.he)}</option>)}</select>
         <button className={btnPrimary} onClick={() => setShowNew((v) => !v)}>{tr("+ לקוח חדש")}</button>
         <Link href="/leads/import" className="px-3 py-2 rounded-lg border text-sm bg-white hover:bg-slate-50">{tr("📥 ייבוא מ-Excel / SAP")}</Link>

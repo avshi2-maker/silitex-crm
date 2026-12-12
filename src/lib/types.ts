@@ -22,6 +22,7 @@ export type Lead = {
   created_at?: string; updated_at?: string;
   intake?: Record<string, string>; // 8-section fact-finding form (config/intake.ts)
   source?: string; // website form / cold call / referral / exhibition / silitex
+  approval?: string | null; approval_at?: string | null; approval_note?: string | null; my_stars?: number | null; // 12.12.2026 v1.57.0 ✅ Approve queue: yes | no | later (empty = waiting) + my 1–5 stars
 };
 export type DocKind = "tds" | "msds" | "offer" | "other";
 export type DocStatus = "sent" | "accepted" | "rejected" | "expired";
