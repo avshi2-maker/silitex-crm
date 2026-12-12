@@ -2997,4 +2997,9 @@ export const EN: Record<string, string> = {
   "החלף סרטון": "Replace the clip",
   "העלה את הסרטון המוכן": "Upload the finished clip",
   "הסר סרטון": "Remove the clip",
+  // v1.61.0 send to the Hub calendar (12.12.2026)
+  "ממתין לשיבוץ ב-Hub": "Waiting in the Hub pending list",
+  "עדכן ב-Hub": "Update in the Hub",
+  "שלח ליומן הפרסומים ב-Hub": "Send to the Hub calendar",
+  "נשלח ל-Hub": "Sent to the Hub",
 };

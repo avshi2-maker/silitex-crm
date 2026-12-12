@@ -83,3 +83,4 @@ create table if not exists site_answers (id text primary key, cat text, status t
 alter table site_answers enable row level security;
 alter table site_answers add column if not exists note text; -- 12.12.2026 v1.59.0 reason when status = skip
 alter table site_answers add column if not exists video_scene text, add column if not exists video_url text; -- 12.12.2026 v1.60.0 short clip per published answer
+alter table site_answers add column if not exists hub_draft_id bigint, add column if not exists hub_sent_at timestamptz; -- 12.12.2026 v1.61.0 sent to the Sapirim Hub drafts

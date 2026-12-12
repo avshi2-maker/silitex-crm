@@ -3267,4 +3267,9 @@ export const IT: Record<string, string> = {
   "Download the logo frame (PNG) for the same format.": "Scarichi la cornice logo (PNG) nello stesso formato.",
   "In Canva: the clip on the full screen, the logo frame on top of it, export MP4.": "In Canva: il clip a schermo intero, la cornice logo sopra, esporti in MP4.",
   "Upload the finished clip here — on the site it plays above the answer.": "Carichi qui il clip finito — sul sito appare sopra la risposta.",
+  // v1.61.0 send to the Hub calendar (12.12.2026)
+  "ממתין לשיבוץ ב-Hub": "In attesa nella lista dell'Hub",
+  "עדכן ב-Hub": "Aggiorna nell'Hub",
+  "שלח ליומן הפרסומים ב-Hub": "Invia al calendario dell'Hub",
+  "נשלח ל-Hub": "Inviato all'Hub",
 };

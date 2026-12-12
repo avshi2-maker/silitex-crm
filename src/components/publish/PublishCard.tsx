@@ -1,5 +1,5 @@
 "use client";
-// PublishCard.tsx (src/components/publish/PublishCard.tsx) · updated 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 🎬 VideoBox under the texts (scene → prompt → logo frame → finished clip) · 12.12.2026 07:40 — v1.59.0 follows the page (Prepare all) + "not for the public" state with the reason · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 one answered Desk question: internal Q&A (never published) → ✨ prepare the public version → edit EN / HE / IT / RU → ✅ publish to www.sapirim.com / ⏸ take off. Red chips = what still blocks publishing. Token meter + export bar.
+// PublishCard.tsx (src/components/publish/PublishCard.tsx) · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 Send to the Hub calendar (Hebrew post + clip → pending list) · 12.12.2026 08:20 — v1.60.0 🎬 VideoBox under the texts (scene → prompt → logo frame → finished clip) · 12.12.2026 07:40 — v1.59.0 follows the page (Prepare all) + "not for the public" state with the reason · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 one answered Desk question: internal Q&A (never published) → ✨ prepare the public version → edit EN / HE / IT / RU → ✅ publish to www.sapirim.com / ⏸ take off. Red chips = what still blocks publishing. Token meter + export bar.
 import { useEffect, useState } from "react";
 import { Card, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import TokenMeter from "@/components/TokenMeter";
@@ -22,7 +22,7 @@ export default function PublishCard({ row, session, onUsage, onChange }: Props) 
       const r = await fetch("/api/site-answers", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, id: row.id, text }) });
       const j = await r.json();
       if (j.usage) { setUsage(j.usage as Usage); onUsage(j.usage as Usage); }
-      if (j.site) { setSite(j.site as SiteAnswer); onChange(row.id, j.site as SiteAnswer); setMsg(j.skip ? "" : action === "publish" ? "✓ " + tr("פורסם באתר") : action === "unpublish" ? "✓ " + tr("ירד מהאתר") : "✓ " + tr("נשמר")); }
+      if (j.site) { setSite(j.site as SiteAnswer); onChange(row.id, j.site as SiteAnswer); setMsg(j.skip ? "" : action === "hub" ? "✓ " + tr("ממתין לשיבוץ ב-Hub") : action === "publish" ? "✓ " + tr("פורסם באתר") : action === "unpublish" ? "✓ " + tr("ירד מהאתר") : "✓ " + tr("נשמר")); }
       else { setMsg("⚠ " + (j.error || "error")); setBlocked((j.risks as string[]) || []); }
     } catch { setMsg("⚠ network"); }
     setBusy("");
@@ -61,8 +61,10 @@ export default function PublishCard({ row, session, onUsage, onChange }: Props) 
         {pub && <button type="button" className={btnGhost} disabled={!!busy} onClick={() => post("save", textNow())}>💾 {tr("שמור")}</button>}
         {pub && !live && <button type="button" className={btnPrimary} disabled={!!busy || risks.length > 0} onClick={() => post("publish", textNow())}>✅ {tr("פרסם ב-www.sapirim.com")}</button>}
         {live && <button type="button" className={btnGhost} disabled={!!busy} onClick={() => post("unpublish", textNow())}>⏸ {tr("הורד מהאתר")}</button>}
+        {pub && <button type="button" className={btnGhost} disabled={!!busy || risks.length > 0} onClick={async () => { await post("save", textNow()); await post("hub"); }}>{busy === "hub" ? "⏳" : "📅"} {pub.hub_sent_at ? tr("עדכן ב-Hub") : tr("שלח ליומן הפרסומים ב-Hub")}</button>}
         {msg && <span className="text-sm">{msg}</span>}
       </div>
+      {pub?.hub_sent_at && <div className="text-xs text-slate-600">📅 {tr("נשלח ל-Hub")} <span dir="ltr">{fmtDate(pub.hub_sent_at)}</span> · <a className="underline" href="https://hub.marble-art.co.il/calendar" target="_blank" rel="noopener noreferrer">hub.marble-art.co.il/calendar</a></div>}
       {usage && <TokenMeter usage={usage} sessionTokens={session.tokens} sessionCost={session.cost} busy={busy === "prepare"} />}
       {pub && <ExportBar title={"www.sapirim.com · " + pub.q_en} text={exportText} filename={"site_answer_" + row.id + ".txt"} />}
     </Card>

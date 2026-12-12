@@ -3277,4 +3277,9 @@ export const RU: Record<string, string> = {
   "Download the logo frame (PNG) for the same format.": "Скачайте рамку с логотипом (PNG) того же формата.",
   "In Canva: the clip on the full screen, the logo frame on top of it, export MP4.": "В Canva: ролик на весь экран, рамка с логотипом поверх, экспорт в MP4.",
   "Upload the finished clip here — on the site it plays above the answer.": "Загрузите готовый ролик сюда — на сайте он показывается над ответом.",
+  // v1.61.0 send to the Hub calendar (12.12.2026)
+  "ממתין לשיבוץ ב-Hub": "Ожидает в списке Hub",
+  "עדכן ב-Hub": "Обновить в Hub",
+  "שלח ליומן הפרסומים ב-Hub": "Отправить в календарь Hub",
+  "נשלח ל-Hub": "Отправлено в Hub",
 };

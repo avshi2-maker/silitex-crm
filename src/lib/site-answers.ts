@@ -1,4 +1,4 @@
-// site-answers.ts (src/lib/site-answers.ts) · updated 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 🎬 every prepared answer also gets a footage-only video scene (same AI call); writeScene() for answers prepared before; setClip() files the finished clip · 12.12.2026 07:40 — v1.59.0 a skipped answer is remembered (status skip + reason), so "Prepare all" never asks the AI twice · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
+// site-answers.ts (src/lib/site-answers.ts) · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 sendToHub(): the Hebrew answer + clip become a social draft in the Sapirim Hub (sh_search_drafts, site sapirim) — waits in the calendar's pending list, nothing is posted without Avshi · 12.12.2026 08:20 — v1.60.0 🎬 every prepared answer also gets a footage-only video scene (same AI call); writeScene() for answers prepared before; setClip() files the finished clip · 12.12.2026 07:40 — v1.59.0 a skipped answer is remembered (status skip + reason), so "Prepare all" never asks the AI twice · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
 // Desk answer (register, lib/fq.ts) → prepare(): AI writes a public-safe Q&A in EN / HE / IT / RU from the facts of the answer only → Avshi edits → setLive(): fixed safety check (riskOf + the customers linked to the question) → www.sapirim.com FAQ + the site's AI helper (liveAnswers()).
 import { serviceClient } from "./server-data";
 import { listFq } from "./fq";
@@ -6,7 +6,7 @@ import { ask } from "./ai";
 import { parseLoose } from "./studio/json";
 import type { Usage } from "./types";
 import { riskOf, isClipUrl, TEXT_KEYS, type PublishRow, type SiteAnswer, type SiteText } from "./site-answers-types";
-const COLS = "id, cat, status, note, video_scene, video_url, q_en, a_en, q_he, a_he, q_it, a_it, q_ru, a_ru, by, answered_at, prepared_at, published_at, updated_at";
+const COLS = "id, cat, status, note, video_scene, video_url, hub_draft_id, hub_sent_at, q_en, a_en, q_he, a_he, q_it, a_it, q_ru, a_ru, by, answered_at, prepared_at, published_at, updated_at";
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
 const textOf = (o: Partial<Record<keyof SiteText, unknown>>): SiteText => Object.fromEntries(TEXT_KEYS.map((k) => [k, clean(o[k], k.startsWith("q_") ? 300 : 1500)])) as SiteText;
 async function answered() { const r = await listFq(); return "error" in r ? [] : r.items.filter((f) => f.status === "answered" && f.party === "silitex" && f.answer.trim().length > 20); }
@@ -84,6 +84,26 @@ export async function setClip(id: string, url: string): Promise<{ site?: SiteAns
   const sb = serviceClient(); if (!sb) return { error: "no db" };
   const u = url.trim(); if (u && !isClipUrl(u)) return { error: "not a video clip address" };
   const w = await sb.from("site_answers").update({ video_url: u || null, updated_at: new Date().toISOString() }).eq("id", id).select(COLS).single();
+  return w.error ? { error: w.error.message } : { site: w.data as SiteAnswer };
+}
+const HUB_CTA = "לשאלה טכנית, דף נתונים או דוגמה — avshi@sapirim.com · וואטסאפ 050-5231042\nwww.sapirim.com/he/faq";
+const HUB_TAGS = "#סיליקונים #סיליקון_לתעשייה #Silitex #ספירים";
+/** 📅 Hebrew post (+ clip) → Sapirim Hub drafts, same row shape the Content Studio sends. Re-sending updates the same draft while it is still a draft. */
+export async function sendToHub(id: string): Promise<{ site?: SiteAnswer; error?: string; risks?: string[] }> {
+  const sb = serviceClient(); if (!sb) return { error: "no db" };
+  const cur = (await siteMap()).get(id); if (!cur || cur.status === "skip") return { error: "prepare the public version first" };
+  if (!cur.q_he || !cur.a_he) return { error: "the Hebrew text is required — posts are Hebrew only" };
+  const risks = riskOf(cur, await linkedNames(id)); if (risks.length) return { error: "not sent", risks };
+  const clip = cur.video_url && isClipUrl(cur.video_url) ? cur.video_url : "";
+  const text = [cur.q_he, cur.a_he, HUB_CTA, HUB_TAGS].join("\n\n");
+  const posts = (clip ? ["Facebook", "Instagram", "LinkedIn", "YouTube"] : ["Facebook", "LinkedIn"]).map((network) => (clip ? { network, text, video: clip } : { network, text }));
+  const row = { site: "sapirim", kind: "social", topic: "🇮🇹 Silitex CRM · תשובת Silitex שאושרה לפרסום: " + cur.q_he, queries: [], title: "פוסטים — " + cur.q_he, body: posts.map((p) => "【" + p.network + "】\n" + p.text).join("\n\n———\n\n"), usage: { model: "Silitex CRM", cost_usd: 0, input_tokens: 0, output_tokens: 0 }, status: "draft", posts };
+  let draftId = cur.hub_draft_id;
+  if (draftId) { const old = await sb.from("sh_search_drafts").select("id, status").eq("id", draftId).maybeSingle(); if ((old.data as { status?: string } | null)?.status !== "draft") draftId = null; }
+  if (draftId) { const u = await sb.from("sh_search_drafts").update(row).eq("id", draftId); if (u.error) return { error: u.error.message }; }
+  else { const ins = await sb.from("sh_search_drafts").insert(row).select("id").single(); if (ins.error) return { error: ins.error.message }; draftId = (ins.data as { id: number }).id; }
+  const now = new Date().toISOString();
+  const w = await sb.from("site_answers").update({ hub_draft_id: draftId, hub_sent_at: now, updated_at: now }).eq("id", id).select(COLS).single();
   return w.error ? { error: w.error.message } : { site: w.data as SiteAnswer };
 }
 let cache: { at: number; rows: SiteAnswer[] } | null = null;
