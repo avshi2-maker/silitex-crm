@@ -1,9 +1,10 @@
 "use client";
-// PublishCard.tsx (src/components/publish/PublishCard.tsx) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 follows the page (Prepare all) + "not for the public" state with the reason · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 one answered Desk question: internal Q&A (never published) → ✨ prepare the public version → edit EN / HE / IT / RU → ✅ publish to www.sapirim.com / ⏸ take off. Red chips = what still blocks publishing. Token meter + export bar.
+// PublishCard.tsx (src/components/publish/PublishCard.tsx) · updated 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 🎬 VideoBox under the texts (scene → prompt → logo frame → finished clip) · 12.12.2026 07:40 — v1.59.0 follows the page (Prepare all) + "not for the public" state with the reason · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 one answered Desk question: internal Q&A (never published) → ✨ prepare the public version → edit EN / HE / IT / RU → ✅ publish to www.sapirim.com / ⏸ take off. Red chips = what still blocks publishing. Token meter + export bar.
 import { useEffect, useState } from "react";
 import { Card, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import TokenMeter from "@/components/TokenMeter";
 import ExportBar from "@/components/ExportBar";
+import VideoBox from "@/components/publish/VideoBox";
 import { fmtDate } from "@/lib/format";
 import { useLang } from "@/i18n";
 import type { Usage } from "@/lib/types";
@@ -27,7 +28,8 @@ export default function PublishCard({ row, session, onUsage, onChange }: Props) 
     setBusy("");
   };
   const edit = (k: keyof SiteText, v: string) => setSite((s) => (s ? { ...s, [k]: v } : s));
-  const textNow = (): Partial<SiteText> => (site ? Object.fromEntries(TEXT_KEYS.map((k) => [k, site[k]])) : {});
+  const textNow = (): Partial<SiteText> & { video_scene?: string } => (site ? { ...Object.fromEntries(TEXT_KEYS.map((k) => [k, site[k]])), video_scene: site.video_scene || "" } : {});
+  const fromBox = (s: SiteAnswer) => { setSite(s); onChange(row.id, s); };
   const skip = site?.status === "skip"; const pub = site && !skip ? site : null;
   const risks = pub ? riskOf(pub) : []; const live = site?.status === "live";
   const qk = ("q_" + lang) as keyof SiteText; const ak = ("a_" + lang) as keyof SiteText;
@@ -53,6 +55,7 @@ export default function PublishCard({ row, session, onUsage, onChange }: Props) 
         {risks.length > 0 && <div className="flex flex-wrap items-center gap-2 text-sm text-red-700"><b>⛔ {tr("חוסם פרסום")}:</b>{risks.map((r) => (<span key={r} className="px-2 py-0.5 rounded-full border border-red-300 bg-red-50" dir="ltr">{r}</span>))}</div>}
         {blocked.length > 0 && <div className="flex flex-wrap items-center gap-2 text-sm text-red-700"><b>⛔ {tr("השרת חסם")}:</b>{blocked.map((r) => (<span key={r} className="px-2 py-0.5 rounded-full border border-red-300 bg-red-50" dir="ltr">{r}</span>))}</div>}
       </div>}
+      {pub && <VideoBox site={pub} onSite={fromBox} onScene={(v) => setSite((s) => (s ? { ...s, video_scene: v } : s))} onUsage={(u) => { setUsage(u); onUsage(u); }} />}
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={site ? btnGhost : btnPrimary} disabled={!!busy} onClick={() => post("prepare")}>{busy === "prepare" ? "⏳" : "✨"} {site ? tr("הכן מחדש") : tr("הכן גרסה לציבור")}</button>
         {pub && <button type="button" className={btnGhost} disabled={!!busy} onClick={() => post("save", textNow())}>💾 {tr("שמור")}</button>}

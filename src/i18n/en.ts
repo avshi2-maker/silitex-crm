@@ -2984,4 +2984,17 @@ export const EN: Record<string, string> = {
   "אספקה": "Deliver",
   "קפיצה מהירה: דף, לקוח, מוצר, INCI, מספר #SPR": "Jump to anything: page, customer, product, INCI, #SPR number",
   "הוסף למחירון": "Add to price list",
+  // v1.60.0 short clip per published answer (12.12.2026)
+  "סרטון קצר לתשובה": "Short clip for this answer",
+  "סצנה חדשה": "New scene",
+  "כתוב סצנה לסרטון": "Write the video scene",
+  "סצנה (אנגלית, צילום בלבד)": "Scene (English, footage only)",
+  "כותרת בשכבת הלוגו": "Title on the logo frame",
+  "תת-כותרת בשכבת הלוגו": "Subtitle on the logo frame",
+  "שכבת לוגו דקה (PNG)": "Thin logo frame (PNG)",
+  "יצירת שכבת הלוגו נכשלה": "The logo frame could not be made",
+  "קובץ וידאו בלבד (MP4)": "Video file only (MP4)",
+  "החלף סרטון": "Replace the clip",
+  "העלה את הסרטון המוכן": "Upload the finished clip",
+  "הסר סרטון": "Remove the clip",
 };
