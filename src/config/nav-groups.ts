@@ -1,4 +1,4 @@
-// nav-groups.ts (src/config/nav-groups.ts) · updated 12.12.2026 06:30 (Asia/Jerusalem) — v1.57.0 + ✅ /approve Approve queue (first tab of the "who first" line) · 12.12.2026 06:00 — v1.56.0 SMART MENU: Today + 6 lettered groups (A–F), 22 lines instead of 51.
+// nav-groups.ts (src/config/nav-groups.ts) · updated 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 + 📤 /publish Publish to website (group C) · 12.12.2026 06:30 (Asia/Jerusalem) — v1.57.0 + ✅ /approve Approve queue (first tab of the "who first" line) · 12.12.2026 06:00 — v1.56.0 SMART MENU: Today + 6 lettered groups (A–F), 22 lines instead of 51.
 // One menu line = one job. Pages that do the same job sit together as TABS on top of the page (components/PageTabs.tsx) — no screen was changed or deleted.
 // Finished / pitch-period pages moved to 🗄 Archive (/archive), each still opens with one click. Partner (Silitex staff) menu unchanged: PARTNER_ITEMS.
 // To move a page: change its line here. A page listed nowhere is still reachable by its address.
@@ -41,6 +41,7 @@ export const NAV_GROUPS: NavGroup[] = [
   ] },
   { id: "c", letter: "C", he: "Silitex Desk", open: true, lines: [
     { href: "/mydesk", he: "Desk", icon: "📬", tabs: [{ href: "/mydesk", he: "הצד שלי" }, { href: "/desk", he: "הצד של פדריקה" }, { href: "/partner", he: "תצוגת שותף" }] },
+    { href: "/publish", he: "פרסום לאתר", icon: "📤" },
     { href: "/partners", he: "פעילות שותפים", icon: "🤝" },
   ] },
   { id: "d", letter: "D", he: "ידע", open: true, lines: [

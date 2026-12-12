@@ -1,0 +1,24 @@
+// site-answers-types.ts (src/lib/site-answers-types.ts) · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 PUBLISH TO WEBSITE: types + the fixed safety check (client-safe).
+// A Desk answer never goes to www.sapirim.com as it is: a public version is prepared (4 languages), Avshi reads / edits it and presses Publish. riskOf() blocks a text that still holds a price, a project number, a contact detail, a person's name or food.
+export const SITE_LANGS = ["en", "he", "it", "ru"] as const;
+export type SiteLang = (typeof SITE_LANGS)[number];
+export type SiteText = { q_en: string; a_en: string; q_he: string; a_he: string; q_it: string; a_it: string; q_ru: string; a_ru: string };
+export type SiteAnswer = SiteText & { id: string; cat: string; status: "draft" | "live"; by: string; answered_at: string | null; prepared_at: string | null; published_at: string | null; updated_at: string | null };
+export type PublishRow = { id: string; q: string; answer: string; cat: string; by: string; answered_at: string | null; site: SiteAnswer | null };
+export const TEXT_KEYS: (keyof SiteText)[] = ["q_en", "a_en", "q_he", "a_he", "q_it", "a_it", "q_ru", "a_ru"];
+const RULES: [RegExp, string][] = [
+  [/[€$₪]|\b(eur|euro|usd|nis|ils)\b/i, "price"],
+  [/#\s?SPR|\bSPR-\d|\bQ-SPR|\bORD-[SP]/i, "project / order number"],
+  [/[\w.+-]+@[\w-]+\.\w/, "e-mail"],
+  [/\+\d{2,3}[\s-]?\d{1,2}[\s-]?\d{3}|\b0\d{1,2}-?\d{7}\b/, "phone"],
+  [/federica|eleonora|avshi|פדריקה|אלאונורה|אבשי/i, "person's name"],
+  [/\bfood\b|מזון|alimentar|пищев/i, "food"],
+];
+/** what still must not go public in these texts (empty = safe to publish) */
+export function riskOf(t: Partial<SiteText>, names: string[] = []): string[] {
+  const all = TEXT_KEYS.map((k) => t[k] || "").join("\n"); const low = all.toLowerCase();
+  const out = RULES.filter(([re]) => re.test(all)).map(([, label]) => label);
+  for (const n of names) { const s = n.trim().toLowerCase(); if (s.length >= 4 && low.includes(s)) out.push("customer name: " + n.trim()); }
+  return Array.from(new Set(out));
+}
+export const siteTextOf = (s: SiteAnswer, lang: SiteLang) => ({ q: s[("q_" + lang) as keyof SiteText] || s.q_en, a: s[("a_" + lang) as keyof SiteText] || s.a_en });

@@ -1,8 +1,9 @@
-// route.ts (src/app/api/portal/ask/route.ts) · updated 22.10.2026 08:25 (Asia/Jerusalem) — answer in the language the visitor typed in (Italian / Russian / Hebrew / English; page language only when unclear) + reminder after the catalogue · created 20.10.2026 18:40 — PUBLIC PORTAL finder: "ask the AI" fallback. POST {q, lang} → short answer in the visitor's language + up to 4 real Silitex products (links). Public (no PIN) → rate-limited: 5 questions / IP / day and PORTAL_AI_DAILY (default 60) a day per server instance. No prices, no claims, no food.
+// route.ts (src/app/api/portal/ask/route.ts) · updated 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 the helper also knows the Desk answers Avshi published (site_answers, live) — facts only, nothing added · 22.10.2026 08:25 (Asia/Jerusalem) — answer in the language the visitor typed in (Italian / Russian / Hebrew / English; page language only when unclear) + reminder after the catalogue · created 20.10.2026 18:40 — PUBLIC PORTAL finder: "ask the AI" fallback. POST {q, lang} → short answer in the visitor's language + up to 4 real Silitex products (links). Public (no PIN) → rate-limited: 5 questions / IP / day and PORTAL_AI_DAILY (default 60) a day per server instance. No prices, no claims, no food.
 import { NextResponse } from "next/server";
 import { ask } from "@/lib/ai";
 import { parseLoose } from "@/lib/studio/json";
 import { catalogLines, slugOfProduct } from "@/portal/need-search";
+import { liveAnswers } from "@/lib/site-answers";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 const LANG: Record<string, string> = { he: "Hebrew", en: "English", ru: "Russian", it: "Italian" };
@@ -16,6 +17,7 @@ export async function POST(req: Request) {
   const n = perIp.get(ip) || 0;
   if (n >= 5 || total >= Number(process.env.PORTAL_AI_DAILY || 60)) return NextResponse.json({ error: "limit" }, { status: 429 });
   perIp.set(ip, n + 1); total++;
+  const verified = (await liveAnswers()).slice(0, 40).map((x) => "Q: " + x.q_en + "\nA: " + x.a_en.slice(0, 500)).join("\n\n");
   const prompt = `A visitor on www.sapirim.com (Sapirim, Israel — industrial silicones, distributor of Silitex S.r.l., Italy) typed this into the product finder:
 "${q}"
 Answer in the SAME language the visitor wrote the question in (Hebrew, English, Russian or Italian — product names stay as written). If the language of the question is unclear, answer in ${LANG[lang]}. Max 90 words, friendly and technical:
@@ -27,6 +29,9 @@ Return ONLY JSON: {"answer": "...", "products": ["NAME", ...]}
 
 CATALOGUE (product | sector | INCI | description)
 ${catalogLines()}
+
+VERIFIED ANSWERS FROM THE SILITEX TECHNICAL TEAM (approved for the public — use their facts when they fit the question, add nothing to them)
+${verified || "(none yet)"}
 
 REMINDER: the "answer" text must be written in the visitor's language (the language of: "${q.slice(0, 80)}"; page language ${LANG[lang]}), never in English unless the visitor wrote in English.`;
   try {

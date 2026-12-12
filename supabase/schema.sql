@@ -78,3 +78,6 @@ alter table leads add column if not exists lat numeric;
 alter table leads add column if not exists lon numeric;
 -- 12.12.2026 v1.57.0 Approve queue: Avshi's own decision per potential customer
 alter table leads add column if not exists approval text, add column if not exists approval_at timestamptz, add column if not exists approval_note text, add column if not exists my_stars smallint;
+-- 12.12.2026 v1.58.0 Publish to website: public-safe version of a Desk answer (service role only)
+create table if not exists site_answers (id text primary key, cat text, status text not null default 'draft', q_en text, a_en text, q_he text, a_he text, q_it text, a_it text, q_ru text, a_ru text, by text, answered_at timestamptz, prepared_at timestamptz default now(), published_at timestamptz, updated_at timestamptz default now());
+alter table site_answers enable row level security;
