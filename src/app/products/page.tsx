@@ -1,6 +1,6 @@
 "use client";
-// page.tsx (src/app/products/page.tsx) · updated 26.10.2026 11:15 (Asia/Jerusalem) — v0.99.0 producer equivalents marked ⚠ unverified · 13.10.2026 06:10 (Asia/Jerusalem) — catalog filtered by industry + spec + INCI + certification
-import { useMemo, useState } from "react";
+// page.tsx (src/app/products/page.tsx) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 opens pre-searched from the jump box (?q=) · 26.10.2026 11:15 (Asia/Jerusalem) — v0.99.0 producer equivalents marked ⚠ unverified · 13.10.2026 06:10 (Asia/Jerusalem) — catalog filtered by industry + spec + INCI + certification
+import { useEffect, useMemo, useState } from "react";
 import { Unverified } from "@/components/TrustTag";
 import { isVerifiedCode, isUnknown, splitCell } from "@/lib/offsets-trust";
 import { PRODUCTS, INDUSTRIES, industriesOf, offsetForProduct } from "@/lib/data";
@@ -16,6 +16,7 @@ const IONS = ["Non-ionic", "Cationic", "Anionic"];
 export default function ProductsPage() {
   const { t: tr } = useLang();
   const [q, setQ] = useState(""); const [ind, setInd] = useState(""); const [cat, setCat] = useState(""); const [ion, setIon] = useState(""); const [cert, setCert] = useState(""); const [visc, setVisc] = useState("");
+  useEffect(() => { try { const v = new URLSearchParams(window.location.search).get("q"); if (v) setQ(v); } catch {} }, []);
   const [sel, setSel] = useState<Product | null>(null);
   const list = useMemo(() => PRODUCTS.filter((p) => {
     if (ind && !industriesOf(p).includes(ind)) return false;

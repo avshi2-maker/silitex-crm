@@ -1,4 +1,4 @@
-// site-answers.ts (src/lib/site-answers.ts) · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
+// site-answers.ts (src/lib/site-answers.ts) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 a skipped answer is remembered (status skip + reason), so "Prepare all" never asks the AI twice · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
 // Desk answer (register, lib/fq.ts) → prepare(): AI writes a public-safe Q&A in EN / HE / IT / RU from the facts of the answer only → Avshi edits → setLive(): fixed safety check (riskOf + the customers linked to the question) → www.sapirim.com FAQ + the site's AI helper (liveAnswers()).
 import { serviceClient } from "./server-data";
 import { listFq } from "./fq";
@@ -6,7 +6,7 @@ import { ask } from "./ai";
 import { parseLoose } from "./studio/json";
 import type { Usage } from "./types";
 import { riskOf, TEXT_KEYS, type PublishRow, type SiteAnswer, type SiteText } from "./site-answers-types";
-const COLS = "id, cat, status, q_en, a_en, q_he, a_he, q_it, a_it, q_ru, a_ru, by, answered_at, prepared_at, published_at, updated_at";
+const COLS = "id, cat, status, note, q_en, a_en, q_he, a_he, q_it, a_it, q_ru, a_ru, by, answered_at, prepared_at, published_at, updated_at";
 const clean = (v: unknown, max: number) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
 const textOf = (o: Partial<Record<keyof SiteText, unknown>>): SiteText => Object.fromEntries(TEXT_KEYS.map((k) => [k, clean(o[k], k.startsWith("q_") ? 300 : 1500)])) as SiteText;
 async function answered() { const r = await listFq(); return "error" in r ? [] : r.items.filter((f) => f.status === "answered" && f.party === "silitex" && f.answer.trim().length > 20); }
@@ -39,10 +39,14 @@ ${f.answer.slice(0, 5000)}`;
   try { const r = await ask(prompt, undefined, 2500, "any"); text = r.text; usage = r.usage; } catch { return { error: "AI did not answer — try again" }; }
   const j = parseLoose<Partial<SiteText> & { skip?: boolean; reason?: string }>(text);
   if (!j) return { error: "AI answer could not be read — try again", usage };
-  if (j.skip) return { skip: clean(j.reason, 300) || "nothing public in this answer", usage };
-  const t = textOf(j); if (!t.q_en || !t.a_en) return { error: "AI answer was empty — try again", usage };
   const now = new Date().toISOString();
-  const row = { id: f.id, cat: f.cat, status: "draft", ...t, by: f.x?.by || f.who, answered_at: f.answered_at, prepared_at: now, published_at: null, updated_at: now };
+  if (j.skip) {
+    const reason = clean(j.reason, 300) || "nothing public in this answer";
+    const k = await sb.from("site_answers").upsert({ id: f.id, cat: f.cat, status: "skip", note: reason, ...textOf({}), by: f.x?.by || f.who, answered_at: f.answered_at, prepared_at: now, published_at: null, updated_at: now }).select(COLS).single();
+    return k.error ? { error: k.error.message, usage } : { site: k.data as SiteAnswer, skip: reason, usage };
+  }
+  const t = textOf(j); if (!t.q_en || !t.a_en) return { error: "AI answer was empty — try again", usage };
+  const row = { id: f.id, cat: f.cat, status: "draft", note: null, ...t, by: f.x?.by || f.who, answered_at: f.answered_at, prepared_at: now, published_at: null, updated_at: now };
   const w = await sb.from("site_answers").upsert(row).select(COLS).single();
   return w.error ? { error: w.error.message, usage } : { site: w.data as SiteAnswer, usage };
 }
@@ -54,7 +58,7 @@ async function linkedNames(id: string): Promise<string[]> {
 }
 export async function saveText(id: string, body: Partial<SiteText>, publish: boolean | null): Promise<{ site?: SiteAnswer; error?: string; risks?: string[] }> {
   const sb = serviceClient(); if (!sb) return { error: "no db" };
-  const cur = (await siteMap()).get(id); if (!cur) return { error: "prepare the public version first" };
+  const cur = (await siteMap()).get(id); if (!cur || cur.status === "skip") return { error: "prepare the public version first" };
   const t = textOf({ ...cur, ...body }); const goLive = publish === null ? cur.status === "live" : publish;
   if (goLive) { const risks = riskOf(t, await linkedNames(id)); if (risks.length) return { error: "not published", risks }; if (!t.q_en || !t.a_en || !t.q_he || !t.a_he) return { error: "English and Hebrew texts are required" }; }
   const now = new Date().toISOString();

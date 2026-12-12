@@ -3236,4 +3236,18 @@ export const IT: Record<string, string> = {
   "הכן גרסה לציבור": "Prepara la versione pubblica",
   "פרסם ב-www.sapirim.com": "Pubblica su www.sapirim.com",
   "הורד מהאתר": "Rimuovi dal sito",
+  // v1.59.0 prepare all, daily lane, jump box, desk → price list (12.12.2026)
+  "לא לציבור": "Non per il pubblico",
+  "הכן את כולן": "Prepara tutte",
+  "מכין טיוטות בלבד — הפרסום נשאר בלחיצה שלך על כל תשובה.": "Solo bozze — la pubblicazione resta un suo clic su ogni risposta.",
+  "המסלול היומי שלי": "Il mio percorso quotidiano",
+  "אישור לקוחות": "Approva i potenziali clienti",
+  "שאלות ל-Silitex": "Domande a Silitex",
+  "ממתינות לתשובה": "in attesa di risposta",
+  "תשובות לפרסום באתר": "risposte da pubblicare sul sito",
+  "הצעה": "Offerta",
+  "הצעות בטיוטה": "offerte in bozza",
+  "אספקה": "Consegna",
+  "קפיצה מהירה: דף, לקוח, מוצר, INCI, מספר #SPR": "Vai a: pagina, cliente, prodotto, INCI, numero #SPR",
+  "הוסף למחירון": "Aggiungi al listino",
 };

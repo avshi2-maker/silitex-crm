@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/page.tsx) · updated 09.12.2026 05:30 (Asia/Jerusalem) — v1.48.0 🆕 new customers card starts fresh from NEW_CUSTOMERS_FROM (09/12/2026) and never lists Silitex staff (Federica / Eleonora mail cards) · 16.11.2026 19:30 — v1.14.0 🤖 agent cards waiting (link to /agent) · 16:50 — v1.12.0 REAL PROCESS ONLY: demo blocks removed (pipeline $ potential "19 accounts", lab / pilot / R&D / purchasing stage counters, stage bars, Tier-1 targets, priorities card, "create daily/weekly schedule" link); now: 📁 open projects (stage, ⏰ stall, 🇮🇹 answer in), 🔔 today's tasks, 🆕 new customers (14 days), offers · 08.11.2026 13:00 — v1.7.2 ⚙ demo-data button removed
+// page.tsx (src/app/page.tsx) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 🏁 daily lane on top (approve → ask Silitex → offer → deliver, live numbers) · 09.12.2026 05:30 (Asia/Jerusalem) — v1.48.0 🆕 new customers card starts fresh from NEW_CUSTOMERS_FROM (09/12/2026) and never lists Silitex staff (Federica / Eleonora mail cards) · 16.11.2026 19:30 — v1.14.0 🤖 agent cards waiting (link to /agent) · 16:50 — v1.12.0 REAL PROCESS ONLY: demo blocks removed (pipeline $ potential "19 accounts", lab / pilot / R&D / purchasing stage counters, stage bars, Tier-1 targets, priorities card, "create daily/weekly schedule" link); now: 📁 open projects (stage, ⏰ stall, 🇮🇹 answer in), 🔔 today's tasks, 🆕 new customers (14 days), offers · 08.11.2026 13:00 — v1.7.2 ⚙ demo-data button removed
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
@@ -11,6 +11,7 @@ import { NEW_CUSTOMERS_FROM } from "@/config/app";
 import { stageText, stallInfo } from "@/lib/projects";
 import OffersCard from "@/components/OffersCard";
 import QuickMatch from "@/components/QuickMatch";
+import DailyLane from "@/components/today/DailyLane";
 import { useLang } from "@/i18n";
 export default function Dashboard() {
   const { t: tr } = useLang();
@@ -28,6 +29,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <H1 sub={tr("היום ") + fmtDate(new Date()) + " · " + tr("רק תהליכים אמיתיים פתוחים")}>{tr("לוח בקרה — Silitex ישראל")}</H1>
+      <DailyLane leads={state.leads} />
       <Link href="/agent" className="flex items-center gap-3 rounded-xl border-2 border-violet-300 bg-violet-50 p-4 hover:bg-violet-100"><span className="text-3xl">🤖</span><div className="flex-1"><div className="font-bold">{tr("סוכן משרד")}</div><div className="text-sm text-slate-600">{tr("פעולות ממתינות לאישורך")}</div></div><span className="text-3xl font-extrabold">{agent === null ? "…" : agent}</span></Link>
       <QuickMatch />
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">

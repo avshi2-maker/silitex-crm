@@ -1,5 +1,5 @@
 "use client";
-// PasteQuote.tsx (src/components/pricelist/PasteQuote.tsx) · created 13.11.2026 13:50 (Asia/Jerusalem) — v1.11.0 📥 Silitex quote → price list: pick a Silitex price mail from the Hub (or paste any quote) → Claude extracts product × pack × €/kg → review (✓ catalogue match / ⚠ new name) → apply. Same pack label = price updated (old price kept in history). Meter + export bar.
+// PasteQuote.tsx (src/components/pricelist/PasteQuote.tsx) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 opens pre-filled from a Desk answer (initial: text, date, source, #SPR) and reads it by itself; the #SPR goes into the PO reference · created 13.11.2026 13:50 (Asia/Jerusalem) — v1.11.0 📥 Silitex quote → price list: pick a Silitex price mail from the Hub (or paste any quote) → Claude extracts product × pack × €/kg → review (✓ catalogue match / ⚠ new name) → apply. Same pack label = price updated (old price kept in history). Meter + export bar.
 import { useEffect, useState } from "react";
 import { Card, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import TokenMeter from "@/components/TokenMeter";
@@ -11,9 +11,10 @@ import { useLang } from "@/i18n";
 
 type Line = { product: string; code: string; pack_label: string; kg: number; eur_kg: number; incoterm: string; countertype: string; inci: string; cas: string; note: string; on?: boolean };
 type Mail = { id: string; at: string; from: string; subject: string; body: string };
-export default function PasteQuote({ all, onApply }: { all: ListRow[]; onApply: (rows: Partial<PriceRow>[]) => Promise<boolean> }) {
+export type QuoteInit = { text: string; at: string; src: string; ref: string };
+export default function PasteQuote({ all, onApply, initial }: { all: ListRow[]; onApply: (rows: Partial<PriceRow>[]) => Promise<boolean>; initial?: QuoteInit }) {
   const { t: tr } = useLang();
-  const [mails, setMails] = useState<Mail[]>([]); const [text, setText] = useState(""); const [at, setAt] = useState(todayIso()); const [src, setSrc] = useState("");
+  const [mails, setMails] = useState<Mail[]>([]); const [text, setText] = useState(initial?.text || ""); const [at, setAt] = useState(initial?.at || todayIso()); const [src, setSrc] = useState(initial?.src || "");
   const [lines, setLines] = useState<Line[]>([]); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
   const [usage, setUsage] = useState<Usage | null>(null); const [sess, setSess] = useState({ t: 0, c: 0 });
   useEffect(() => { fetch("/api/pricelist/parse").then((r) => r.json()).then((j) => setMails(j.mails || [])).catch(() => {}); }, []);
@@ -29,6 +30,7 @@ export default function PasteQuote({ all, onApply }: { all: ListRow[]; onApply: 
     } catch (e: unknown) { setErr(e instanceof Error ? e.message : "error"); }
     setBusy(false);
   };
+  useEffect(() => { if (initial?.text) read(); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- a Desk answer is read once on open
   const apply = async () => {
     const rows = new Map<string, Partial<PriceRow>>();
     for (const l of lines.filter((x) => x.on && x.product && x.eur_kg > 0)) {
@@ -36,7 +38,7 @@ export default function PasteQuote({ all, onApply }: { all: ListRow[]; onApply: 
       const base: Partial<PriceRow> = prev || { product: cur?.product || l.product, code: l.code || cur?.code || "", inci: cur?.inci || l.inci || "", cas: cur?.cas || l.cas || "", countertype: l.countertype || cur?.countertype || "", notes: cur?.inDb ? cur.notes : l.note, packs: [...(cur?.inDb ? cur.packs : [])], sector: cur?.inDb ? cur.sector : "" };
       const pack = { label: l.pack_label || l.kg + " kg", kg: l.kg, eur_kg: l.eur_kg, incoterm: l.incoterm, quoted_at: at, source: src || tr("הצעת מחיר ") + fmtDate(at) };
       const packs = (base.packs || []).filter((p) => p.label.toLowerCase() !== pack.label.toLowerCase()); packs.push(pack);
-      rows.set(k, { ...base, packs });
+      rows.set(k, { ...base, packs, ...(initial?.ref ? { po_ref: "#" + initial.ref } : {}) });
     }
     if (rows.size) await onApply(Array.from(rows.values()));
   };

@@ -1,10 +1,10 @@
 "use client";
-// page.tsx (src/app/pricelist/page.tsx) · created 13.11.2026 13:35 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: every catalogue name (239) + quoted extras · INCI · CAS · packs × €/kg · RDA · TDS / MSDS · PO ref · price age · landed cost · 📥 AI quote reader · Excel + export bar
+// page.tsx (src/app/pricelist/page.tsx) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 💶 /pricelist?desk=<question>&ref=SPR-… opens the quote reader pre-filled with that Desk answer · created 13.11.2026 13:35 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: every catalogue name (239) + quoted extras · INCI · CAS · packs × €/kg · RDA · TDS / MSDS · PO ref · price age · landed cost · 📥 AI quote reader · Excel + export bar
 import { useEffect, useMemo, useState } from "react";
 import { Card, H1, Badge, Stat, inputCls, btnGhost } from "@/components/ui";
 import ExportBar from "@/components/ExportBar";
 import PriceEditor from "@/components/pricelist/PriceEditor";
-import PasteQuote from "@/components/pricelist/PasteQuote";
+import PasteQuote, { type QuoteInit } from "@/components/pricelist/PasteQuote";
 import { mergeList, emptyRow, bestPack, ageOf, AGE_TONE, AGE_HE, eur, poLink, casOk, CATALOG_NAMES, type ListRow, type PriceRow } from "@/lib/pricelist";
 import { emitSave } from "@/lib/save-signal";
 import { fmtDate } from "@/lib/format";
@@ -18,6 +18,10 @@ export default function PriceListPage() {
   const [sel, setSel] = useState<ListRow | null>(null); const [paste, setPaste] = useState(false);
   const load = async () => { setLoading(true); try { const j = await (await fetch("/api/pricelist")).json(); setDb(j.rows || []); setMissing(!!j.missing); } catch {} setLoading(false); };
   useEffect(() => { load(); }, []);
+  const [quote, setQuote] = useState<QuoteInit | null>(null);
+  useEffect(() => { try { const sp = new URLSearchParams(window.location.search); const id = sp.get("desk"); if (!id) return; const ref = (sp.get("ref") || "").toUpperCase();
+    fetch("/api/site-answers", { cache: "no-store" }).then((r) => r.json()).then((j) => { const row = ((j.rows || []) as { id: string; q: string; answer: string; by: string; answered_at: string | null }[]).find((x) => x.id === id); if (!row) return;
+      setQuote({ text: "QUESTION:\n" + row.q + "\n\nANSWER:\n" + row.answer, at: (row.answered_at || "").slice(0, 10), src: row.by + " · Desk" + (ref ? " · #" + ref : ""), ref }); setPaste(true); }).catch(() => {}); } catch {} }, []);
   const all = useMemo(() => mergeList(db), [db]);
   const sectors = useMemo(() => Array.from(new Set(all.flatMap((r) => r.sector.split(" · ")).filter(Boolean))).sort(), [all]);
   const list = useMemo(() => all.filter((r) => {
@@ -66,7 +70,7 @@ export default function PriceListPage() {
         </div>
         <div className="flex flex-wrap gap-1.5">{fBtn("priced", tr("💶 עם מחיר"))}{fBtn("unpriced", tr("ללא מחיר"))}{fBtn("stale", tr("⏳ מחיר מתיישן"))}{fBtn("nocas", tr("חסר CAS"))}{fBtn("nodocs", tr("חסר TDS/MSDS"))}{fBtn("extra", tr("לא בקטלוג 2026"))}<span className="text-xs text-slate-500 self-center ms-2">{list.length} / {all.length}</span></div>
       </Card>
-      {paste && <PasteQuote all={all} onApply={async (rows) => { const ok = await save(rows); if (ok) setPaste(false); return ok; }} />}
+      {paste && <PasteQuote key={quote ? "desk" : "manual"} initial={quote || undefined} all={all} onApply={async (rows) => { const ok = await save(rows); if (ok) setPaste(false); return ok; }} />}
       <Card className="p-0 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-xs text-slate-500 sticky top-0"><tr><th className="p-2 text-start">{tr("מוצר")}</th><th className="p-2 text-start">INCI</th><th className="p-2 text-start">CAS</th><th className="p-2 text-start">{tr("אריזה · €/ק״ג")}</th><th className="p-2">RDA</th><th className="p-2">TDS</th><th className="p-2">MSDS</th><th className="p-2 text-start">{tr("אסמכתא PO")}</th></tr></thead>
