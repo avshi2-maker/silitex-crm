@@ -39,7 +39,7 @@ export async function indexDoc(d: Pick<TechDoc, "url" | "name" | "product" | "by
   if (!pdf && !txt) return { ok: false, error: "רק PDF או טקסט נקראים למאגר" };
   const buf = await bytesOf(d.url); if (!buf) return { ok: false, error: "הקובץ לא נפתח" };
   let text = "";
-  try { if (pdf) { const doc = await getDocumentProxy(buf); const r = await extractText(doc, { mergePages: true }); text = typeof r.text === "string" ? r.text : r.text.join("\n"); } else text = new TextDecoder("utf-8").decode(buf); }
+  try { if (pdf) { const doc = await getDocumentProxy(buf); const r = await extractText(doc, { mergePages: true }); const t: unknown = r.text; text = Array.isArray(t) ? t.join("\n") : String(t || ""); } else text = new TextDecoder("utf-8").decode(buf); }
   catch { return { ok: false, error: "לא ניתן לקרוא את ה-PDF (ייתכן שהוא סרוק כתמונה)" }; }
   text = text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   if (text.length < 80) return { ok: false, error: "אין טקסט ב-PDF (סרוק כתמונה)" };
