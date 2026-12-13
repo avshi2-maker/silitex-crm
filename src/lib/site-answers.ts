@@ -1,7 +1,8 @@
-// site-answers.ts (src/lib/site-answers.ts) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 linkedNames() exported for the article check; sendToHub(id, link) — the post links to the answer's own article page when it is live · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 sendToHub(): the Hebrew answer + clip become a social draft in the Sapirim Hub (sh_search_drafts, site sapirim) — waits in the calendar's pending list, nothing is posted without Avshi · 12.12.2026 08:20 — v1.60.0 🎬 every prepared answer also gets a footage-only video scene (same AI call); writeScene() for answers prepared before; setClip() files the finished clip · 12.12.2026 07:40 — v1.59.0 a skipped answer is remembered (status skip + reason), so "Prepare all" never asks the AI twice · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
+// site-answers.ts (src/lib/site-answers.ts) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 a thread (follow-ups + every answer) is prepared as one Q&A (fullQA) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 linkedNames() exported for the article check; sendToHub(id, link) — the post links to the answer's own article page when it is live · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 sendToHub(): the Hebrew answer + clip become a social draft in the Sapirim Hub (sh_search_drafts, site sapirim) — waits in the calendar's pending list, nothing is posted without Avshi · 12.12.2026 08:20 — v1.60.0 🎬 every prepared answer also gets a footage-only video scene (same AI call); writeScene() for answers prepared before; setClip() files the finished clip · 12.12.2026 07:40 — v1.59.0 a skipped answer is remembered (status skip + reason), so "Prepare all" never asks the AI twice · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
 // Desk answer (register, lib/fq.ts) → prepare(): AI writes a public-safe Q&A in EN / HE / IT / RU from the facts of the answer only → Avshi edits → setLive(): fixed safety check (riskOf + the customers linked to the question) → www.sapirim.com FAQ + the site's AI helper (liveAnswers()).
 import { serviceClient } from "./server-data";
 import { listFq } from "./fq";
+import { fullQA } from "./fq-types";
 import { ask } from "./ai";
 import { parseLoose } from "./studio/json";
 import type { Usage } from "./types";
@@ -17,7 +18,7 @@ async function siteMap(): Promise<Map<string, SiteAnswer>> {
 }
 export async function listPublish(): Promise<PublishRow[]> {
   const [fqs, sites] = await Promise.all([answered(), siteMap()]);
-  return fqs.map((f) => ({ id: f.id, q: f.q, answer: f.answer, cat: f.cat, by: f.x?.by || f.who, answered_at: f.answered_at, site: sites.get(f.id) || null })).sort((a, b) => String(b.answered_at || "").localeCompare(String(a.answered_at || "")));
+  return fqs.map((f) => ({ id: f.id, q: fullQA(f).q, answer: fullQA(f).a, cat: f.cat, by: f.x?.by || f.who, answered_at: f.answered_at, site: sites.get(f.id) || null })).sort((a, b) => String(b.answered_at || "").localeCompare(String(a.answered_at || "")));
 }
 const SCENE_RULES = `"video_scene": 2–3 English sentences describing FOOTAGE ONLY for a short silent clip that shows the process of the answer in real use (what is applied, on what, and the visible result) — realistic, close-up, one continuous shot. No text, labels, logos, brand or product names, no faces, no people speaking, nothing that cannot be filmed.`;
 export type Prepared = { site?: SiteAnswer; skip?: string; usage?: Usage; error?: string };
@@ -33,10 +34,10 @@ Otherwise return ONLY JSON: {"skip": false, "q_en": "", "a_en": "", "q_he": "", 
 ${SCENE_RULES}
 
 INTERNAL QUESTION:
-${f.q.slice(0, 1500)}
+${fullQA(f).q.slice(0, 2500)}
 
 INTERNAL ANSWER:
-${f.answer.slice(0, 5000)}`;
+${fullQA(f).a.slice(0, 6000)}`;
   let text = "", usage: Usage | undefined;
   try { const r = await ask(prompt, undefined, 2500, "any"); text = r.text; usage = r.usage; } catch { return { error: "AI did not answer — try again" }; }
   const j = parseLoose<Partial<SiteText> & { skip?: boolean; reason?: string }>(text);

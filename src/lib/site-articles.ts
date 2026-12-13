@@ -1,7 +1,8 @@
-// site-articles.ts (src/lib/site-articles.ts) · updated 13.12.2026 08:05 (Asia/Jerusalem) — v1.63.1 fix: a just-published article gave 404 for up to 5 minutes — liveArticles() no longer keeps a per-server memory (each server instance had its own stale copy); the pages are cached by the site itself · created 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 server only · ARTICLE FROM AN ANSWER (table site_articles, service role only).
+// site-articles.ts (src/lib/site-articles.ts) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 the article reads the whole thread of the issue (fullQA) · updated 13.12.2026 08:05 (Asia/Jerusalem) — v1.63.1 fix: a just-published article gave 404 for up to 5 minutes — liveArticles() no longer keeps a per-server memory (each server instance had its own stale copy); the pages are cached by the site itself · created 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 server only · ARTICLE FROM AN ANSWER (table site_articles, service role only).
 // writeArticle(id, "en"): AI expands the prepared public answer (+ the facts of the Silitex Desk answer) into a 320–450 word article · writeArticle(id, "he" | "it" | "ru"): translation of the English article · Avshi edits → saveArticle(publish): the FAQ safety check (artRisk + linked customer names) → www.sapirim.com/<lang>/articles/<slug> + sitemap + IndexNow (Bing / Yandex).
 import { serviceClient } from "./server-data";
 import { listFq } from "./fq";
+import { fullQA } from "./fq-types";
 import { ask } from "./ai";
 import type { Usage } from "./types";
 import { isClipUrl, type SiteLang } from "./site-answers-types";
@@ -40,7 +41,7 @@ SOURCES — for anything specific about Silitex products (names, grades, percent
 PUBLIC QUESTION: ${site.q_en}
 PUBLIC ANSWER: ${site.a_en}
 INTERNAL ANSWER OF THE SILITEX TEAM (take facts only):
-${(f?.answer || "").slice(0, 5000)}
+${(f ? fullQA(f).a : "").slice(0, 6000)}
 
 You MAY add general, textbook-level silicone know-how that every formulator accepts (what this product type does, how it is applied in principle, what to check when choosing a grade) — but NO numbers, grades, standards, approvals or claims that are not in the sources.
 ${REMOVE}

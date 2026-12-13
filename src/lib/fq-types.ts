@@ -1,15 +1,23 @@
-// fq-types.ts (src/lib/fq-types.ts) · updated 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 + x (Silitex Desk extras kept on the same row: new-question flag, Hebrew original, product / project link, date-stamped log, files, who answered, knowledge-base id, forward) · created 21.10.2026 16:40 (Asia/Jerusalem) — FRIDAY REPORT TO FEDERICA: open-questions register types (client-safe) + weekly-report builder. One register, every issue Silitex must answer (and our own open items), with status, priority, who answers, first-asked date and how many Fridays it was asked — nothing gets lost between weekly reports.
+// fq-types.ts (src/lib/fq-types.ts) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 one thread per issue: x.thread (earlier rounds), x.follow (the follow-up question now waiting), x.seen (who opened it, when), x.closed_at (issue closed); fullQA() = the whole thread as one Q&A · updated 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 + x (Silitex Desk extras kept on the same row: new-question flag, Hebrew original, product / project link, date-stamped log, files, who answered, knowledge-base id, forward) · created 21.10.2026 16:40 (Asia/Jerusalem) — FRIDAY REPORT TO FEDERICA: open-questions register types (client-safe) + weekly-report builder. One register, every issue Silitex must answer (and our own open items), with status, priority, who answers, first-asked date and how many Fridays it was asked — nothing gets lost between weekly reports.
 export type FqStatus = "new" | "asked" | "answered" | "closed";
 export type FqPrio = "blocker" | "important" | "nice";
 export type FqParty = "silitex" | "sapirim";
 export type FqLog = { at: string; by: string; text: string };
 export type FqFile = { name: string; url: string };
-export type FqX = { links?: { label: string; url: string }[]; fresh?: boolean; he?: string; ref?: { product?: string; project?: string }; log?: FqLog[]; files?: FqFile[]; by?: string; kb?: string; fwd?: { to: string; at: string } };
+/** one finished round of a thread: a question and the answer it got */
+export type FqRound = { q: string; he?: string; a: string; by: string; asked_at: string; answered_at: string | null };
+export type FqX = { thread?: FqRound[]; follow?: { q: string; he?: string; at: string }; seen?: Record<string, string>; closed_at?: string; links?: { label: string; url: string }[]; fresh?: boolean; he?: string; ref?: { product?: string; project?: string }; log?: FqLog[]; files?: FqFile[]; by?: string; kb?: string; fwd?: { to: string; at: string } };
 export type Fq = { x?: FqX; id: string; q: string; cat: string; who: string; prio: FqPrio; party: FqParty; status: FqStatus; asked: string[]; answer: string; answered_at: string | null; leads: string[]; note: string; created_at: string; due: string | null };
 export const CATS = ["Regulatory & certificates", "Products & grades", "Samples & lab", "Commercial & prices", "Pharma", "Portal, IT & web", "Marketing", "Our side (Sapirim)"];
 export const WHO = ["Federica", "Eleonora", "Silitex lab", "Silitex IT", "Silitex owners", "Avshi"];
 export const PRIO: Record<FqPrio, { icon: string; en: string; he: string; rank: number }> = { blocker: { icon: "🔴", en: "Blocker", he: "חוסם", rank: 0 }, important: { icon: "🟠", en: "Important", he: "חשוב", rank: 1 }, nice: { icon: "🟢", en: "When possible", he: "כשאפשר", rank: 2 } };
 export const STATUS_HE: Record<FqStatus, string> = { new: "חדש — עוד לא נשאל", asked: "נשאל — ממתין לתשובה", answered: "נענה", closed: "סגור" };
+/** the whole thread as ONE internal question and answer (first question + follow-ups, every answer) — for the knowledge base, the website version and the article */
+export function fullQA(f: Pick<Fq, "q" | "answer" | "x">): { q: string; a: string } {
+  const t = f.x?.thread || []; if (!t.length) return { q: f.q, a: f.answer };
+  const qs = [...t.map((r) => r.q), ...(f.x?.follow ? [f.x.follow.q] : [])]; const as = [...t.map((r) => r.a), f.answer].filter((x) => x && x.trim());
+  return { q: qs.map((x, i) => (i ? "Follow-up " + i + ": " : "") + x).join("\n"), a: as.map((x, i) => (as.length > 1 ? "Answer " + (i + 1) + ": " : "") + x).join("\n\n") };
+}
 export const isOpen = (f: Fq) => f.status === "new" || f.status === "asked";
 export const daysOpen = (f: Fq) => Math.max(0, Math.floor((Date.now() - new Date(f.created_at).getTime()) / 864e5));
 const ddmm = (iso: string) => { const d = new Date(iso); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); };

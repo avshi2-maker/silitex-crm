@@ -1,8 +1,8 @@
-// desk-file.ts (src/lib/desk-file.ts) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · "answers file themselves": one Silitex answer → knowledge base (with "name, date") · customer activity · #SPR project history · a task for Avshi (shows in the Hub's My day) · WhatsApp note. Nothing here ever throws — the answer itself is already saved.
+// desk-file.ts (src/lib/desk-file.ts) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 the knowledge-base document of an issue holds the WHOLE thread (first question, follow-ups, every answer) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · "answers file themselves": one Silitex answer → knowledge base (with "name, date") · customer activity · #SPR project history · a task for Avshi (shows in the Hub's My day) · WhatsApp note. Nothing here ever throws — the answer itself is already saved.
 import { serviceClient, saveKbServer } from "./server-data";
 import { sendWhatsApp, oneLine } from "./whatsapp";
 import { stamp } from "./desk-types";
-import type { Fq } from "./fq-types";
+import { fullQA, type Fq } from "./fq-types";
 import type { KbDoc } from "./types";
 const today = () => new Date().toISOString().slice(0, 10);
 export const projectOf = (f: Fq) => (f.x?.ref?.project || (f.note.match(/SPR-\d{3,}/i) || [""])[0]).replace(/^#/, "").toUpperCase();
@@ -18,7 +18,8 @@ export async function ownerTask(key: string, title: string, leadId = "silitex", 
 export async function fileAnswer(f: Fq): Promise<{ kb: boolean }> {
   const by = f.x?.by || "Silitex"; const when = stamp(f.answered_at || new Date().toISOString());
   const files = (f.x?.files || []).map((x) => x.name + " " + x.url).join("\n");
-  const text = "Question (Sapirim → Silitex): " + f.q + "\nAnswer: " + f.answer + (files ? "\nFiles:\n" + files : "") + "\n— " + by + ", " + when + " · Silitex Desk";
+  const all = fullQA(f);
+  const text = "Question (Sapirim → Silitex): " + all.q + "\nAnswer: " + all.a + (files ? "\nFiles:\n" + files : "") + "\n— " + by + ", " + when + " · Silitex Desk";
   const kb = await kbSave("ans-" + f.id, "Silitex answer · " + f.q, text, f.x?.ref?.product || "");
   try {
     const sb = serviceClient(); if (!sb) return { kb };
