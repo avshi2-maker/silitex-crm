@@ -1,15 +1,15 @@
-// desk-docs.ts (src/lib/desk-docs.ts) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 setPublic / publicDocs / publicFile: Avshi publishes a read TDS / SDS (no price) for download on the website (table site_docs) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 server only · TECHNICAL DOCUMENTS from the Silitex Desk.
+// desk-docs.ts (src/lib/desk-docs.ts) · updated 13.12.2026 15:30 (Asia/Jerusalem) — v1.68.0 kind from the text (kindFromText) and a real-price test (hasPrice) — Silitex TDS were wrongly held back by the '€ 200.000' company footer; a read sheet shows its real kind; docChunks() for the Ask Silitex page · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 setPublic / publicDocs / publicFile: Avshi publishes a read TDS / SDS (no price) for download on the website (table site_docs) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 server only · TECHNICAL DOCUMENTS from the Silitex Desk.
 // listDocs(): every file attached to a Desk answer (TDS / SDS / CoA …) · indexDoc(): reads a PDF's text into the knowledge base (kb_docs / kb_chunks, id "doc-…") so the CRM's AI answers from it · techFor(): the few passages of PUBLIC technical sheets (TDS / SDS only, never a file that holds a price) that fit a visitor's question — for the website's AI helper.
 import { createHash } from "crypto";
 import { extractText, getDocumentProxy } from "unpdf";
 import { serviceClient, saveKbServer } from "./server-data";
 import { cfg, sign } from "./cloudinary";
 import { deskAll, toDesk, projectsByLead } from "./desk";
-import { kindOf, canPublish, type TechDoc, type PublicDoc } from "./desk-docs-types";
+import { kindOf, kindFromText, hasPrice, canPublish, type TechDoc, type PublicDoc } from "./desk-docs-types";
+import type { KbChunk } from "./types";
 import type { KbDoc } from "./types";
 const idOf = (url: string) => "doc-" + createHash("sha1").update(url).digest("hex").slice(0, 16);
 const productOf = (q: string, ref: string) => ref || (q.match(/—\s*([A-Z0-9][A-Za-z0-9 .\-/]{2,40}?)\s*(?:\(|:)/)?.[1] || "").trim();
-const PRICE = /[€$₪]|\b(eur|euro|usd)\b|\bprice ?list\b|listino/i;
 export async function listDocs(): Promise<TechDoc[]> {
   const sb = serviceClient(); const [all, byLead] = await Promise.all([deskAll(), projectsByLead()]);
   const kb = new Map<string, { chars: number; type: string }>();
@@ -18,7 +18,8 @@ export async function listDocs(): Promise<TechDoc[]> {
   const out: TechDoc[] = []; const seen = new Set<string>();
   for (const f of all) { const d = toDesk(f, true, byLead);
     for (const file of f.x?.files || []) { if (seen.has(file.url)) continue; seen.add(file.url);
-      out.push({ url: file.url, name: file.name, kind: kindOf(file.name), qid: f.id, q: f.q.slice(0, 200), product: productOf(f.q, f.x?.ref?.product || ""), project: d.project, by: f.x?.by || "Silitex", at: f.answered_at, kb: kb.get(idOf(file.url)) || null, site: live.has(idOf(file.url)) }); } }
+      const k = kb.get(idOf(file.url)); const byKb = k?.type === "TDS" ? "TDS" : k?.type === "MSDS" ? "SDS" : null;
+      out.push({ url: file.url, name: file.name, kind: byKb || kindOf(file.name), qid: f.id, q: f.q.slice(0, 200), product: productOf(f.q, f.x?.ref?.product || ""), project: d.project, by: f.x?.by || "Silitex", at: f.answered_at, kb: kb.get(idOf(file.url)) || null, site: live.has(idOf(file.url)) }); } }
   return out.sort((a, b) => a.product.localeCompare(b.product) || a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
 }
 /** the file's bytes through Cloudinary's signed download (works for raw and for old "image"-type PDFs) — only files of this account under silitex/desk/ */
@@ -44,7 +45,7 @@ export async function indexDoc(d: Pick<TechDoc, "url" | "name" | "product" | "by
   catch { return { ok: false, error: "לא ניתן לקרוא את ה-PDF (ייתכן שהוא סרוק כתמונה)" }; }
   text = text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   if (text.length < 80) return { ok: false, error: "אין טקסט ב-PDF (סרוק כתמונה)" };
-  const kind = kindOf(d.name); const type: KbDoc["doc_type"] = PRICE.test(text.slice(0, 20000)) || PRICE.test(d.name) ? "SALES" : kind === "TDS" ? "TDS" : kind === "SDS" ? "MSDS" : "OTHER";
+  const kind = kindFromText(d.name, text); const type: KbDoc["doc_type"] = hasPrice(text.slice(0, 30000)) || /price|listino|prezz/i.test(d.name) ? "SALES" : kind === "TDS" ? "TDS" : kind === "SDS" ? "MSDS" : "OTHER";
   const id = idOf(d.url); const title = ("Silitex " + (kind === "other" ? "document" : kind) + " · " + (d.product ? d.product + " · " : "") + d.name).slice(0, 140); const parts = chunks(text);
   const doc: KbDoc = { id, title, doc_type: type, product_ref: d.product || "", created_at: d.at || new Date().toISOString(), chunks: parts.length };
   const ok = await saveKbServer(doc, parts.map((t, i) => ({ id: id + "-" + i, doc_id: id, title, doc_type: type, product_ref: d.product || "", text: (i === 0 ? title + "\n" : "") + t }))).catch(() => false);
@@ -84,4 +85,11 @@ export async function publicFile(id: string): Promise<{ name: string; data: Uint
   const sb = serviceClient(); if (!sb || !/^doc-[a-f0-9]{16}$/.test(id)) return null;
   const r = await sb.from("site_docs").select("url, name").eq("id", id).maybeSingle(); const row = r.data as { url: string; name: string } | null; if (!row) return null;
   const data = await bytesOf(row.url); return data ? { name: row.name, data } : null;
+}
+/** every passage of the read Desk documents + the saved Silitex answers — for the owner's Ask Silitex page (never sent to a partner or to the public) */
+export async function docChunks(): Promise<KbChunk[]> {
+  const sb = serviceClient(); if (!sb) return [];
+  const out: KbChunk[] = [];
+  for (let f = 0; f < 6000; f += 1000) { const r = await sb.from("kb_chunks").select("id,doc_id,title,doc_type,product_ref,text").or("id.like.doc-%,doc_type.eq.ANSWER").order("id").range(f, f + 999); if (r.error || !r.data?.length) break; out.push(...(r.data as KbChunk[])); if (r.data.length < 1000) break; }
+  return out;
 }

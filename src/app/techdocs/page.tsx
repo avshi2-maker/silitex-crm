@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/techdocs/page.tsx) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 publish a read TDS / SDS for download on www.sapirim.com (per sheet, or all that are ready) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS: every TDS / SDS / CoA Silitex attached to a Desk answer, in one list — open one, ⬇ download all as a ZIP, 📚 read the texts into the knowledge base (the CRM's AI and, for TDS / SDS without prices, the website's AI answer from them).
+// page.tsx (src/app/techdocs/page.tsx) · updated 13.12.2026 15:30 (Asia/Jerusalem) — v1.68.0 ZIP: every file is fetched through /api/desk/file (6 files stored as 'raw' were missing from the ZIP) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 publish a read TDS / SDS for download on www.sapirim.com (per sheet, or all that are ready) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS: every TDS / SDS / CoA Silitex attached to a Desk answer, in one list — open one, ⬇ download all as a ZIP, 📚 read the texts into the knowledge base (the CRM's AI and, for TDS / SDS without prices, the website's AI answer from them).
 import { useEffect, useRef, useState } from "react";
 import { Card, H1, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import { useLang } from "@/i18n";
@@ -21,7 +21,7 @@ export default function TechDocsPage() {
   const zip = async () => {
     stop.current = false; let failed = 0; const files: { name: string; data: Uint8Array }[] = []; setRun({ what: "zip", done: 0, total: list.length, failed: 0 });
     for (let i = 0; i < list.length && !stop.current; i++) {
-      try { const r = await fetch(fileHref(list[i].url)); if (!r.ok) throw new Error(String(r.status)); files.push({ name: zipName(list[i]), data: new Uint8Array(await r.arrayBuffer()) }); } catch { failed++; }
+      try { const r = await fetch("/api/desk/file?u=" + encodeURIComponent(list[i].url)); if (!r.ok) throw new Error(String(r.status)); files.push({ name: zipName(list[i]), data: new Uint8Array(await r.arrayBuffer()) }); } catch { failed++; }
       setRun({ what: "zip", done: i + 1, total: list.length, failed });
     }
     if (files.length) { const a = document.createElement("a"); a.href = URL.createObjectURL(zipStore(files)); a.download = "silitex_documents_" + ddmmyyyy() + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }

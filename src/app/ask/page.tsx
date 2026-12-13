@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/ask/page.tsx) · updated 22.10.2026 10:00 (Asia/Jerusalem) — 📮 Send to Silitex under the answer (owner only): English technical e-mail to Federica / Eleonora + questions into the Federica register · 18.10.2026 11:25 — partners search the partner-safe index (no customers / priorities) · 16.10.2026 18:45 — + RU examples · 13.10.2026 08:15 — + NoDataCard (no guessing: 0 sources or NO_DATA → human support by email + WhatsApp) — examples per language (EN/IT/HE) (Asia/Jerusalem) — "Ask Silitex": search all assets (index + KB) → Claude answer with citations, token meter, export bar
+// page.tsx (src/app/ask/page.tsx) · updated 13.12.2026 15:30 (Asia/Jerusalem) — v1.68.0 the owner's search also reads the Desk documents (TDS / SDS / CoA read into the knowledge base) and the saved Silitex answers from the server · updated 22.10.2026 10:00 (Asia/Jerusalem) — 📮 Send to Silitex under the answer (owner only): English technical e-mail to Federica / Eleonora + questions into the Federica register · 18.10.2026 11:25 — partners search the partner-safe index (no customers / priorities) · 16.10.2026 18:45 — + RU examples · 13.10.2026 08:15 — + NoDataCard (no guessing: 0 sources or NO_DATA → human support by email + WhatsApp) — examples per language (EN/IT/HE) (Asia/Jerusalem) — "Ask Silitex": search all assets (index + KB) → Claude answer with citations, token meter, export bar
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
@@ -24,13 +24,14 @@ export default function AskPage() {
   const { t: tr, lang } = useLang();
   const { state, ready, addSpend } = useStore();
   const [q, setQ] = useState(""); const [hits, setHits] = useState<KbChunk[]>([]); const [noData, setNoData] = useState(""); const [asked, setAsked] = useState(""); const [answer, setAnswer] = useState(""); const [partner, setPartner] = useState(true);
-  useEffect(() => { setPartner(isPartner()); }, []);
-  const run = (query: string) => { setQ(query); setAsked(query); setNoData(""); setHits(isPartner() ? searchPartner(query) : searchAll(query, state.kbChunks)); };
+  const [srv, setSrv] = useState<KbChunk[]>([]);
+  useEffect(() => { setPartner(isPartner()); if (!isPartner()) fetch("/api/desk/docs?chunks=1", { cache: "no-store" }).then((r) => r.json()).then((j) => setSrv(Array.isArray(j.chunks) ? (j.chunks as KbChunk[]) : [])).catch(() => {}); }, []);
+  const run = (query: string) => { setQ(query); setAsked(query); setNoData(""); setHits(isPartner() ? searchPartner(query) : searchAll(query, [...state.kbChunks, ...srv])); };
   useEffect(() => { if (!ready) return; try { const p = new URLSearchParams(window.location.search).get("q"); if (p) run(p); } catch {} }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!ready) return null;
   return (
     <div className="space-y-4">
-      <H1 sub={tr("חיפוש סמנטי על כל הנכסים: ") + INDEX.count + tr(" רשומות (מוצרים, מקבילות, קו מזון, עדיפויות, לקוחות) + ") + state.kbChunks.length + tr(" מקטעי מסמכים · אינדקס ") + fmtDate(INDEX.built)}>{tr("שאל את Silitex")}</H1>
+      <H1 sub={tr("חיפוש סמנטי על כל הנכסים: ") + INDEX.count + tr(" רשומות (מוצרים, מקבילות, קו מזון, עדיפויות, לקוחות) + ") + (state.kbChunks.length + srv.length) + tr(" מקטעי מסמכים · אינדקס ") + fmtDate(INDEX.built)}>{tr("שאל את Silitex")}</H1>
       <Card className="space-y-2">
         <div className="flex gap-2"><input className={inputCls + " text-base"} placeholder={tr("שאלה חופשית באנגלית או בעברית…")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && run(q)} /><button className={btnGhost} onClick={() => run(q)}>🔎</button></div>
         <div className="flex flex-wrap gap-1">{(lang === "it" ? EXAMPLES_IT : lang === "ru" ? EXAMPLES_RU : lang === "he" ? EXAMPLES_HE : EXAMPLES_EN).map((e) => <button key={e} className="text-xs px-2 py-1 rounded-full border bg-white hover:bg-slate-50" onClick={() => run(e)}>{e}</button>)}</div>
