@@ -1,4 +1,4 @@
-// page.tsx (src/app/(portal)/[lang]/faq/page.tsx) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 each clip is also a VideoObject for Google video results; an answer with a live article links to it · updated 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 a published answer with a clip shows the clip first, the answer under it · updated 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 + "Answers from the Silitex technical team": Desk answers Avshi published (table site_answers, status live), in the page language, refreshed every 5 minutes · 08.12.2026 11:55 (Asia/Jerusalem) — v1.38.1 questions + answers in the page language (he / ru / it from faq-i18n.ts), category names translated, internal question hidden · 18.10.2026 18:10 (Asia/Jerusalem) — PUBLIC PORTAL FAQ (public-safe categories; answers in English from the Silitex sources) + FAQPage JSON-LD
+// page.tsx (src/app/(portal)/[lang]/faq/page.tsx) · updated 13.12.2026 08:05 (Asia/Jerusalem) — v1.63.1 reads the published answers fresh (a new answer shows right after Publish) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 each clip is also a VideoObject for Google video results; an answer with a live article links to it · updated 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 a published answer with a clip shows the clip first, the answer under it · updated 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 + "Answers from the Silitex technical team": Desk answers Avshi published (table site_answers, status live), in the page language, refreshed every 5 minutes · 08.12.2026 11:55 (Asia/Jerusalem) — v1.38.1 questions + answers in the page language (he / ru / it from faq-i18n.ts), category names translated, internal question hidden · 18.10.2026 18:10 (Asia/Jerusalem) — PUBLIC PORTAL FAQ (public-safe categories; answers in English from the Silitex sources) + FAQPage JSON-LD
 import type { Metadata } from "next";
 import PortalPage from "@/portal/components/PortalPage";
 import JsonLd from "@/portal/components/JsonLd";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: PLa
 export default async function Faq({ params }: { params: Promise<{ lang: PLang }> }) {
   const { lang } = await params; const t = (k: string) => pt(lang, k); const b = "/" + lang;
   const cats = Array.from(new Set(SHOWN.map((f) => f.cat)));
-  const live = (await liveAnswers()).map((x) => ({ id: x.id, at: x.published_at, clip: x.video_url && isClipUrl(x.video_url) ? x.video_url : "", ...siteTextOf(x, lang) }));
+  const live = (await liveAnswers(true)).map((x) => ({ id: x.id, at: x.published_at, clip: x.video_url && isClipUrl(x.video_url) ? x.video_url : "", ...siteTextOf(x, lang) }));
   const arts = new Map((await liveArticles()).map((a) => [a.id, a.slug]));
   const clips = live.filter((x) => x.clip).map((x) => videoLd({ name: x.q, description: x.a, clip: x.clip, date: x.at, lang, page: b + "/faq" }));
   return (

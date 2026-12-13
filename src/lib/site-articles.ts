@@ -1,4 +1,4 @@
-// site-articles.ts (src/lib/site-articles.ts) · created 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 server only · ARTICLE FROM AN ANSWER (table site_articles, service role only).
+// site-articles.ts (src/lib/site-articles.ts) · updated 13.12.2026 08:05 (Asia/Jerusalem) — v1.63.1 fix: a just-published article gave 404 for up to 5 minutes — liveArticles() no longer keeps a per-server memory (each server instance had its own stale copy); the pages are cached by the site itself · created 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 server only · ARTICLE FROM AN ANSWER (table site_articles, service role only).
 // writeArticle(id, "en"): AI expands the prepared public answer (+ the facts of the Silitex Desk answer) into a 320–450 word article · writeArticle(id, "he" | "it" | "ru"): translation of the English article · Avshi edits → saveArticle(publish): the FAQ safety check (artRisk + linked customer names) → www.sapirim.com/<lang>/articles/<slug> + sitemap + IndexNow (Bing / Yandex).
 import { serviceClient } from "./server-data";
 import { listFq } from "./fq";
@@ -99,9 +99,9 @@ export async function saveArticle(id: string, body: Partial<Record<SiteLang, Par
 }
 export type LiveArticle = SiteArticle & { clip: string };
 let cache: { at: number; rows: LiveArticle[] } | null = null;
-/** what the public site may show (5-minute memory per server instance) — each with the clip of its answer */
+/** what the public site may show, read fresh every time (the pages themselves are cached 5 minutes and refreshed on publish) — each with the clip of its answer */
 export async function liveArticles(fresh = false): Promise<LiveArticle[]> {
-  if (!fresh && cache && Date.now() - cache.at < 300000) return cache.rows;
+  void fresh;
   const sb = serviceClient(); if (!sb) return [];
   const r = await sb.from("site_articles").select(COLS).eq("status", "live").order("published_at", { ascending: false }).limit(500);
   if (r.error) return cache?.rows || [];
