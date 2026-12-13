@@ -3360,4 +3360,6 @@ export const IT: Record<string, string> = {
   "דף המוצר": "Pagina prodotto",
   "לכל מסמך יש שם מוצר: נמצא אוטומטית מקוד Silitex או מהשם שבקובץ, ואפשר לשנות בלחיצה על התווית. מסמך של מוצר שבאתר מופיע גם בדף המוצר שלו ככפתור הורדה.": "Ogni scheda ha un nome di prodotto: trovato automaticamente dal codice Silitex o dal nome nel file; un clic sull'etichetta lo cambia. La scheda di un prodotto del sito compare anche nella pagina del prodotto come pulsante di download.",
   "דפי TDS / SDS של מוצר שאינו באתר": "schede TDS / SDS di un prodotto non presente sul sito",
+  // 13.12.2026 v1.72.0 👁 My Desk summary line
+  "כניסה אחרונה לפורטל": "Ultimo accesso al portale",
 };
