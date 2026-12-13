@@ -1,4 +1,4 @@
-// site-answers.ts (src/lib/site-answers.ts) · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 sendToHub(): the Hebrew answer + clip become a social draft in the Sapirim Hub (sh_search_drafts, site sapirim) — waits in the calendar's pending list, nothing is posted without Avshi · 12.12.2026 08:20 — v1.60.0 🎬 every prepared answer also gets a footage-only video scene (same AI call); writeScene() for answers prepared before; setClip() files the finished clip · 12.12.2026 07:40 — v1.59.0 a skipped answer is remembered (status skip + reason), so "Prepare all" never asks the AI twice · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
+// site-answers.ts (src/lib/site-answers.ts) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 linkedNames() exported for the article check; sendToHub(id, link) — the post links to the answer's own article page when it is live · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 sendToHub(): the Hebrew answer + clip become a social draft in the Sapirim Hub (sh_search_drafts, site sapirim) — waits in the calendar's pending list, nothing is posted without Avshi · 12.12.2026 08:20 — v1.60.0 🎬 every prepared answer also gets a footage-only video scene (same AI call); writeScene() for answers prepared before; setClip() files the finished clip · 12.12.2026 07:40 — v1.59.0 a skipped answer is remembered (status skip + reason), so "Prepare all" never asks the AI twice · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 server only · PUBLISH TO WEBSITE (table site_answers, service role only).
 // Desk answer (register, lib/fq.ts) → prepare(): AI writes a public-safe Q&A in EN / HE / IT / RU from the facts of the answer only → Avshi edits → setLive(): fixed safety check (riskOf + the customers linked to the question) → www.sapirim.com FAQ + the site's AI helper (liveAnswers()).
 import { serviceClient } from "./server-data";
 import { listFq } from "./fq";
@@ -53,7 +53,7 @@ ${f.answer.slice(0, 5000)}`;
   return w.error ? { error: w.error.message, usage } : { site: w.data as SiteAnswer, usage };
 }
 /** customers linked to the Desk question — their names must never reach the public text */
-async function linkedNames(id: string): Promise<string[]> {
+export async function linkedNames(id: string): Promise<string[]> {
   const sb = serviceClient(); const f = (await answered()).find((x) => x.id === id); if (!sb || !f?.leads?.length) return [];
   const r = await sb.from("leads").select("name").in("id", f.leads.slice(0, 50));
   return ((r.data || []) as { name: string }[]).map((x) => x.name).filter(Boolean);
@@ -86,16 +86,16 @@ export async function setClip(id: string, url: string): Promise<{ site?: SiteAns
   const w = await sb.from("site_answers").update({ video_url: u || null, updated_at: new Date().toISOString() }).eq("id", id).select(COLS).single();
   return w.error ? { error: w.error.message } : { site: w.data as SiteAnswer };
 }
-const HUB_CTA = "לשאלה טכנית, דף נתונים או דוגמה — avshi@sapirim.com · וואטסאפ 050-5231042\nwww.sapirim.com/he/faq";
+const hubCta = (link: string) => "לשאלה טכנית, דף נתונים או דוגמה — avshi@sapirim.com · וואטסאפ 050-5231042\n" + (link || "www.sapirim.com/he/faq");
 const HUB_TAGS = "#סיליקונים #סיליקון_לתעשייה #Silitex #ספירים";
 /** 📅 Hebrew post (+ clip) → Sapirim Hub drafts, same row shape the Content Studio sends. Re-sending updates the same draft while it is still a draft. */
-export async function sendToHub(id: string): Promise<{ site?: SiteAnswer; error?: string; risks?: string[] }> {
+export async function sendToHub(id: string, link = ""): Promise<{ site?: SiteAnswer; error?: string; risks?: string[] }> {
   const sb = serviceClient(); if (!sb) return { error: "no db" };
   const cur = (await siteMap()).get(id); if (!cur || cur.status === "skip") return { error: "prepare the public version first" };
   if (!cur.q_he || !cur.a_he) return { error: "the Hebrew text is required — posts are Hebrew only" };
   const risks = riskOf(cur, await linkedNames(id)); if (risks.length) return { error: "not sent", risks };
   const clip = cur.video_url && isClipUrl(cur.video_url) ? cur.video_url : "";
-  const text = [cur.q_he, cur.a_he, HUB_CTA, HUB_TAGS].join("\n\n");
+  const text = [cur.q_he, cur.a_he, hubCta(link), HUB_TAGS].join("\n\n");
   const posts = (clip ? ["Facebook", "Instagram", "LinkedIn", "YouTube"] : ["Facebook", "LinkedIn"]).map((network) => (clip ? { network, text, video: clip } : { network, text }));
   const row = { site: "sapirim", kind: "social", topic: "🇮🇹 Silitex CRM · תשובת Silitex שאושרה לפרסום: " + cur.q_he, queries: [], title: "פוסטים — " + cur.q_he, body: posts.map((p) => "【" + p.network + "】\n" + p.text).join("\n\n———\n\n"), usage: { model: "Silitex CRM", cost_usd: 0, input_tokens: 0, output_tokens: 0 }, status: "draft", posts };
   let draftId = cur.hub_draft_id;

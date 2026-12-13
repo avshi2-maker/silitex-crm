@@ -3004,4 +3004,22 @@ export const EN: Record<string, string> = {
   "נשלח ל-Hub": "Sent to the Hub",
   // v1.62.0 unified logo frame (13.12.2026)
   "שכבת לוגו (PNG) · Sapirim + Silitex": "Logo frame (PNG) · Sapirim + Silitex",
+  // v1.63.0 article from an answer (13.12.2026)
+  "מאמר לאתר (Google)": "Website article (Google)",
+  "המאמר באתר": "Article is live",
+  "כתוב מחדש (4 שפות)": "Write again (4 languages)",
+  "כתוב מאמר ב-4 שפות": "Write the article in 4 languages",
+  "מאמר ארוך מהתשובה הזו — דף משלו באתר, בארבע שפות, עם הסרטון למעלה. יותר ביטויי חיפוש בגוגל.": "A long article from this answer — its own page on the site, in four languages, with the clip on top. More search phrases on Google.",
+  "כותרת": "Title",
+  "תיאור לגוגל": "Description for Google",
+  "גוף המאמר": "Article body",
+  "מילים": "words",
+  "כותרת פרק: שורה שמתחילה ב-## · תבליט: שורה שמתחילה במקף. פרטי הקשר והסרטון מתווספים בדף אוטומטית.": "Section heading: a line starting with ## · bullet: a line starting with a dash. Contact details and the clip are added to the page automatically.",
+  "שמור מאמר": "Save article",
+  "פרסם מאמר באתר": "Publish article on the site",
+  "הורד מאמר מהאתר": "Take the article off the site",
+  "המאמר נכתב — קראו ותקנו לפני פרסום": "Article written — read and correct it before publishing",
+  "המאמר נשמר": "Article saved",
+  "המאמר פורסם באתר": "Article published on the site",
+  "המאמר ירד מהאתר": "Article taken off the site",
 };

@@ -84,3 +84,6 @@ alter table site_answers enable row level security;
 alter table site_answers add column if not exists note text; -- 12.12.2026 v1.59.0 reason when status = skip
 alter table site_answers add column if not exists video_scene text, add column if not exists video_url text; -- 12.12.2026 v1.60.0 short clip per published answer
 alter table site_answers add column if not exists hub_draft_id bigint, add column if not exists hub_sent_at timestamptz; -- 12.12.2026 v1.61.0 sent to the Sapirim Hub drafts
+-- 13.12.2026 v1.63.0 article from an answer: one long article per prepared answer, 4 languages in t = { en|he|it|ru: { title, desc, body } }
+create table if not exists site_articles (id text primary key, slug text unique not null, status text not null default 'draft', t jsonb not null default '{}'::jsonb, prepared_at timestamptz, published_at timestamptz, updated_at timestamptz default now());
+alter table site_articles enable row level security;

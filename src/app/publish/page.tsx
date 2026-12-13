@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/publish/page.tsx) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 ✨ Prepare all (one run over every answer not prepared yet, with progress, stop and the token meter) + "not for the public" filter · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 PUBLISH TO WEBSITE: every answered Silitex Desk question waits here. Nothing reaches www.sapirim.com without Avshi's Publish click.
+// page.tsx (src/app/publish/page.tsx) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 rows carry their article (ArticleBox in each card) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 ✨ Prepare all (one run over every answer not prepared yet, with progress, stop and the token meter) + "not for the public" filter · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 PUBLISH TO WEBSITE: every answered Silitex Desk question waits here. Nothing reaches www.sapirim.com without Avshi's Publish click.
 // Flow: Desk answer (already in the knowledge base) → ✨ public version in EN / HE / IT / RU (no prices, names, project numbers, food) → edit → ✅ publish → site FAQ + the site's AI helper.
 import { useEffect, useRef, useState } from "react";
 import { Card, H1, btnPrimary, btnGhost } from "@/components/ui";
@@ -8,6 +8,7 @@ import TokenMeter from "@/components/TokenMeter";
 import { useLang } from "@/i18n";
 import type { Usage } from "@/lib/types";
 import type { PublishRow, SiteAnswer } from "@/lib/site-answers-types";
+import type { SiteArticle } from "@/lib/site-articles-types";
 type Filter = "all" | "none" | "draft" | "live" | "skip";
 const FILTERS: Filter[] = ["all", "none", "draft", "live", "skip"];
 const stateOf = (r: PublishRow): Filter => (!r.site ? "none" : r.site.status);
@@ -20,6 +21,7 @@ export default function PublishPage() {
   useEffect(() => { fetch("/api/site-answers", { cache: "no-store" }).then((r) => r.json()).then((j) => setRows((j.rows as PublishRow[]) || [])).catch(() => setErr("network")); }, []);
   const onUsage = (u: Usage) => { setLastUsage(u); setSession((s) => ({ tokens: s.tokens + (u.input_tokens || 0) + (u.output_tokens || 0), cost: s.cost + (u.cost_usd || 0) })); };
   const onChange = (id: string, site: SiteAnswer) => setRows((rs) => (rs ? rs.map((r) => (r.id === id ? { ...r, site } : r)) : rs));
+  const onArticle = (id: string, article: SiteArticle) => setRows((rs) => (rs ? rs.map((r) => (r.id === id ? { ...r, article } : r)) : rs));
   const todo = (rows || []).filter((r) => !r.site);
   const prepareAll = async () => {
     const ids = todo.map((r) => r.id); stop.current = false; let failed = 0;
@@ -53,7 +55,7 @@ export default function PublishPage() {
       {err && <Card className="text-sm text-red-700">⚠ {err}</Card>}
       {!rows && !err && <Card className="text-sm text-slate-500">⏳</Card>}
       {rows && !list.length && <Card className="text-sm text-slate-500">—</Card>}
-      {list.map((r) => (<PublishCard key={r.id} row={r} session={session} onUsage={onUsage} onChange={onChange} />))}
+      {list.map((r) => (<PublishCard key={r.id} row={r} session={session} onUsage={onUsage} onChange={onChange} onArticle={onArticle} />))}
     </div>
   );
 }

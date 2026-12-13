@@ -1,17 +1,19 @@
 "use client";
-// PublishCard.tsx (src/components/publish/PublishCard.tsx) · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 Send to the Hub calendar (Hebrew post + clip → pending list) · 12.12.2026 08:20 — v1.60.0 🎬 VideoBox under the texts (scene → prompt → logo frame → finished clip) · 12.12.2026 07:40 — v1.59.0 follows the page (Prepare all) + "not for the public" state with the reason · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 one answered Desk question: internal Q&A (never published) → ✨ prepare the public version → edit EN / HE / IT / RU → ✅ publish to www.sapirim.com / ⏸ take off. Red chips = what still blocks publishing. Token meter + export bar.
+// PublishCard.tsx (src/components/publish/PublishCard.tsx) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 ArticleBox under the clip (long article in 4 languages → its own page on the site) · updated 12.12.2026 09:10 (Asia/Jerusalem) — v1.61.0 📅 Send to the Hub calendar (Hebrew post + clip → pending list) · 12.12.2026 08:20 — v1.60.0 🎬 VideoBox under the texts (scene → prompt → logo frame → finished clip) · 12.12.2026 07:40 — v1.59.0 follows the page (Prepare all) + "not for the public" state with the reason · created 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 🌐 one answered Desk question: internal Q&A (never published) → ✨ prepare the public version → edit EN / HE / IT / RU → ✅ publish to www.sapirim.com / ⏸ take off. Red chips = what still blocks publishing. Token meter + export bar.
 import { useEffect, useState } from "react";
 import { Card, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import TokenMeter from "@/components/TokenMeter";
 import ExportBar from "@/components/ExportBar";
 import VideoBox from "@/components/publish/VideoBox";
+import ArticleBox from "@/components/publish/ArticleBox";
 import { fmtDate } from "@/lib/format";
 import { useLang } from "@/i18n";
 import type { Usage } from "@/lib/types";
 import { riskOf, SITE_LANGS, TEXT_KEYS, type PublishRow, type SiteAnswer, type SiteLang, type SiteText } from "@/lib/site-answers-types";
+import type { SiteArticle } from "@/lib/site-articles-types";
 const LANG_NAME: Record<SiteLang, string> = { en: "English", he: "עברית", it: "Italiano", ru: "Русский" };
-type Props = { row: PublishRow; session: { tokens: number; cost: number }; onUsage: (u: Usage) => void; onChange: (id: string, site: SiteAnswer) => void };
-export default function PublishCard({ row, session, onUsage, onChange }: Props) {
+type Props = { row: PublishRow; session: { tokens: number; cost: number }; onUsage: (u: Usage) => void; onChange: (id: string, site: SiteAnswer) => void; onArticle: (id: string, article: SiteArticle) => void };
+export default function PublishCard({ row, session, onUsage, onChange, onArticle }: Props) {
   const { t: tr } = useLang();
   const [site, setSite] = useState<SiteAnswer | null>(row.site); const [lang, setLang] = useState<SiteLang>("en");
   const [busy, setBusy] = useState(""); const [msg, setMsg] = useState(""); const [usage, setUsage] = useState<Usage | null>(null); const [blocked, setBlocked] = useState<string[]>([]);
@@ -56,6 +58,7 @@ export default function PublishCard({ row, session, onUsage, onChange }: Props) 
         {blocked.length > 0 && <div className="flex flex-wrap items-center gap-2 text-sm text-red-700"><b>⛔ {tr("השרת חסם")}:</b>{blocked.map((r) => (<span key={r} className="px-2 py-0.5 rounded-full border border-red-300 bg-red-50" dir="ltr">{r}</span>))}</div>}
       </div>}
       {pub && <VideoBox site={pub} onSite={fromBox} onScene={(v) => setSite((s) => (s ? { ...s, video_scene: v } : s))} onUsage={(u) => { setUsage(u); onUsage(u); }} />}
+      {pub && <ArticleBox id={row.id} article={row.article || null} onArticle={(x) => onArticle(row.id, x)} onUsage={(u) => { setUsage(u); onUsage(u); }} />}
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={site ? btnGhost : btnPrimary} disabled={!!busy} onClick={() => post("prepare")}>{busy === "prepare" ? "⏳" : "✨"} {site ? tr("הכן מחדש") : tr("הכן גרסה לציבור")}</button>
         {pub && <button type="button" className={btnGhost} disabled={!!busy} onClick={() => post("save", textNow())}>💾 {tr("שמור")}</button>}
