@@ -87,3 +87,7 @@ alter table site_answers add column if not exists hub_draft_id bigint, add colum
 -- 13.12.2026 v1.63.0 article from an answer: one long article per prepared answer, 4 languages in t = { en|he|it|ru: { title, desc, body } }
 create table if not exists site_articles (id text primary key, slug text unique not null, status text not null default 'draft', t jsonb not null default '{}'::jsonb, prepared_at timestamptz, published_at timestamptz, updated_at timestamptz default now());
 alter table site_articles enable row level security;
+
+-- 13.12.2026 v1.67.0 TDS / SDS sheets published for download on the website (id = knowledge-base document id)
+create table if not exists site_docs (id text primary key, url text not null, name text not null, kind text not null, product text not null default '', published_at timestamptz not null default now());
+alter table site_docs enable row level security;

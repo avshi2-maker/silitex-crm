@@ -1,6 +1,8 @@
-// route.ts (src/app/api/desk/docs/route.ts) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS (owner only — PIN gate; partners 403). GET → every file Silitex attached to a Desk answer + whether its text is in the knowledge base · POST {url} → read that file into the knowledge base.
+// route.ts (src/app/api/desk/docs/route.ts) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 POST {url, site: true | false} → publish the sheet on the website / take it off · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS (owner only — PIN gate; partners 403). GET → every file Silitex attached to a Desk answer + whether its text is in the knowledge base · POST {url} → read that file into the knowledge base.
 import { NextResponse } from "next/server";
-import { listDocs, indexDoc } from "@/lib/desk-docs";
+import { revalidatePath } from "next/cache";
+import { listDocs, indexDoc, setPublic } from "@/lib/desk-docs";
+import { PORTAL_LANGS } from "@/portal/config";
 export const runtime = "nodejs"; export const dynamic = "force-dynamic"; export const maxDuration = 60;
 export async function GET(req: Request) {
   if (req.headers.get("x-partner")) return NextResponse.json({ error: "owner only" }, { status: 403 });
@@ -9,6 +11,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   if (req.headers.get("x-partner")) return NextResponse.json({ error: "owner only" }, { status: 403 });
   const b = await req.json().catch(() => ({})); const url = String(b.url || "");
+  if (typeof b.site === "boolean") { const r = await setPublic(url, b.site); if (r.ok) for (const l of PORTAL_LANGS) { try { revalidatePath("/" + l + "/documents"); } catch {} } return NextResponse.json(r, { status: r.ok ? 200 : 400 }); }
   const d = (await listDocs()).find((x) => x.url === url); if (!d) return NextResponse.json({ ok: false, error: "file not found" }, { status: 404 });
   const r = await indexDoc(d); return NextResponse.json(r, { status: r.ok ? 200 : 400 });
 }

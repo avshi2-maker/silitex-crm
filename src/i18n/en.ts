@@ -3060,4 +3060,8 @@ export const EN: Record<string, string> = {
   "במאגר — CRM": "In the knowledge base — CRM",
   "במאגר — CRM + אתר: דפי TDS / SDS ללא מחיר; ה-AI של האתר עונה מהם. קובץ שיש בו מחיר נשאר פנימי. קובץ חדש בתשובה נקרא למאגר אוטומטית.": "CRM + website: TDS / SDS sheets without a price; the website's AI answers from them. A file that holds a price stays internal. A new file in an answer is read automatically.",
   "אין מסמכים — הם מופיעים כאן כש-Silitex מצרפת קובץ לתשובה.": "No documents — they appear here when Silitex attaches a file to an answer.",
+  // v1.67.0 public TDS / SDS downloads (13.12.2026)
+  "פרסם באתר את כל המוכנים": "Publish all ready sheets on the site",
+  "פרסם באתר": "Publish on the site",
+  "להורדה באתר: רק דף TDS / SDS שנקרא למאגר ואין בו מחיר, ורק אחרי הלחיצה שלך. הדף באתר: www.sapirim.com/he/documents": "Download on the site: only a TDS / SDS sheet that was read into the knowledge base and holds no price, and only after your click. The page: www.sapirim.com/en/documents",
 };

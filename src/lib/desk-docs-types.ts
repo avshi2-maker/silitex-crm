@@ -1,6 +1,9 @@
-// desk-docs-types.ts (src/lib/desk-docs-types.ts) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS (client-safe): every file Silitex attached to a Desk answer, as one library row.
+// desk-docs-types.ts (src/lib/desk-docs-types.ts) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 site = the sheet is published for download on www.sapirim.com · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS (client-safe): every file Silitex attached to a Desk answer, as one library row.
 export type DocKind = "TDS" | "SDS" | "CoA" | "other";
-export type TechDoc = { url: string; name: string; kind: DocKind; qid: string; q: string; product: string; project: string; by: string; at: string | null; kb: { chars: number; type: string } | null };
+export type TechDoc = { url: string; name: string; kind: DocKind; qid: string; q: string; product: string; project: string; by: string; at: string | null; kb: { chars: number; type: string } | null; site: boolean };
+/** a sheet may go public only after its text was read and found to be a TDS / SDS without a price */
+export const canPublish = (d: Pick<TechDoc, "kb">) => !!d.kb && (d.kb.type === "TDS" || d.kb.type === "MSDS");
+export type PublicDoc = { id: string; name: string; kind: string; product: string; published_at: string };
 /** TDS / SDS / CoA by the file name (Silitex names: "TDS BODYAMISIL 35.pdf", "SDS_…", "MSDS …", "scheda tecnica", "scheda di sicurezza") */
 export function kindOf(name: string): DocKind {
   const n = name.toLowerCase();

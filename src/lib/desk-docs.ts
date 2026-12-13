@@ -1,11 +1,11 @@
-// desk-docs.ts (src/lib/desk-docs.ts) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 server only · TECHNICAL DOCUMENTS from the Silitex Desk.
+// desk-docs.ts (src/lib/desk-docs.ts) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 setPublic / publicDocs / publicFile: Avshi publishes a read TDS / SDS (no price) for download on the website (table site_docs) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 server only · TECHNICAL DOCUMENTS from the Silitex Desk.
 // listDocs(): every file attached to a Desk answer (TDS / SDS / CoA …) · indexDoc(): reads a PDF's text into the knowledge base (kb_docs / kb_chunks, id "doc-…") so the CRM's AI answers from it · techFor(): the few passages of PUBLIC technical sheets (TDS / SDS only, never a file that holds a price) that fit a visitor's question — for the website's AI helper.
 import { createHash } from "crypto";
 import { extractText, getDocumentProxy } from "unpdf";
 import { serviceClient, saveKbServer } from "./server-data";
 import { cfg, sign } from "./cloudinary";
 import { deskAll, toDesk, projectsByLead } from "./desk";
-import { kindOf, type TechDoc } from "./desk-docs-types";
+import { kindOf, canPublish, type TechDoc, type PublicDoc } from "./desk-docs-types";
 import type { KbDoc } from "./types";
 const idOf = (url: string) => "doc-" + createHash("sha1").update(url).digest("hex").slice(0, 16);
 const productOf = (q: string, ref: string) => ref || (q.match(/—\s*([A-Z0-9][A-Za-z0-9 .\-/]{2,40}?)\s*(?:\(|:)/)?.[1] || "").trim();
@@ -14,14 +14,15 @@ export async function listDocs(): Promise<TechDoc[]> {
   const sb = serviceClient(); const [all, byLead] = await Promise.all([deskAll(), projectsByLead()]);
   const kb = new Map<string, { chars: number; type: string }>();
   if (sb) { const r = await sb.from("kb_docs").select("id, doc_type, chunks").like("id", "doc-%").limit(2000); for (const x of (r.data || []) as { id: string; doc_type: string; chunks: number }[]) kb.set(x.id, { chars: (x.chunks || 0) * 3000, type: x.doc_type }); }
+  const live = new Set<string>(); if (sb) { const r = await sb.from("site_docs").select("id").limit(2000); for (const x of (r.data || []) as { id: string }[]) live.add(x.id); }
   const out: TechDoc[] = []; const seen = new Set<string>();
   for (const f of all) { const d = toDesk(f, true, byLead);
     for (const file of f.x?.files || []) { if (seen.has(file.url)) continue; seen.add(file.url);
-      out.push({ url: file.url, name: file.name, kind: kindOf(file.name), qid: f.id, q: f.q.slice(0, 200), product: productOf(f.q, f.x?.ref?.product || ""), project: d.project, by: f.x?.by || "Silitex", at: f.answered_at, kb: kb.get(idOf(file.url)) || null }); } }
+      out.push({ url: file.url, name: file.name, kind: kindOf(file.name), qid: f.id, q: f.q.slice(0, 200), product: productOf(f.q, f.x?.ref?.product || ""), project: d.project, by: f.x?.by || "Silitex", at: f.answered_at, kb: kb.get(idOf(file.url)) || null, site: live.has(idOf(file.url)) }); } }
   return out.sort((a, b) => a.product.localeCompare(b.product) || a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
 }
 /** the file's bytes through Cloudinary's signed download (works for raw and for old "image"-type PDFs) — only files of this account under silitex/desk/ */
-async function bytesOf(u: string): Promise<Uint8Array | null> {
+export async function bytesOf(u: string): Promise<Uint8Array | null> {
   const c = cfg(); if (!c) return null;
   const m = /^https:\/\/res\.cloudinary\.com\/([a-z0-9_-]+)\/(image|raw|video)\/upload\/(?:v\d+\/)?(silitex\/desk\/[A-Za-z0-9_\/-]+?)(?:\.([a-z0-9]{2,5}))?$/i.exec(u);
   if (!m || m[1] !== c.cloud) return null;
@@ -62,4 +63,25 @@ export async function techFor(q: string, n = 3): Promise<string> {
   const qw = words(q); if (!qw.length || !memo.rows.length) return "";
   const scored = memo.rows.map((r) => { const hay = (r.title + " " + r.text).toLowerCase(); let s = 0; for (const w of qw) if (hay.includes(w)) s += r.product && r.product.toLowerCase().includes(w) ? 4 : 1; return { r, s }; }).filter((x) => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, n);
   return scored.map((x) => "[" + x.r.title + "]\n" + x.r.text.slice(0, 900)).join("\n\n");
+}
+/** 🌐 publish / take off one sheet. Only a file that was read into the knowledge base as TDS / SDS (so: no price in it) can go public. */
+export async function setPublic(url: string, on: boolean): Promise<{ ok: boolean; error?: string }> {
+  const sb = serviceClient(); if (!sb) return { ok: false, error: "no db" };
+  const id = idOf(url);
+  if (!on) { const r = await sb.from("site_docs").delete().eq("id", id); return r.error ? { ok: false, error: r.error.message } : { ok: true }; }
+  const d = (await listDocs()).find((x) => x.url === url); if (!d) return { ok: false, error: "file not found" };
+  if (!canPublish(d)) return { ok: false, error: d.kb ? "הקובץ פנימי (יש בו מחיר או שאינו TDS / SDS)" : "קודם קוראים את הקובץ למאגר" };
+  const r = await sb.from("site_docs").upsert({ id, url: d.url, name: d.name.slice(0, 200), kind: d.kind === "SDS" ? "SDS" : "TDS", product: d.product.slice(0, 80), published_at: new Date().toISOString() });
+  return r.error ? { ok: false, error: r.error.message } : { ok: true };
+}
+/** what visitors may download (no file addresses leave the server — the page links to /<lang>/documents/file/<id>) */
+export async function publicDocs(): Promise<PublicDoc[]> {
+  const sb = serviceClient(); if (!sb) return [];
+  const r = await sb.from("site_docs").select("id, name, kind, product, published_at").order("product").limit(1000);
+  return ((r.data || []) as PublicDoc[]).sort((a, b) => a.product.localeCompare(b.product) || b.kind.localeCompare(a.kind) || a.name.localeCompare(b.name));
+}
+export async function publicFile(id: string): Promise<{ name: string; data: Uint8Array } | null> {
+  const sb = serviceClient(); if (!sb || !/^doc-[a-f0-9]{16}$/.test(id)) return null;
+  const r = await sb.from("site_docs").select("url, name").eq("id", id).maybeSingle(); const row = r.data as { url: string; name: string } | null; if (!row) return null;
+  const data = await bytesOf(row.url); return data ? { name: row.name, data } : null;
 }

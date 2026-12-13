@@ -1,10 +1,10 @@
 "use client";
-// page.tsx (src/app/techdocs/page.tsx) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS: every TDS / SDS / CoA Silitex attached to a Desk answer, in one list — open one, ⬇ download all as a ZIP, 📚 read the texts into the knowledge base (the CRM's AI and, for TDS / SDS without prices, the website's AI answer from them).
+// page.tsx (src/app/techdocs/page.tsx) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 publish a read TDS / SDS for download on www.sapirim.com (per sheet, or all that are ready) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS: every TDS / SDS / CoA Silitex attached to a Desk answer, in one list — open one, ⬇ download all as a ZIP, 📚 read the texts into the knowledge base (the CRM's AI and, for TDS / SDS without prices, the website's AI answer from them).
 import { useEffect, useRef, useState } from "react";
 import { Card, H1, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import { useLang } from "@/i18n";
 import { fileHref, stamp } from "@/lib/desk-types";
-import { KIND_HE, zipName, type DocKind, type TechDoc } from "@/lib/desk-docs-types";
+import { KIND_HE, zipName, canPublish, type DocKind, type TechDoc } from "@/lib/desk-docs-types";
 import { zipStore } from "@/lib/zip-store";
 type F = "all" | DocKind;
 const FILTERS: F[] = ["all", "TDS", "SDS", "CoA", "other"];
@@ -33,6 +33,14 @@ export default function TechDocsPage() {
       setNotes((n) => ({ ...n, [d.url]: String(j.error || "error") })); return false;
     } catch { setNotes((n) => ({ ...n, [d.url]: "network" })); return false; }
   };
+  const site = async (d: TechDoc, on: boolean): Promise<boolean> => {
+    try { const r = await fetch("/api/desk/docs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: d.url, site: on }) }); const j = await r.json();
+      if (j.ok) { setDocs((x) => (x || []).map((y) => (y.url === d.url ? { ...y, site: on } : y))); setNotes((n) => ({ ...n, [d.url]: "" })); return true; }
+      setNotes((n) => ({ ...n, [d.url]: String(j.error || "error") })); return false;
+    } catch { setNotes((n) => ({ ...n, [d.url]: "network" })); return false; }
+  };
+  const ready = list.filter((d) => canPublish(d) && !d.site);
+  const siteAll = async () => { for (const d of ready) await site(d, true); };
   const readAll = async () => {
     stop.current = false; let failed = 0; const ids = todo.slice(); setRun({ what: "kb", done: 0, total: ids.length, failed: 0 });
     for (let i = 0; i < ids.length && !stop.current; i++) { if (!(await readOne(ids[i]))) failed++; setRun({ what: "kb", done: i + 1, total: ids.length, failed }); }
@@ -49,9 +57,11 @@ export default function TechDocsPage() {
         <input className={inputCls + " !w-64"} placeholder={tr("חיפוש: מוצר, קובץ, #SPR")} value={find} onChange={(e) => setFind(e.target.value)} aria-label={tr("חיפוש")} />
         {!busy && <button type="button" className={btnPrimary} disabled={!list.length} onClick={zip}>⬇ {tr("הורד הכל כ-ZIP")} (<span dir="ltr">{list.length}</span>)</button>}
         {!busy && todo.length > 0 && <button type="button" className={btnGhost} onClick={readAll}>📚 {tr("קרא למאגר הידע")} (<span dir="ltr">{todo.length}</span>)</button>}
+        {!busy && ready.length > 0 && <button type="button" className={btnGhost} onClick={siteAll}>🌐 {tr("פרסם באתר את כל המוכנים")} (<span dir="ltr">{ready.length}</span>)</button>}
         {busy && <button type="button" className={btnGhost} onClick={() => { stop.current = true; }}>⏹ {tr("עצור")}</button>}
         {run && <span className="text-sm" dir="ltr">{busy ? "⏳" : "✓"} {run.what === "zip" ? "ZIP" : "KB"} {run.done} / {run.total}{run.failed > 0 ? " · ⚠ " + run.failed : ""}</span>}
       </Card>
+      <p className="text-xs text-slate-500">🌐 {tr("להורדה באתר: רק דף TDS / SDS שנקרא למאגר ואין בו מחיר, ורק אחרי הלחיצה שלך. הדף באתר: www.sapirim.com/he/documents")}</p>
       <p className="text-xs text-slate-500">{tr("במאגר — CRM + אתר: דפי TDS / SDS ללא מחיר; ה-AI של האתר עונה מהם. קובץ שיש בו מחיר נשאר פנימי. קובץ חדש בתשובה נקרא למאגר אוטומטית.")}</p>
       {err && <Card className="text-sm text-red-700">⚠ {err}</Card>}
       {!docs && !err && <Card className="text-sm text-slate-500">⏳</Card>}
@@ -65,6 +75,7 @@ export default function TechDocsPage() {
           <span className="text-xs text-slate-500" dir="ltr">{d.by} · {stamp(d.at)}</span>
           <span className="ms-auto flex items-center gap-2">
             {d.kb ? <span className="text-xs text-emerald-700">{kbLabel(d)}</span> : <button type="button" className={btnGhost} disabled={busy} onClick={() => readOne(d)}>📚 {tr("קרא למאגר")}</button>}
+            {d.site ? <><Badge tone="green">🌐 {tr("באתר")}</Badge><button type="button" className={btnGhost} onClick={() => site(d, false)}>⏸ {tr("הורד מהאתר")}</button></> : canPublish(d) ? <button type="button" className={btnGhost} onClick={() => site(d, true)}>🌐 {tr("פרסם באתר")}</button> : null}
             {notes[d.url] && <span className="text-xs text-red-700">⚠ {notes[d.url]}</span>}
           </span>
         </Card>))}
