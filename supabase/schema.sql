@@ -91,3 +91,7 @@ alter table site_articles enable row level security;
 -- 13.12.2026 v1.67.0 TDS / SDS sheets published for download on the website (id = knowledge-base document id)
 create table if not exists site_docs (id text primary key, url text not null, name text not null, kind text not null, product text not null default '', published_at timestamptz not null default now());
 alter table site_docs enable row level security;
+
+-- 13.12.2026 v1.69.0 sheets uploaded on the documents checklist (/desk/docs), one row per product + kind
+create table if not exists desk_doc_uploads (id text primary key, product text not null, kind text not null, name text not null, url text not null, by text not null default 'Silitex', at timestamptz not null default now());
+alter table desk_doc_uploads enable row level security;

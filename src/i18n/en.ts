@@ -3065,4 +3065,6 @@ export const EN: Record<string, string> = {
   "פרסם באתר": "Publish on the site",
   "להורדה באתר: רק דף TDS / SDS שנקרא למאגר ואין בו מחיר, ורק אחרי הלחיצה שלך. הדף באתר: www.sapirim.com/he/documents": "Download on the site: only a TDS / SDS sheet that was read into the knowledge base and holds no price, and only after your click. The page: www.sapirim.com/en/documents",
   "קרא מחדש": "Read again",
+  // v1.69.0 documents checklist (13.12.2026)
+  "רשימת מעקב: כל מוצרי האתר × TDS / SDS": "Checklist: all website products × TDS / SDS",
 };

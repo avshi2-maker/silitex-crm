@@ -3346,4 +3346,14 @@ export const RU: Record<string, string> = {
   "פרסם באתר": "Опубликовать на сайте",
   "להורדה באתר: רק דף TDS / SDS שנקרא למאגר ואין בו מחיר, ורק אחרי הלחיצה שלך. הדף באתר: www.sapirim.com/he/documents": "Скачивание на сайте: только лист TDS / SDS, прочитанный в базу знаний и без цены, и только после вашего нажатия. Страница: www.sapirim.com/ru/documents",
   "קרא מחדש": "Прочитать снова",
+  // v1.69.0 documents checklist (13.12.2026)
+  "רשימת מעקב: כל מוצרי האתר × TDS / SDS": "Чек-лист: все продукты сайта × TDS / SDS",
+  "Back to the Desk": "Назад в Desk",
+  "TDS and SDS for the products on www.sapirim.com": "TDS и SDS для продуктов на www.sapirim.com",
+  "Every product shown on the website is listed here. A green mark means we already have the sheet. Where a sheet is missing, press the button and choose the PDF — that is all. You can do a few at a time; the list remembers.": "Здесь перечислены все продукты сайта. Зелёная отметка — лист уже у нас. Где листа нет, нажмите кнопку и выберите PDF — это всё. Можно по несколько за раз; список запоминает.",
+  "still missing": "ещё не хватает",
+  "Download the list (Excel / CSV)": "Скачать список (Excel / CSV)",
+  "Search: product or code": "Поиск: продукт или код",
+  "Show only products with a missing sheet": "Показывать только продукты без листа",
+  "Nothing is missing here. Thank you!": "Всё на месте. Спасибо!",
 };

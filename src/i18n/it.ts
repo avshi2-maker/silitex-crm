@@ -3336,4 +3336,14 @@ export const IT: Record<string, string> = {
   "פרסם באתר": "Pubblica sul sito",
   "להורדה באתר: רק דף TDS / SDS שנקרא למאגר ואין בו מחיר, ורק אחרי הלחיצה שלך. הדף באתר: www.sapirim.com/he/documents": "Download sul sito: solo una scheda TDS / SDS letta nella knowledge base e senza prezzo, e solo dopo il tuo clic. La pagina: www.sapirim.com/it/documents",
   "קרא מחדש": "Leggi di nuovo",
+  // v1.69.0 documents checklist (13.12.2026)
+  "רשימת מעקב: כל מוצרי האתר × TDS / SDS": "Lista di controllo: tutti i prodotti del sito × TDS / SDS",
+  "Back to the Desk": "Torna al Desk",
+  "TDS and SDS for the products on www.sapirim.com": "TDS e SDS per i prodotti su www.sapirim.com",
+  "Every product shown on the website is listed here. A green mark means we already have the sheet. Where a sheet is missing, press the button and choose the PDF — that is all. You can do a few at a time; the list remembers.": "Qui sono elencati tutti i prodotti mostrati sul sito. Il segno verde indica che abbiamo già la scheda. Dove manca, premete il pulsante e scegliete il PDF — tutto qui. Potete farne alcune alla volta; la lista ricorda.",
+  "still missing": "ancora mancanti",
+  "Download the list (Excel / CSV)": "Scarica la lista (Excel / CSV)",
+  "Search: product or code": "Cerca: prodotto o codice",
+  "Show only products with a missing sheet": "Mostra solo i prodotti con una scheda mancante",
+  "Nothing is missing here. Thank you!": "Non manca nulla. Grazie!",
 };
