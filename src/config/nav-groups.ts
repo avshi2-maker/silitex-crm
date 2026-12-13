@@ -1,4 +1,4 @@
-// nav-groups.ts (src/config/nav-groups.ts) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 + tab 📎 מסמכים טכניים (/techdocs) on the Ask Silitex line · updated 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 + 📤 /publish Publish to website (group C) · 12.12.2026 06:30 (Asia/Jerusalem) — v1.57.0 + ✅ /approve Approve queue (first tab of the "who first" line) · 12.12.2026 06:00 — v1.56.0 SMART MENU: Today + 6 lettered groups (A–F), 22 lines instead of 51.
+// nav-groups.ts (src/config/nav-groups.ts) · updated 13.12.2026 15:55 (Asia/Jerusalem) — v1.68.1 📎 מסמכים טכניים is its own menu line under D · Knowledge (was a tab inside Ask Silitex — hard to find) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 + tab 📎 מסמכים טכניים (/techdocs) on the Ask Silitex line · updated 12.12.2026 07:00 (Asia/Jerusalem) — v1.58.0 + 📤 /publish Publish to website (group C) · 12.12.2026 06:30 (Asia/Jerusalem) — v1.57.0 + ✅ /approve Approve queue (first tab of the "who first" line) · 12.12.2026 06:00 — v1.56.0 SMART MENU: Today + 6 lettered groups (A–F), 22 lines instead of 51.
 // One menu line = one job. Pages that do the same job sit together as TABS on top of the page (components/PageTabs.tsx) — no screen was changed or deleted.
 // Finished / pitch-period pages moved to 🗄 Archive (/archive), each still opens with one click. Partner (Silitex staff) menu unchanged: PARTNER_ITEMS.
 // To move a page: change its line here. A page listed nowhere is still reachable by its address.
@@ -45,7 +45,8 @@ export const NAV_GROUPS: NavGroup[] = [
     { href: "/partners", he: "פעילות שותפים", icon: "🤝" },
   ] },
   { id: "d", letter: "D", he: "ידע", open: true, lines: [
-    { href: "/ask", he: "שאל את Silitex", icon: "🔎", tabs: [{ href: "/ask", he: "שאל את Silitex" }, { href: "/kb", he: "מאגר ידע (RAG)" }, { href: "/faq", he: "50 שאלות ותשובות" }, { href: "/desk/knowledge", he: "ידע מהאתר של Silitex" }, { href: "/techdocs", he: "מסמכים טכניים (TDS / SDS)" }] },
+    { href: "/ask", he: "שאל את Silitex", icon: "🔎", tabs: [{ href: "/ask", he: "שאל את Silitex" }, { href: "/kb", he: "מאגר ידע (RAG)" }, { href: "/faq", he: "50 שאלות ותשובות" }, { href: "/desk/knowledge", he: "ידע מהאתר של Silitex" }] },
+    { href: "/techdocs", he: "מסמכים טכניים (TDS / SDS)", icon: "📎" },
     { href: "/products", he: "קטלוג מוצרים", icon: "🧪" },
     { href: "/offsets", he: "מקבילות", icon: "🌍", tabs: [{ href: "/offsets", he: "מקבילות עולמיות" }, { href: "/sniper", he: "Offset Sniper" }, { href: "/competitors", he: "מתחרים וערוצי הפצה" }] },
     { href: "/formulations", he: "נוסחאות ומקרי בוחן", icon: "🧴" },
