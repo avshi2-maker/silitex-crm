@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/pricelist/page.tsx) · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 💶 /pricelist?desk=<question>&ref=SPR-… opens the quote reader pre-filled with that Desk answer · created 13.11.2026 13:35 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: every catalogue name (239) + quoted extras · INCI · CAS · packs × €/kg · RDA · TDS / MSDS · PO ref · price age · landed cost · 📥 AI quote reader · Excel + export bar
+// page.tsx (src/app/pricelist/page.tsx) · updated 13.12.2026 16:20 (Asia/Jerusalem) — v1.68.2 💶 /pricelist?doc=<document id>&ref=SPR-… opens the quote reader with the text of a Desk file that holds prices · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 💶 /pricelist?desk=<question>&ref=SPR-… opens the quote reader pre-filled with that Desk answer · created 13.11.2026 13:35 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: every catalogue name (239) + quoted extras · INCI · CAS · packs × €/kg · RDA · TDS / MSDS · PO ref · price age · landed cost · 📥 AI quote reader · Excel + export bar
 import { useEffect, useMemo, useState } from "react";
 import { Card, H1, Badge, Stat, inputCls, btnGhost } from "@/components/ui";
 import ExportBar from "@/components/ExportBar";
@@ -19,7 +19,9 @@ export default function PriceListPage() {
   const load = async () => { setLoading(true); try { const j = await (await fetch("/api/pricelist")).json(); setDb(j.rows || []); setMissing(!!j.missing); } catch {} setLoading(false); };
   useEffect(() => { load(); }, []);
   const [quote, setQuote] = useState<QuoteInit | null>(null);
-  useEffect(() => { try { const sp = new URLSearchParams(window.location.search); const id = sp.get("desk"); if (!id) return; const ref = (sp.get("ref") || "").toUpperCase();
+  useEffect(() => { try { const sp = new URLSearchParams(window.location.search); const ref = (sp.get("ref") || "").toUpperCase(); const doc = sp.get("doc");
+    if (doc) { fetch("/api/desk/docs?chunks=1", { cache: "no-store" }).then((r) => r.json()).then((j) => { const parts = ((j.chunks || []) as { id: string; doc_id: string; title: string; text: string }[]).filter((c) => c.doc_id === doc).sort((x, y) => x.id.localeCompare(y.id, undefined, { numeric: true })); if (!parts.length) return; setQuote({ text: parts.map((c) => c.text).join("\n").slice(0, 20000), at: new Date().toISOString().slice(0, 10), src: parts[0].title.slice(0, 80) + (ref ? " · #" + ref : ""), ref }); setPaste(true); }).catch(() => {}); return; }
+    const id = sp.get("desk"); if (!id) return;
     fetch("/api/site-answers", { cache: "no-store" }).then((r) => r.json()).then((j) => { const row = ((j.rows || []) as { id: string; q: string; answer: string; by: string; answered_at: string | null }[]).find((x) => x.id === id); if (!row) return;
       setQuote({ text: "QUESTION:\n" + row.q + "\n\nANSWER:\n" + row.answer, at: (row.answered_at || "").slice(0, 10), src: row.by + " · Desk" + (ref ? " · #" + ref : ""), ref }); setPaste(true); }).catch(() => {}); } catch {} }, []);
   const all = useMemo(() => mergeList(db), [db]);

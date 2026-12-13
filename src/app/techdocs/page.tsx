@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/techdocs/page.tsx) · updated 13.12.2026 15:30 (Asia/Jerusalem) — v1.68.0 ZIP: every file is fetched through /api/desk/file (6 files stored as 'raw' were missing from the ZIP) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 publish a read TDS / SDS for download on www.sapirim.com (per sheet, or all that are ready) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS: every TDS / SDS / CoA Silitex attached to a Desk answer, in one list — open one, ⬇ download all as a ZIP, 📚 read the texts into the knowledge base (the CRM's AI and, for TDS / SDS without prices, the website's AI answer from them).
+// page.tsx (src/app/techdocs/page.tsx) · updated 13.12.2026 16:20 (Asia/Jerusalem) — v1.68.2 🔄 read a sheet again (re-checks its kind and price) · 💶 a file that holds a real price opens the price-list quote reader with its text · updated 13.12.2026 15:30 (Asia/Jerusalem) — v1.68.0 ZIP: every file is fetched through /api/desk/file (6 files stored as 'raw' were missing from the ZIP) · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 publish a read TDS / SDS for download on www.sapirim.com (per sheet, or all that are ready) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS: every TDS / SDS / CoA Silitex attached to a Desk answer, in one list — open one, ⬇ download all as a ZIP, 📚 read the texts into the knowledge base (the CRM's AI and, for TDS / SDS without prices, the website's AI answer from them).
 import { useEffect, useRef, useState } from "react";
 import { Card, H1, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import { useLang } from "@/i18n";
@@ -29,7 +29,7 @@ export default function TechDocsPage() {
   };
   const readOne = async (d: TechDoc): Promise<boolean> => {
     try { const r = await fetch("/api/desk/docs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: d.url }) }); const j = await r.json();
-      if (j.ok) { setDocs((x) => (x || []).map((y) => (y.url === d.url ? { ...y, kb: { chars: Number(j.chars) || 0, type: String(j.type || "") } } : y))); setNotes((n) => ({ ...n, [d.url]: "" })); return true; }
+      if (j.ok) { setDocs((x) => (x || []).map((y) => (y.url === d.url ? { ...y, kind: j.type === "TDS" ? "TDS" : j.type === "MSDS" ? "SDS" : y.kind, kb: { chars: Number(j.chars) || 0, type: String(j.type || "") } } : y))); setNotes((n) => ({ ...n, [d.url]: "" })); return true; }
       setNotes((n) => ({ ...n, [d.url]: String(j.error || "error") })); return false;
     } catch { setNotes((n) => ({ ...n, [d.url]: "network" })); return false; }
   };
@@ -74,6 +74,8 @@ export default function TechDocsPage() {
           {d.project && <a href={"/projects/" + d.project} className="px-2 py-0.5 rounded-full border bg-white underline" dir="ltr">#{d.project}</a>}
           <span className="text-xs text-slate-500" dir="ltr">{d.by} · {stamp(d.at)}</span>
           <span className="ms-auto flex items-center gap-2">
+            {d.kb?.type === "SALES" && <a className={btnGhost} href={"/pricelist?doc=" + encodeURIComponent(d.id) + (d.project ? "&ref=" + encodeURIComponent(d.project) : "")}>💶 {tr("הוסף למחירון")}</a>}
+            {d.kb && <button type="button" className={btnGhost} disabled={busy} title={tr("קרא מחדש")} aria-label={tr("קרא מחדש")} onClick={() => readOne(d)}>🔄</button>}
             {d.kb ? <span className="text-xs text-emerald-700">{kbLabel(d)}</span> : <button type="button" className={btnGhost} disabled={busy} onClick={() => readOne(d)}>📚 {tr("קרא למאגר")}</button>}
             {d.site ? <><Badge tone="green">🌐 {tr("באתר")}</Badge><button type="button" className={btnGhost} onClick={() => site(d, false)}>⏸ {tr("הורד מהאתר")}</button></> : canPublish(d) ? <button type="button" className={btnGhost} onClick={() => site(d, true)}>🌐 {tr("פרסם באתר")}</button> : null}
             {notes[d.url] && <span className="text-xs text-red-700">⚠ {notes[d.url]}</span>}

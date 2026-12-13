@@ -3335,4 +3335,5 @@ export const IT: Record<string, string> = {
   "פרסם באתר את כל המוכנים": "Pubblica sul sito tutte le schede pronte",
   "פרסם באתר": "Pubblica sul sito",
   "להורדה באתר: רק דף TDS / SDS שנקרא למאגר ואין בו מחיר, ורק אחרי הלחיצה שלך. הדף באתר: www.sapirim.com/he/documents": "Download sul sito: solo una scheda TDS / SDS letta nella knowledge base e senza prezzo, e solo dopo il tuo clic. La pagina: www.sapirim.com/it/documents",
+  "קרא מחדש": "Leggi di nuovo",
 };
