@@ -1,4 +1,4 @@
-// page.tsx (src/app/(portal)/[lang]/articles/[slug]/page.tsx) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 an article written from a Silitex answer (site_articles) in he / en / it / ru: clip on top, body, links to the FAQ + products, contact buttons; hreflang for the 4 languages; Article + VideoObject JSON-LD. Hub articles (Hebrew) keep working as before · created 18.11.2026 14:45 (Asia/Jerusalem) — v1.20.0 📰 one Hub article on the PUBLIC PORTAL: H1 + body + Article (+ FAQPage) JSON-LD
+// page.tsx (src/app/(portal)/[lang]/articles/[slug]/page.tsx) · updated 13.12.2026 08:25 (Asia/Jerusalem) — v1.63.2 FIX 404: every article address (also the Hub articles, since v1.20.0) answered 404 — the empty generateStaticParams together with the language layout's dynamicParams = false blocked all addresses. Removed: the page is now rendered per request (proved in a separate test app) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 📰 an article written from a Silitex answer (site_articles) in he / en / it / ru: clip on top, body, links to the FAQ + products, contact buttons; hreflang for the 4 languages; Article + VideoObject JSON-LD. Hub articles (Hebrew) keep working as before · created 18.11.2026 14:45 (Asia/Jerusalem) — v1.20.0 📰 one Hub article on the PUBLIC PORTAL: H1 + body + Article (+ FAQPage) JSON-LD
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +17,6 @@ import { clipPoster } from "@/lib/site-answers-types";
 type P = { params: Promise<{ lang: PLang; slug: string }> };
 export const revalidate = 300;
 export const dynamicParams = true;
-export async function generateStaticParams() { return []; }
 const ALL: Record<PLang, string> = { he: "כל המאמרים", en: "All articles", it: "Tutti gli articoli", ru: "Все статьи" };
 const ARTS: Record<PLang, string> = { he: "מאמרים", en: "Articles", it: "Articoli", ru: "Статьи" };
 const SRC: Record<PLang, string> = { he: "מבוסס על תשובת הצוות הטכני של Silitex S.r.l. (איטליה)", en: "Based on an answer of the Silitex S.r.l. technical team (Italy)", it: "Basato su una risposta del team tecnico di Silitex S.r.l. (Italia)", ru: "На основе ответа технической команды Silitex S.r.l. (Италия)" };
