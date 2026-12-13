@@ -1,0 +1,73 @@
+"use client";
+// page.tsx (src/app/techdocs/page.tsx) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 TECHNICAL DOCUMENTS: every TDS / SDS / CoA Silitex attached to a Desk answer, in one list — open one, ⬇ download all as a ZIP, 📚 read the texts into the knowledge base (the CRM's AI and, for TDS / SDS without prices, the website's AI answer from them).
+import { useEffect, useRef, useState } from "react";
+import { Card, H1, Badge, inputCls, btnPrimary, btnGhost } from "@/components/ui";
+import { useLang } from "@/i18n";
+import { fileHref, stamp } from "@/lib/desk-types";
+import { KIND_HE, zipName, type DocKind, type TechDoc } from "@/lib/desk-docs-types";
+import { zipStore } from "@/lib/zip-store";
+type F = "all" | DocKind;
+const FILTERS: F[] = ["all", "TDS", "SDS", "CoA", "other"];
+const ddmmyyyy = () => { const d = new Date(); return String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0") + d.getFullYear(); };
+export default function TechDocsPage() {
+  const { t: tr } = useLang();
+  const [docs, setDocs] = useState<TechDoc[] | null>(null); const [err, setErr] = useState(""); const [f, setF] = useState<F>("all"); const [find, setFind] = useState("");
+  const [run, setRun] = useState<{ what: "zip" | "kb"; done: number; total: number; failed: number } | null>(null); const [notes, setNotes] = useState<Record<string, string>>({}); const stop = useRef(false);
+  const load = () => fetch("/api/desk/docs", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (j.error) setErr(String(j.error)); else setDocs((j.docs as TechDoc[]) || []); }).catch(() => setErr("network"));
+  useEffect(() => { load(); }, []);
+  const s = find.trim().toLowerCase();
+  const list = (docs || []).filter((d) => (f === "all" || d.kind === f) && (!s || (d.name + " " + d.product + " " + d.project + " " + d.q).toLowerCase().includes(s)));
+  const todo = list.filter((d) => !d.kb); const busy = !!run && run.done < run.total;
+  const zip = async () => {
+    stop.current = false; let failed = 0; const files: { name: string; data: Uint8Array }[] = []; setRun({ what: "zip", done: 0, total: list.length, failed: 0 });
+    for (let i = 0; i < list.length && !stop.current; i++) {
+      try { const r = await fetch(fileHref(list[i].url)); if (!r.ok) throw new Error(String(r.status)); files.push({ name: zipName(list[i]), data: new Uint8Array(await r.arrayBuffer()) }); } catch { failed++; }
+      setRun({ what: "zip", done: i + 1, total: list.length, failed });
+    }
+    if (files.length) { const a = document.createElement("a"); a.href = URL.createObjectURL(zipStore(files)); a.download = "silitex_documents_" + ddmmyyyy() + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+    setRun((x) => (x ? { ...x, total: x.done } : x));
+  };
+  const readOne = async (d: TechDoc): Promise<boolean> => {
+    try { const r = await fetch("/api/desk/docs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: d.url }) }); const j = await r.json();
+      if (j.ok) { setDocs((x) => (x || []).map((y) => (y.url === d.url ? { ...y, kb: { chars: Number(j.chars) || 0, type: String(j.type || "") } } : y))); setNotes((n) => ({ ...n, [d.url]: "" })); return true; }
+      setNotes((n) => ({ ...n, [d.url]: String(j.error || "error") })); return false;
+    } catch { setNotes((n) => ({ ...n, [d.url]: "network" })); return false; }
+  };
+  const readAll = async () => {
+    stop.current = false; let failed = 0; const ids = todo.slice(); setRun({ what: "kb", done: 0, total: ids.length, failed: 0 });
+    for (let i = 0; i < ids.length && !stop.current; i++) { if (!(await readOne(ids[i]))) failed++; setRun({ what: "kb", done: i + 1, total: ids.length, failed }); }
+    setRun((x) => (x ? { ...x, total: x.done } : x));
+  };
+  const count = (k: F) => (docs || []).filter((d) => k === "all" || d.kind === k).length;
+  const tabCls = (on: boolean) => "min-h-[44px] px-4 rounded-xl border-2 text-sm font-bold " + (on ? "bg-ink-900 text-white border-ink-900" : "bg-white text-ink-900 border-slate-300 hover:border-ink-900");
+  const kbLabel = (d: TechDoc) => (d.kb ? (d.kb.type === "SALES" ? "🔒 " + tr("במאגר — פנימי בלבד (יש מחיר)") : d.kb.type === "TDS" || d.kb.type === "MSDS" ? "✓ " + tr("במאגר — CRM + אתר") : "✓ " + tr("במאגר — CRM")) : "");
+  return (
+    <div className="space-y-4">
+      <H1 sub={tr("כל ה-TDS, ה-SDS וה-CoA ש-Silitex צירפה לתשובות בדסק. פתיחה, הורדה של הכול כ-ZIP, וקריאת הטקסט למאגר הידע.")}>📎 {tr("מסמכים טכניים")}</H1>
+      <div className="flex flex-wrap gap-2">{FILTERS.map((k) => (<button key={k} type="button" className={tabCls(f === k)} aria-pressed={f === k} onClick={() => setF(k)}>{k === "all" ? tr("הכל") : tr(KIND_HE[k])} · <span dir="ltr">{count(k)}</span></button>))}</div>
+      <Card className="flex flex-wrap items-center gap-3">
+        <input className={inputCls + " !w-64"} placeholder={tr("חיפוש: מוצר, קובץ, #SPR")} value={find} onChange={(e) => setFind(e.target.value)} aria-label={tr("חיפוש")} />
+        {!busy && <button type="button" className={btnPrimary} disabled={!list.length} onClick={zip}>⬇ {tr("הורד הכל כ-ZIP")} (<span dir="ltr">{list.length}</span>)</button>}
+        {!busy && todo.length > 0 && <button type="button" className={btnGhost} onClick={readAll}>📚 {tr("קרא למאגר הידע")} (<span dir="ltr">{todo.length}</span>)</button>}
+        {busy && <button type="button" className={btnGhost} onClick={() => { stop.current = true; }}>⏹ {tr("עצור")}</button>}
+        {run && <span className="text-sm" dir="ltr">{busy ? "⏳" : "✓"} {run.what === "zip" ? "ZIP" : "KB"} {run.done} / {run.total}{run.failed > 0 ? " · ⚠ " + run.failed : ""}</span>}
+      </Card>
+      <p className="text-xs text-slate-500">{tr("במאגר — CRM + אתר: דפי TDS / SDS ללא מחיר; ה-AI של האתר עונה מהם. קובץ שיש בו מחיר נשאר פנימי. קובץ חדש בתשובה נקרא למאגר אוטומטית.")}</p>
+      {err && <Card className="text-sm text-red-700">⚠ {err}</Card>}
+      {!docs && !err && <Card className="text-sm text-slate-500">⏳</Card>}
+      {docs && !list.length && <Card className="text-sm text-slate-500">{tr("אין מסמכים — הם מופיעים כאן כש-Silitex מצרפת קובץ לתשובה.")}</Card>}
+      {list.map((d) => (
+        <Card key={d.url} className="flex flex-wrap items-center gap-2 text-sm">
+          <Badge tone={d.kind === "TDS" ? "blue" : d.kind === "SDS" ? "amber" : "slate"}>{d.kind === "other" ? tr("אחר") : d.kind}</Badge>
+          <a href={fileHref(d.url)} target="_blank" rel="noopener" className="font-semibold underline text-brand-700" dir="ltr">📎 {d.name}</a>
+          {d.product && <span className="px-2 py-0.5 rounded-full border bg-white" dir="ltr">{d.product}</span>}
+          {d.project && <a href={"/projects/" + d.project} className="px-2 py-0.5 rounded-full border bg-white underline" dir="ltr">#{d.project}</a>}
+          <span className="text-xs text-slate-500" dir="ltr">{d.by} · {stamp(d.at)}</span>
+          <span className="ms-auto flex items-center gap-2">
+            {d.kb ? <span className="text-xs text-emerald-700">{kbLabel(d)}</span> : <button type="button" className={btnGhost} disabled={busy} onClick={() => readOne(d)}>📚 {tr("קרא למאגר")}</button>}
+            {notes[d.url] && <span className="text-xs text-red-700">⚠ {notes[d.url]}</span>}
+          </span>
+        </Card>))}
+    </div>
+  );
+}

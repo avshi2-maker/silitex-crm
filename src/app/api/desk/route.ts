@@ -1,6 +1,7 @@
-// route.ts (src/app/api/desk/route.ts) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 owner actions "followup" {id, q, he} · "done" {id} (issue closed, time-stamped) · "resend" {id}; a partner's GET stamps her waiting questions as read · updated 11.12.2026 12:55 (Asia/Jerusalem) — v1.55.1 #SPR shown on questions linked only to a customer · updated 09.12.2026 05:40 (Asia/Jerusalem) — v1.49.0 owner actions "edit" {id, q, who, cat} · "close" {ids} (remove from the waiting list, restorable) · "reopen" {ids} · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 SILITEX DESK. Partner (x-partner header from the middleware) or owner (PIN gate).
+// route.ts (src/app/api/desk/route.ts) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 an answer with files: their text is read into the knowledge base right after the reply (after()) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 owner actions "followup" {id, q, he} · "done" {id} (issue closed, time-stamped) · "resend" {id}; a partner's GET stamps her waiting questions as read · updated 11.12.2026 12:55 (Asia/Jerusalem) — v1.55.1 #SPR shown on questions linked only to a customer · updated 09.12.2026 05:40 (Asia/Jerusalem) — v1.49.0 owner actions "edit" {id, q, who, cat} · "close" {ids} (remove from the waiting list, restorable) · "reopen" {ids} · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 SILITEX DESK. Partner (x-partner header from the middleware) or owner (PIN gate).
 // GET → the questions (partner: no private notes). POST {action}: "answer" {id, answer, files, none, by?} · "forward" {id} (e-mail to Eleonora) · "create" (owner only) {q, he, product, project, lead, prio, cat}.
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { indexNew } from "@/lib/desk-docs";
 import { deskAll, toDesk, answerQ, forwardQ, createQ, editQ, setClosed, projectsByLead, followUp, closeDone, resendQ, markSeen } from "@/lib/desk";
 import { logPartner } from "@/lib/partner-usage";
 import type { FqFile } from "@/lib/fq-types";
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
     const files = (Array.isArray(b.files) ? b.files : []).filter((x: FqFile) => x && typeof x.url === "string" && /^https:\/\/res\.cloudinary\.com\//.test(x.url)).map((x: FqFile) => ({ name: String(x.name || "file").slice(0, 120), url: x.url })).slice(0, 6);
     const r = await answerQ(String(b.id || ""), by, String(b.answer || ""), files, !!b.none);
     if ("error" in r) return NextResponse.json(r, { status: 400 });
+    if (files.length) { const qid = r.q.id; after(async () => { await indexNew(qid); }); }
     if (partner) logPartner({ partner, path: "/desk", kind: "view", question: "[desk answer] " + r.q.q.slice(0, 200) });
     return NextResponse.json({ ok: true, item: toDesk(r.q, !partner), kb: r.kb });
   }

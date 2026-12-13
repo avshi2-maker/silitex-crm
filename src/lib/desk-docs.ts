@@ -1,0 +1,65 @@
+// desk-docs.ts (src/lib/desk-docs.ts) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 server only · TECHNICAL DOCUMENTS from the Silitex Desk.
+// listDocs(): every file attached to a Desk answer (TDS / SDS / CoA …) · indexDoc(): reads a PDF's text into the knowledge base (kb_docs / kb_chunks, id "doc-…") so the CRM's AI answers from it · techFor(): the few passages of PUBLIC technical sheets (TDS / SDS only, never a file that holds a price) that fit a visitor's question — for the website's AI helper.
+import { createHash } from "crypto";
+import { extractText, getDocumentProxy } from "unpdf";
+import { serviceClient, saveKbServer } from "./server-data";
+import { cfg, sign } from "./cloudinary";
+import { deskAll, toDesk, projectsByLead } from "./desk";
+import { kindOf, type TechDoc } from "./desk-docs-types";
+import type { KbDoc } from "./types";
+const idOf = (url: string) => "doc-" + createHash("sha1").update(url).digest("hex").slice(0, 16);
+const productOf = (q: string, ref: string) => ref || (q.match(/—\s*([A-Z0-9][A-Za-z0-9 .\-/]{2,40}?)\s*(?:\(|:)/)?.[1] || "").trim();
+const PRICE = /[€$₪]|\b(eur|euro|usd)\b|\bprice ?list\b|listino/i;
+export async function listDocs(): Promise<TechDoc[]> {
+  const sb = serviceClient(); const [all, byLead] = await Promise.all([deskAll(), projectsByLead()]);
+  const kb = new Map<string, { chars: number; type: string }>();
+  if (sb) { const r = await sb.from("kb_docs").select("id, doc_type, chunks").like("id", "doc-%").limit(2000); for (const x of (r.data || []) as { id: string; doc_type: string; chunks: number }[]) kb.set(x.id, { chars: (x.chunks || 0) * 3000, type: x.doc_type }); }
+  const out: TechDoc[] = []; const seen = new Set<string>();
+  for (const f of all) { const d = toDesk(f, true, byLead);
+    for (const file of f.x?.files || []) { if (seen.has(file.url)) continue; seen.add(file.url);
+      out.push({ url: file.url, name: file.name, kind: kindOf(file.name), qid: f.id, q: f.q.slice(0, 200), product: productOf(f.q, f.x?.ref?.product || ""), project: d.project, by: f.x?.by || "Silitex", at: f.answered_at, kb: kb.get(idOf(file.url)) || null }); } }
+  return out.sort((a, b) => a.product.localeCompare(b.product) || a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
+}
+/** the file's bytes through Cloudinary's signed download (works for raw and for old "image"-type PDFs) — only files of this account under silitex/desk/ */
+async function bytesOf(u: string): Promise<Uint8Array | null> {
+  const c = cfg(); if (!c) return null;
+  const m = /^https:\/\/res\.cloudinary\.com\/([a-z0-9_-]+)\/(image|raw|video)\/upload\/(?:v\d+\/)?(silitex\/desk\/[A-Za-z0-9_\/-]+?)(?:\.([a-z0-9]{2,5}))?$/i.exec(u);
+  if (!m || m[1] !== c.cloud) return null;
+  const [, , rt, publicId, fmt] = m;
+  const params: Record<string, string | number> = { public_id: rt === "raw" && fmt ? publicId + "." + fmt : publicId, timestamp: Math.floor(Date.now() / 1000), type: "upload", ...(rt !== "raw" && fmt ? { format: fmt } : {}) };
+  const q = new URLSearchParams({ ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])), api_key: c.key, signature: sign(params, c.secret) });
+  const r = await fetch("https://api.cloudinary.com/v1_1/" + c.cloud + "/" + rt + "/download?" + q.toString(), { cache: "no-store", signal: AbortSignal.timeout(25000) });
+  if (!r.ok) return null; const b = new Uint8Array(await r.arrayBuffer()); return b.length > 25 * 1024 * 1024 ? null : b;
+}
+function chunks(text: string, size = 3000, max = 14): string[] { const out: string[] = []; let rest = text; while (rest.length && out.length < max) { let cut = rest.length <= size ? rest.length : rest.lastIndexOf("\n", size); if (cut < size * 0.5) cut = Math.min(size, rest.length); out.push(rest.slice(0, cut).trim()); rest = rest.slice(cut); } return out.filter(Boolean); }
+export type Indexed = { ok: boolean; chars?: number; type?: string; error?: string };
+/** one Desk file → knowledge base. PDF and plain text are read; other formats are reported, not guessed. */
+export async function indexDoc(d: Pick<TechDoc, "url" | "name" | "product" | "by" | "at">): Promise<Indexed> {
+  const pdf = /\.pdf$/i.test(d.url) || /\.pdf$/i.test(d.name); const txt = /\.(txt|csv|md)$/i.test(d.name);
+  if (!pdf && !txt) return { ok: false, error: "רק PDF או טקסט נקראים למאגר" };
+  const buf = await bytesOf(d.url); if (!buf) return { ok: false, error: "הקובץ לא נפתח" };
+  let text = "";
+  try { if (pdf) { const doc = await getDocumentProxy(buf); const r = await extractText(doc, { mergePages: true }); text = typeof r.text === "string" ? r.text : r.text.join("\n"); } else text = new TextDecoder("utf-8").decode(buf); }
+  catch { return { ok: false, error: "לא ניתן לקרוא את ה-PDF (ייתכן שהוא סרוק כתמונה)" }; }
+  text = text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  if (text.length < 80) return { ok: false, error: "אין טקסט ב-PDF (סרוק כתמונה)" };
+  const kind = kindOf(d.name); const type: KbDoc["doc_type"] = PRICE.test(text.slice(0, 20000)) || PRICE.test(d.name) ? "SALES" : kind === "TDS" ? "TDS" : kind === "SDS" ? "MSDS" : "OTHER";
+  const id = idOf(d.url); const title = ("Silitex " + (kind === "other" ? "document" : kind) + " · " + (d.product ? d.product + " · " : "") + d.name).slice(0, 140); const parts = chunks(text);
+  const doc: KbDoc = { id, title, doc_type: type, product_ref: d.product || "", created_at: d.at || new Date().toISOString(), chunks: parts.length };
+  const ok = await saveKbServer(doc, parts.map((t, i) => ({ id: id + "-" + i, doc_id: id, title, doc_type: type, product_ref: d.product || "", text: (i === 0 ? title + "\n" : "") + t }))).catch(() => false);
+  return ok ? { ok: true, chars: text.length, type } : { ok: false, error: "לא נשמר במאגר" };
+}
+/** after an answer with files: read the new ones into the knowledge base (best effort, never throws, at most 4 per call) */
+export async function indexNew(qid: string): Promise<number> {
+  try { const docs = (await listDocs()).filter((d) => d.qid === qid && !d.kb).slice(0, 4); let n = 0; for (const d of docs) if ((await indexDoc(d)).ok) n++; return n; } catch { return 0; }
+}
+const words = (s: string) => Array.from(new Set(s.toLowerCase().split(/[^a-z0-9Ѐ-ӿ֐-׿]+/).filter((w) => w.length > 2)));
+let memo: { at: number; rows: { title: string; product: string; text: string }[] } | null = null;
+/** PUBLIC technical passages for the website helper: TDS / SDS only (a file that holds a price is stored as SALES and never comes here) */
+export async function techFor(q: string, n = 3): Promise<string> {
+  const sb = serviceClient(); if (!sb) return "";
+  if (!memo || Date.now() - memo.at > 600000) { const r = await sb.from("kb_chunks").select("title, product_ref, text, doc_type").like("id", "doc-%").in("doc_type", ["TDS", "MSDS"]).limit(1500); if (r.error) return ""; memo = { at: Date.now(), rows: ((r.data || []) as { title: string; product_ref: string; text: string }[]).map((x) => ({ title: x.title, product: x.product_ref || "", text: x.text })) }; }
+  const qw = words(q); if (!qw.length || !memo.rows.length) return "";
+  const scored = memo.rows.map((r) => { const hay = (r.title + " " + r.text).toLowerCase(); let s = 0; for (const w of qw) if (hay.includes(w)) s += r.product && r.product.toLowerCase().includes(w) ? 4 : 1; return { r, s }; }).filter((x) => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, n);
+  return scored.map((x) => "[" + x.r.title + "]\n" + x.r.text.slice(0, 900)).join("\n\n");
+}
