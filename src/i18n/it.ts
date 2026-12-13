@@ -3308,4 +3308,11 @@ export const IT: Record<string, string> = {
   "לפתוח מחדש": "Riapri",
   "נושאים סגורים (": "Argomenti chiusi (",
   "Follow-up question": "Domanda di approfondimento",
+  // v1.65.0 project answers + sample order (13.12.2026)
+  "תשובות Silitex בפרויקט": "Risposte Silitex nel progetto",
+  "ממתינות": "in attesa",
+  "הזמנת דוגמאות מכל התשובות": "Ordine campioni da tutte le risposte",
+  "ה-AI קורא את כל התשובות ופותח הזמנת דוגמאות מוכנה. במסך ההזמנה: הזמנה באנגלית ל-Silitex ומייל בעברית ללקוח. בודקים ומתקנים לפני שליחה.": "L'AI legge tutte le risposte e apre un ordine campioni pronto. Nella schermata dell'ordine: l'ordine in inglese per Silitex e la mail in ebraico per il cliente. Controllare e correggere prima dell'invio.",
+  "אין עדיין תשובות של Silitex בפרויקט הזה.": "Nessuna risposta Silitex in questo progetto.",
+  "עדיין ממתינות": "Ancora in attesa",
 };
