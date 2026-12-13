@@ -3067,4 +3067,14 @@ export const EN: Record<string, string> = {
   "קרא מחדש": "Read again",
   // v1.69.0 documents checklist (13.12.2026)
   "רשימת מעקב: כל מוצרי האתר × TDS / SDS": "Checklist: all website products × TDS / SDS",
+  // 13.12.2026 v1.71.0 🏷 product name on every sheet
+  "שם המוצר של המסמך": "Product name of the sheet",
+  "שם המוצר": "Product name",
+  "שם אוטומטי": "Automatic name",
+  "מוצר באתר — לחיצה לשינוי השם": "A website product — click to change the name",
+  "אין מוצר כזה באתר — לחיצה לבחירת מוצר": "Not a website product — click to choose a product",
+  "דף המוצר באתר": "The product page on the website",
+  "דף המוצר": "Product page",
+  "לכל מסמך יש שם מוצר: נמצא אוטומטית מקוד Silitex או מהשם שבקובץ, ואפשר לשנות בלחיצה על התווית. מסמך של מוצר שבאתר מופיע גם בדף המוצר שלו ככפתור הורדה.": "Every sheet has a product name: found automatically from the Silitex code or the name in the file, and a click on the label changes it. A sheet of a website product also shows on its product page as a download button.",
+  "דפי TDS / SDS של מוצר שאינו באתר": "TDS / SDS sheets of a product that is not on the website",
 };

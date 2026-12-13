@@ -3350,4 +3350,14 @@ export const IT: Record<string, string> = {
   "Remove this sheet": "Rimuovi questa scheda",
   "Removed sheets": "Schede rimosse",
   "Put back": "Ripristina",
+  // 13.12.2026 v1.71.0 🏷 product name on every sheet
+  "שם המוצר של המסמך": "Nome del prodotto della scheda",
+  "שם המוצר": "Nome del prodotto",
+  "שם אוטומטי": "Nome automatico",
+  "מוצר באתר — לחיצה לשינוי השם": "Prodotto del sito — clic per cambiare il nome",
+  "אין מוצר כזה באתר — לחיצה לבחירת מוצר": "Non è un prodotto del sito — clic per scegliere un prodotto",
+  "דף המוצר באתר": "La pagina del prodotto sul sito",
+  "דף המוצר": "Pagina prodotto",
+  "לכל מסמך יש שם מוצר: נמצא אוטומטית מקוד Silitex או מהשם שבקובץ, ואפשר לשנות בלחיצה על התווית. מסמך של מוצר שבאתר מופיע גם בדף המוצר שלו ככפתור הורדה.": "Ogni scheda ha un nome di prodotto: trovato automaticamente dal codice Silitex o dal nome nel file; un clic sull'etichetta lo cambia. La scheda di un prodotto del sito compare anche nella pagina del prodotto come pulsante di download.",
+  "דפי TDS / SDS של מוצר שאינו באתר": "schede TDS / SDS di un prodotto non presente sul sito",
 };

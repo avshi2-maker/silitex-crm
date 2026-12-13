@@ -1,4 +1,4 @@
-// desk-tracker.ts (src/lib/desk-tracker.ts) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.70.0 ✕ a sheet uploaded on the checklist can be taken back (removeUpload) and put back (restoreUpload); the row is kept with removed_at, the file itself is never deleted · created 13.12.2026 17:10 (Asia/Jerusalem) — v1.69.0 📋 server only · DOCUMENTS CHECKLIST: every product shown on www.sapirim.com (P_PRODUCTS) × TDS / SDS — received or still missing. "Received" = a file in the technical-documents library that names the product (its Silitex code, or its name) — from a Desk answer or uploaded on the checklist itself (table desk_doc_uploads).
+// desk-tracker.ts (src/lib/desk-tracker.ts) · updated 13.12.2026 17:20 (Asia/Jerusalem) — v1.71.0 the product of a sheet comes from one rule (lib/sheet-product, in listDocs) · trackerWeek(): the checklist numbers for the Friday mail · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.70.0 ✕ a sheet uploaded on the checklist can be taken back (removeUpload) and put back (restoreUpload); the row is kept with removed_at, the file itself is never deleted · created 13.12.2026 17:10 (Asia/Jerusalem) — v1.69.0 📋 server only · DOCUMENTS CHECKLIST: every product shown on www.sapirim.com (P_PRODUCTS) × TDS / SDS — received or still missing. "Received" = a file in the technical-documents library that names the product (its Silitex code, or its name) — from a Desk answer or uploaded on the checklist itself (table desk_doc_uploads).
 import { serviceClient } from "./server-data";
 import { listDocs, retire, indexDoc } from "./desk-docs";
 import { P_PRODUCTS } from "@/portal/data";
@@ -6,20 +6,23 @@ export type Got = { name: string; at: string | null; by: string; up?: string };
 export type Gone = { id: string; product: string; kind: string; name: string; by: string; removed_at: string };
 export type TrackRow = { product: string; code: string; sector: string; tds: Got | null; sds: Got | null };
 export type Tracker = { rows: TrackRow[]; total: number; tds: number; sds: number; removed: Gone[] };
-const norm = (s: string) => " " + s.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim() + " ";
 export async function tracker(): Promise<Tracker> {
   const docs = (await listDocs()).filter((d) => d.kind === "TDS" || d.kind === "SDS");
-  const prods = P_PRODUCTS.map((p) => ({ p, n: norm(p.product), c: p.code && p.code.length >= 3 ? norm(p.code) : "" })).sort((a, b) => b.n.length - a.n.length);
   const rows = new Map<string, TrackRow>(P_PRODUCTS.map((p) => [p.product, { product: p.product, code: p.code || "", sector: p.sector, tds: null, sds: null }]));
   for (const d of docs) {
-    const hay = norm(d.name) + norm(d.product);
-    const hit = rows.has(d.product) ? d.product : (prods.find((x) => x.c && hay.includes(x.c)) || prods.find((x) => x.n.length > 5 && hay.includes(x.n)))?.p.product;
-    if (!hit) continue; const r = rows.get(hit)!; const got: Got = { name: d.name, at: d.at, by: d.by, up: d.up };
+    const r = rows.get(d.product); if (!r) continue; const got: Got = { name: d.name, at: d.at, by: d.by, up: d.up };
     if (d.kind === "TDS") { if (!r.tds) r.tds = got; } else if (!r.sds) r.sds = got;
   }
   const list = [...rows.values()].sort((a, b) => a.product.localeCompare(b.product));
   const sb = serviceClient(); const g = sb ? await sb.from("desk_doc_uploads").select("id, product, kind, name, by, removed_at").not("removed_at", "is", null).order("removed_at", { ascending: false }).limit(200) : null;
   return { rows: list, total: list.length, tds: list.filter((r) => r.tds).length, sds: list.filter((r) => r.sds).length, removed: ((g?.data || []) as Gone[]) };
+}
+/** the checklist in one line for the Friday mail: how many sheets we hold, and how many arrived in the last `days` */
+export async function trackerWeek(days = 7): Promise<{ total: number; tds: number; sds: number; fresh: number; names: string[] }> {
+  const t = await tracker(); const since = Date.now() - days * 864e5; const isNew = (g: Got | null) => !!g?.at && new Date(g.at).getTime() >= since;
+  const names: string[] = []; let fresh = 0;
+  for (const r of t.rows) { const a = isNew(r.tds); const b = isNew(r.sds); if (a) fresh++; if (b) fresh++; if (a || b) names.push(r.product + " (" + [a ? "TDS" : "", b ? "SDS" : ""].filter(Boolean).join(" + ") + ")"); }
+  return { total: t.total, tds: t.tds, sds: t.sds, fresh, names };
 }
 type Up = { id: string; product: string; kind: string; name: string; url: string; by: string; at: string; removed_at: string | null };
 /** ✕ take back a sheet uploaded on the checklist (wrong file / wrong product). Federica and Eleonora can take back what the Silitex side uploaded; Avshi can take back any. Kept in the table, restorable. */

@@ -1,5 +1,6 @@
-// page.tsx (src/app/(portal)/[lang]/documents/page.tsx) · created 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 PUBLIC PORTAL · Technical documents: the Silitex TDS / SDS sheets Avshi published (table site_docs), grouped by product, each a download link. he / en / it / ru.
+// page.tsx (src/app/(portal)/[lang]/documents/page.tsx) · updated 13.12.2026 17:20 (Asia/Jerusalem) — v1.71.0 🏷 every sheet sits under its product name; a product that has a page on the site is a link to it · created 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 PUBLIC PORTAL · Technical documents: the Silitex TDS / SDS sheets Avshi published (table site_docs), grouped by product, each a download link. he / en / it / ru.
 import type { Metadata } from "next";
+import Link from "next/link";
 import PortalPage from "@/portal/components/PortalPage";
 import ContactButtons from "@/portal/components/ContactButtons";
 import { meta } from "@/portal/seo";
@@ -25,7 +26,7 @@ export default async function Documents({ params }: { params: Promise<{ lang: PL
       {!docs.length && <p className="border rounded-xl p-4 bg-white/70">{EMPTY[lang]}</p>}
       {[...groups.entries()].map(([product, list]) => (
         <section key={product || "-"} className="border rounded-xl p-4 bg-white/70 space-y-2">
-          <h2 className="text-xl font-bold" dir="ltr">{product || OTHER[lang]}</h2>
+          <h2 className="text-xl font-bold" dir="ltr">{list[0].slug ? <Link href={`${b}/products/${list[0].slug}`} className="underline">{product}</Link> : product || OTHER[lang]}</h2>
           <ul className="space-y-1">{list.map((d) => (<li key={d.id} className="flex flex-wrap items-center gap-2"><a href={`${b}/documents/file/${d.id}`} className="underline font-semibold min-h-[44px] inline-flex items-center" download>⬇ {KIND[d.kind]?.[lang] || d.kind}</a><span className="text-xs text-slate-500" dir="ltr">{d.name}</span></li>))}</ul>
         </section>))}
       <p className="text-sm text-slate-600">{MORE[lang]}</p>

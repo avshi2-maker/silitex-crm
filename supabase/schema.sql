@@ -98,3 +98,7 @@ alter table desk_doc_uploads enable row level security;
 
 -- 13.12.2026 v1.70.0 a sheet uploaded on the checklist can be taken back (kept, restorable)
 alter table desk_doc_uploads add column if not exists removed_at timestamptz;
+
+-- 13.12.2026 v1.71.0 product name of a technical sheet set by hand (id = knowledge-base document id); no row = the automatic name
+create table if not exists doc_products (id text primary key, product text not null, updated_at timestamptz not null default now());
+alter table doc_products enable row level security;
