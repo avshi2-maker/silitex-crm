@@ -1,11 +1,11 @@
-// desk-file.ts (src/lib/desk-file.ts) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 the knowledge-base document of an issue holds the WHOLE thread (first question, follow-ups, every answer) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · "answers file themselves": one Silitex answer → knowledge base (with "name, date") · customer activity · #SPR project history · a task for Avshi (shows in the Hub's My day) · WhatsApp note. Nothing here ever throws — the answer itself is already saved.
+// desk-file.ts (src/lib/desk-file.ts) · updated 13.12.2026 18:10 (Asia/Jerusalem) — v1.71.1 a Desk question that names its project in the text ("#SPR-0002 …") belongs to that project — the answer with the sample pickup details was missing from the project card and from the sample order · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 the knowledge-base document of an issue holds the WHOLE thread (first question, follow-ups, every answer) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · "answers file themselves": one Silitex answer → knowledge base (with "name, date") · customer activity · #SPR project history · a task for Avshi (shows in the Hub's My day) · WhatsApp note. Nothing here ever throws — the answer itself is already saved.
 import { serviceClient, saveKbServer } from "./server-data";
 import { sendWhatsApp, oneLine } from "./whatsapp";
 import { stamp } from "./desk-types";
 import { fullQA, type Fq } from "./fq-types";
 import type { KbDoc } from "./types";
 const today = () => new Date().toISOString().slice(0, 10);
-export const projectOf = (f: Fq) => (f.x?.ref?.project || (f.note.match(/SPR-\d{3,}/i) || [""])[0]).replace(/^#/, "").toUpperCase();
+export const projectOf = (f: Fq) => (f.x?.ref?.project || (f.note.match(/SPR-\d{3,}/i) || [""])[0] || (f.q.match(/#\s?(SPR-\d{3,})/i) || ["", ""])[1]).replace(/^#/, "").toUpperCase();
 /** save text to the knowledge base as ONE document (id stable → a corrected answer replaces the old one) */
 export async function kbSave(id: string, title: string, text: string, productRef: string): Promise<boolean> {
   const doc = { id, title: title.slice(0, 140), doc_type: "ANSWER" as unknown as KbDoc["doc_type"], product_ref: productRef, created_at: new Date().toISOString(), chunks: 1 };
