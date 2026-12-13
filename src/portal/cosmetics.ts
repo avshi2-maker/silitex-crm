@@ -1,4 +1,4 @@
-// cosmetics.ts (src/portal/cosmetics.ts) · created 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 COSMETICS landing-page text (Avshi's own text, 06/12/2026): what Sapirim offers personal care — hair care · skin care · colour cosmetics · benefits · support. Hebrew + English (RU / IT pages show the English text).
+// cosmetics.ts (src/portal/cosmetics.ts) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.70.0 Italian and Russian text added (the IT / RU pages showed English) · created 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 COSMETICS landing-page text (Avshi's own text, 06/12/2026): what Sapirim offers personal care — hair care · skin care · colour cosmetics · benefits · support. Hebrew + English (RU / IT pages show the English text).
 import type { PLang } from "./config";
 export type Cosm = { intro: string[]; areasLead: string; areas: { icon: string; title: string; text: string }[]; benefitsTitle: string; benefits: string[]; supportTitle: string; support: string[]; reg: string };
 const he: Cosm = {
@@ -35,4 +35,38 @@ const en: Cosm = {
   support: ["Help with formulation development", "Samples for testing", "Laboratory hours by arrangement", "Recommendations on active ingredients"],
   reg: "Check your formulation against the D4 / D5 / D6 limits",
 };
-export const COSM: Record<PLang, Cosm> = { he, en, ru: en, it: en };
+const it: Cosm = {
+  intro: [
+    "Sapirim offre una gamma in crescita: un mix equilibrato di siliconi collaudati e convenienti e di ingredienti speciali ad alte prestazioni — e negli anni ha dimostrato di saper rispondere in ogni situazione. Sapirim è flessibile nella personalizzazione: know-how per i reparti R&S e controllo qualità, e forniture in quantità adatte a ogni cliente.",
+    "I siliconi sono usati in molti settori e nella cura della persona la loro diffusione continua a crescere: permettono di sviluppare formulazioni più efficaci e più gradevoli. Spesso il beneficio si ottiene con una piccola quantità di silicone. È la forza degli ingredienti intelligenti.",
+  ],
+  areasLead: "Sapirim offre soluzioni per tutta la cura della persona: capelli, pelle e make-up.",
+  areas: [
+    { icon: "💇", title: "Cura dei capelli", text: "Nei prodotti per capelli i siliconi migliorano il condizionamento e rispondono alle richieste crescenti dei consumatori: controllo dell'effetto crespo, più lucentezza, protezione dal calore e del colore, pettinabilità più facile e una morbidezza che dura." },
+    { icon: "🧴", title: "Cura della pelle", text: "I siliconi migliorano idratazione e luminosità e lasciano la pelle morbida e fresca. Migliorano anche la stendibilità e la resistenza all'acqua delle formulazioni per la pelle." },
+    { icon: "💄", title: "Make-up", text: "I siliconi danno al make-up un tocco elegante e setoso e migliorano la dispersione uniforme dei pigmenti. Migliorano anche la lunga tenuta e la resistenza all'acqua della formulazione." },
+  ],
+  benefitsTitle: "I siliconi per la cura della persona offrono",
+  benefits: ["Un tocco morbido, liscio e setoso", "Massima lucentezza e luminosità", "Effetti estetici migliorati, compreso il finish opaco", "Applicazione facile e scorrevole", "Lubrificazione non grassa, pettinabilità facile ed effetto antistatico", "Protezione duratura per capelli, pelle e colore"],
+  supportTitle: "Cosa ricevete da Sapirim",
+  support: ["Supporto nello sviluppo delle formulazioni", "Campioni per le prove", "Ore di laboratorio su accordo", "Consigli sugli ingredienti attivi"],
+  reg: "Verificate la vostra formulazione rispetto ai limiti D4 / D5 / D6",
+};
+const ru: Cosm = {
+  intro: [
+    "Sapirim предлагает растущий ассортимент: сбалансированное сочетание проверенных экономичных силиконов и специальных высокоэффективных ингредиентов — и за годы работы доказала, что справляется в любой ситуации. Sapirim гибко подходит к индивидуальным задачам: знания для отделов разработки и контроля качества и поставки в объёмах, подходящих каждому заказчику.",
+    "Силиконы применяются во многих отраслях, а в средствах личной гигиены и косметике их популярность продолжает расти: они позволяют создавать более эффективные и более привлекательные рецептуры. Часто результат достигается небольшим количеством силикона. В этом сила умных ингредиентов.",
+  ],
+  areasLead: "Sapirim предлагает решения для всей косметики: уход за волосами, уход за кожей и декоративная косметика.",
+  areas: [
+    { icon: "💇", title: "Уход за волосами", text: "В средствах для волос силиконы улучшают кондиционирование и отвечают растущим запросам потребителей: контроль пушистости, больше блеска, защита от нагрева и защита цвета, лёгкое расчёсывание и долгое ощущение мягкости." },
+    { icon: "🧴", title: "Уход за кожей", text: "Силиконы улучшают увлажнение и сияние и оставляют ощущение мягкой, свежей кожи. Они также улучшают распределение и водостойкость рецептур для кожи." },
+    { icon: "💄", title: "Декоративная косметика", text: "Силиконы придают декоративной косметике элегантную шелковистость и улучшают равномерное распределение пигментов. Они также повышают стойкость и водостойкость рецептуры." },
+  ],
+  benefitsTitle: "Силиконы для косметики дают",
+  benefits: ["Мягкое, гладкое, шелковистое ощущение", "Максимальный блеск и сияние", "Улучшенные эстетические эффекты, включая матовый финиш", "Лёгкое, ровное нанесение", "Нежирное скольжение, лёгкое расчёсывание и антистатический эффект", "Долговременную защиту волос, кожи и цвета"],
+  supportTitle: "Что вы получаете от Sapirim",
+  support: ["Помощь в разработке рецептур", "Образцы для испытаний", "Лабораторные часы по договорённости", "Рекомендации по активным ингредиентам"],
+  reg: "Проверьте свою рецептуру на соответствие ограничениям D4 / D5 / D6",
+};
+export const COSM: Record<PLang, Cosm> = { he, en, ru, it };

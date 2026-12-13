@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/desk/docs/page.tsx) · created 13.12.2026 17:10 (Asia/Jerusalem) — v1.69.0 📋 DOCUMENTS CHECKLIST (Federica / Eleonora and Avshi): every product on www.sapirim.com with its TDS and SDS — ✓ received (file, date) or an upload button. Progress on top, "missing only", search, and a CSV of the whole list to follow internally. English / Italian / Russian on the partner side.
+// page.tsx (src/app/desk/docs/page.tsx) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.70.0 ✕ next to a sheet uploaded here takes it back (asks first); "Removed sheets" at the bottom puts one back · created 13.12.2026 17:10 (Asia/Jerusalem) — v1.69.0 📋 DOCUMENTS CHECKLIST (Federica / Eleonora and Avshi): every product on www.sapirim.com with its TDS and SDS — ✓ received (file, date) or an upload button. Progress on top, "missing only", search, and a CSV of the whole list to follow internally. English / Italian / Russian on the partner side.
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n";
 import { stamp } from "@/lib/desk-types";
@@ -20,13 +20,17 @@ export default function DocsChecklist() {
     catch (e: unknown) { setNote("⚠ " + (e instanceof Error ? e.message : "upload failed")); }
     setBusy(""); if (pick.current) pick.current.value = "";
   };
+  const act = async (body: Record<string, string>, ask: string) => { if (ask && !window.confirm(ask)) return; setBusy("x"); setNote("");
+    try { const r = await fetch("/api/desk/tracker", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); const j = await r.json(); if (!r.ok || !j.ok) throw new Error(j.error || "not saved"); await load(); }
+    catch (e: unknown) { setNote("⚠ " + (e instanceof Error ? e.message : "not saved")); }
+    setBusy(""); };
   const csv = () => { if (!data) return; const q = (s: string) => '"' + s.replace(/"/g, '""') + '"';
     const lines = ["Product,Code,Sector,TDS,TDS file,SDS,SDS file", ...data.rows.map((r) => [q(r.product), q(r.code), q(r.sector), r.tds ? "received" : "MISSING", q(r.tds?.name || ""), r.sds ? "received" : "MISSING", q(r.sds?.name || "")].join(","))];
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" })); a.download = "sapirim_tds_sds_checklist.csv"; a.click(); };
   const s = find.trim().toLowerCase();
   const list = (data?.rows || []).filter((r) => (!missing || !r.tds || !r.sds) && (!s || (r.product + " " + r.code + " " + r.sector).toLowerCase().includes(s)));
   const cell = (r: TrackRow, kind: "TDS" | "SDS") => { const g = kind === "TDS" ? r.tds : r.sds; const k = r.product + kind;
-    return g ? <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs" title={g.name}>✓ {kind} · {stamp(g.at).slice(0, 10)}</span>
+    return g ? <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs" title={g.name}>✓ {kind} · {stamp(g.at).slice(0, 10)}{g.up && <button type="button" disabled={!!busy} onClick={() => act({ remove: g.up! }, tr("Remove this sheet?") + "\n" + r.product + " · " + kind + " · " + g.name)} aria-label={tr("Remove this sheet") + " " + r.product + " " + kind} title={tr("Remove this sheet")} className="ms-1 w-7 h-7 rounded-md border border-red-300 bg-white text-red-700 font-bold hover:bg-red-50 disabled:opacity-40">✕</button>}</span>
       : <button type="button" className={btn} disabled={!!busy} onClick={() => choose(r.product, kind)}>{busy === k ? tr("Uploading…") : "📎 " + kind}</button>; };
   return (
     <div dir="ltr" className="max-w-5xl mx-auto space-y-4 text-left">
@@ -52,6 +56,9 @@ export default function DocsChecklist() {
           <div className="flex-1 min-w-[220px]"><b>{r.product}</b>{r.code && <span className="ms-2 text-sm text-slate-500">{r.code}</span>}<div className="text-xs text-slate-500">{r.sector}</div></div>
           {cell(r, "TDS")}{cell(r, "SDS")}
         </div>))}</div>
+      {data && data.removed.length > 0 && <details className="rounded-xl border bg-white p-3"><summary className="cursor-pointer font-semibold">{tr("Removed sheets")} ({data.removed.length})</summary>
+        <div className="mt-2 space-y-2">{data.removed.map((g) => (
+          <div key={g.id} className="flex flex-wrap items-center gap-3 text-sm"><span className="flex-1 min-w-[220px]"><b>{g.product}</b> · {g.kind} · {g.name} <span className="text-slate-500">· {stamp(g.removed_at).slice(0, 10)}</span></span><button type="button" className={btn} disabled={!!busy} onClick={() => act({ restore: g.id }, "")}>↩ {tr("Put back")}</button></div>))}</div></details>}
     </div>
   );
 }

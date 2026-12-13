@@ -3356,4 +3356,8 @@ export const RU: Record<string, string> = {
   "Search: product or code": "Поиск: продукт или код",
   "Show only products with a missing sheet": "Показывать только продукты без листа",
   "Nothing is missing here. Thank you!": "Всё на месте. Спасибо!",
+  "Remove this sheet?": "Удалить этот лист?",
+  "Remove this sheet": "Удалить этот лист",
+  "Removed sheets": "Удалённые листы",
+  "Put back": "Вернуть",
 };

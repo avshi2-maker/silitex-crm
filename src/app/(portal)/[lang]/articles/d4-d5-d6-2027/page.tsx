@@ -1,4 +1,4 @@
-// page.tsx (src/app/(portal)/[lang]/articles/d4-d5-d6-2027/page.tsx) · created 21.10.2026 10:50 (Asia/Jerusalem) — PUBLIC PORTAL article: EU D4 / D5 / D6 timeline 2020 → 2031 + how to switch + Silitex alternatives to test + free INCI checker. Article JSON-LD for Google.
+// page.tsx (src/app/(portal)/[lang]/articles/d4-d5-d6-2027/page.tsx) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.70.0 WhatsApp opening line in Italian / Russian · created 21.10.2026 10:50 (Asia/Jerusalem) — PUBLIC PORTAL article: EU D4 / D5 / D6 timeline 2020 → 2031 + how to switch + Silitex alternatives to test + free INCI checker. Article JSON-LD for Google.
 import Link from "next/link";
 import type { Metadata } from "next";
 import PortalPage from "@/portal/components/PortalPage";
@@ -15,7 +15,7 @@ export default async function Article({ params }: { params: Promise<{ lang: PLan
   const { lang } = await params; const a = ART[lang]; const b = "/" + lang; const t = (k: string) => pt(lang, k);
   const prods = P_PRODUCTS.filter((p) => ART_PRODUCTS.includes(p.slug)); const fams = P_FAMILIES.filter((f) => ART_FAMILIES.includes(f.slug));
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.lead, inLanguage: lang, datePublished: ART_DATE, dateModified: ART_DATE, author: { "@type": "Person", name: CONTACT.name }, publisher: { "@type": "Organization", name: "Sapirim", url: PORTAL_URL }, mainEntityOfPage: PORTAL_URL + b + ART_PATH };
-  const wa = "https://wa.me/" + CONTACT.wa + "?text=" + encodeURIComponent(lang === "he" ? "שלום אבשי, אשמח לבדיקת INCI (D4/D5/D6): " : "Hello Avshi, please check my INCI (D4/D5/D6): ");
+  const wa = "https://wa.me/" + CONTACT.wa + "?text=" + encodeURIComponent(lang === "he" ? "שלום אבשי, אשמח לבדיקת INCI (D4/D5/D6): " : lang === "it" ? "Buongiorno Avshi, vorrei una verifica INCI (D4/D5/D6): " : lang === "ru" ? "Здравствуйте, Авши, прошу проверить INCI (D4/D5/D6): " : "Hello Avshi, please check my INCI (D4/D5/D6): ");
   return (
     <PortalPage lang={lang} path={ART_PATH} crumbs={[{ name: t("home"), url: b }, { name: t("regulation"), url: b + "/regulation" }, { name: "D4 / D5 / D6 — 2027", url: b + ART_PATH }]}>
       <JsonLd data={ld} />

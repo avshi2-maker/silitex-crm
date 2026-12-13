@@ -1,4 +1,4 @@
-// desk-docs.ts (src/lib/desk-docs.ts) · updated 13.12.2026 17:10 (Asia/Jerusalem) — v1.69.0 the library also holds the sheets uploaded on the documents checklist (desk_doc_uploads) · updated 13.12.2026 16:20 (Asia/Jerusalem) — v1.68.2 rows carry their document id (price-list link) · updated 13.12.2026 15:30 (Asia/Jerusalem) — v1.68.0 kind from the text (kindFromText) and a real-price test (hasPrice) — Silitex TDS were wrongly held back by the '€ 200.000' company footer; a read sheet shows its real kind; docChunks() for the Ask Silitex page · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 setPublic / publicDocs / publicFile: Avshi publishes a read TDS / SDS (no price) for download on the website (table site_docs) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 server only · TECHNICAL DOCUMENTS from the Silitex Desk.
+// desk-docs.ts (src/lib/desk-docs.ts) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.70.0 a checklist upload that was taken back is not in the library; retire(): off the website + marked "(removed)" in the knowledge base (nothing is deleted from the file store) · updated 13.12.2026 17:10 (Asia/Jerusalem) — v1.69.0 the library also holds the sheets uploaded on the documents checklist (desk_doc_uploads) · updated 13.12.2026 16:20 (Asia/Jerusalem) — v1.68.2 rows carry their document id (price-list link) · updated 13.12.2026 15:30 (Asia/Jerusalem) — v1.68.0 kind from the text (kindFromText) and a real-price test (hasPrice) — Silitex TDS were wrongly held back by the '€ 200.000' company footer; a read sheet shows its real kind; docChunks() for the Ask Silitex page · updated 13.12.2026 14:40 (Asia/Jerusalem) — v1.67.0 🌐 setPublic / publicDocs / publicFile: Avshi publishes a read TDS / SDS (no price) for download on the website (table site_docs) · created 13.12.2026 13:40 (Asia/Jerusalem) — v1.66.0 📎 server only · TECHNICAL DOCUMENTS from the Silitex Desk.
 // listDocs(): every file attached to a Desk answer (TDS / SDS / CoA …) · indexDoc(): reads a PDF's text into the knowledge base (kb_docs / kb_chunks, id "doc-…") so the CRM's AI answers from it · techFor(): the few passages of PUBLIC technical sheets (TDS / SDS only, never a file that holds a price) that fit a visitor's question — for the website's AI helper.
 import { createHash } from "crypto";
 import { extractText, getDocumentProxy } from "unpdf";
@@ -20,9 +20,9 @@ export async function listDocs(): Promise<TechDoc[]> {
     for (const file of f.x?.files || []) { if (seen.has(file.url)) continue; seen.add(file.url);
       const k = kb.get(idOf(file.url)); const byKb = k?.type === "TDS" ? "TDS" : k?.type === "MSDS" ? "SDS" : null;
       out.push({ id: idOf(file.url), url: file.url, name: file.name, kind: byKb || kindOf(file.name), qid: f.id, q: f.q.slice(0, 200), product: productOf(f.q, f.x?.ref?.product || ""), project: d.project, by: f.x?.by || "Silitex", at: f.answered_at, kb: kb.get(idOf(file.url)) || null, site: live.has(idOf(file.url)) }); } }
-  if (sb) { const u = await sb.from("desk_doc_uploads").select("product, kind, name, url, by, at").order("at").limit(3000);
-    for (const x of (u.data || []) as { product: string; kind: string; name: string; url: string; by: string; at: string }[]) { if (seen.has(x.url)) continue; seen.add(x.url); const k = kb.get(idOf(x.url)); const byKb = k?.type === "TDS" ? "TDS" : k?.type === "MSDS" ? "SDS" : null;
-      out.push({ id: idOf(x.url), url: x.url, name: x.name, kind: byKb || (x.kind === "SDS" ? "SDS" : "TDS"), qid: "docs-all", q: "TDS / SDS checklist — website products", product: x.product, project: "", by: x.by, at: x.at, kb: k || null, site: live.has(idOf(x.url)) }); } }
+  if (sb) { const u = await sb.from("desk_doc_uploads").select("id, product, kind, name, url, by, at").is("removed_at", null).order("at").limit(3000);
+    for (const x of (u.data || []) as { id: string; product: string; kind: string; name: string; url: string; by: string; at: string }[]) { if (seen.has(x.url)) continue; seen.add(x.url); const k = kb.get(idOf(x.url)); const byKb = k?.type === "TDS" ? "TDS" : k?.type === "MSDS" ? "SDS" : null;
+      out.push({ id: idOf(x.url), url: x.url, name: x.name, kind: byKb || (x.kind === "SDS" ? "SDS" : "TDS"), qid: "docs-all", q: "TDS / SDS checklist — website products", product: x.product, project: "", by: x.by, at: x.at, kb: k || null, site: live.has(idOf(x.url)), up: x.id }); } }
   return out.sort((a, b) => a.product.localeCompare(b.product) || a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
 }
 /** the file's bytes through Cloudinary's signed download (works for raw and for old "image"-type PDFs) — only files of this account under silitex/desk/ */
@@ -78,6 +78,16 @@ export async function setPublic(url: string, on: boolean): Promise<{ ok: boolean
   const r = await sb.from("site_docs").upsert({ id, url: d.url, name: d.name.slice(0, 200), kind: d.kind === "SDS" ? "SDS" : "TDS", product: d.product.slice(0, 80), published_at: new Date().toISOString() });
   return r.error ? { ok: false, error: r.error.message } : { ok: true };
 }
+/** a sheet that was taken back on the checklist: off the website, and its passages stay in the knowledge base only as "(removed)" of type OTHER — so neither the site helper nor a product match uses them. Reading the file again (restore) puts it back. */
+export async function retire(url: string): Promise<void> {
+  const sb = serviceClient(); if (!sb) return; const id = idOf(url);
+  await sb.from("site_docs").delete().eq("id", id);
+  const d = await sb.from("kb_docs").select("title").eq("id", id).maybeSingle(); const title = (d.data as { title: string } | null)?.title; if (!title || title.startsWith("(removed) ")) return;
+  const t = ("(removed) " + title).slice(0, 150);
+  await sb.from("kb_docs").update({ doc_type: "OTHER", title: t, product_ref: "" }).eq("id", id);
+  await sb.from("kb_chunks").update({ doc_type: "OTHER", title: t, product_ref: "" }).eq("doc_id", id);
+  memo = null;
+}
 /** what visitors may download (no file addresses leave the server — the page links to /<lang>/documents/file/<id>) */
 export async function publicDocs(): Promise<PublicDoc[]> {
   const sb = serviceClient(); if (!sb) return [];
@@ -93,6 +103,6 @@ export async function publicFile(id: string): Promise<{ name: string; data: Uint
 export async function docChunks(): Promise<KbChunk[]> {
   const sb = serviceClient(); if (!sb) return [];
   const out: KbChunk[] = [];
-  for (let f = 0; f < 6000; f += 1000) { const r = await sb.from("kb_chunks").select("id,doc_id,title,doc_type,product_ref,text").or("id.like.doc-%,doc_type.eq.ANSWER").order("id").range(f, f + 999); if (r.error || !r.data?.length) break; out.push(...(r.data as KbChunk[])); if (r.data.length < 1000) break; }
+  for (let f = 0; f < 6000; f += 1000) { const r = await sb.from("kb_chunks").select("id,doc_id,title,doc_type,product_ref,text").or("id.like.doc-%,doc_type.eq.ANSWER").not("title", "like", "(removed) %").order("id").range(f, f + 999); if (r.error || !r.data?.length) break; out.push(...(r.data as KbChunk[])); if (r.data.length < 1000) break; }
   return out;
 }

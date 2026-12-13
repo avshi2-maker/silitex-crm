@@ -3346,4 +3346,8 @@ export const IT: Record<string, string> = {
   "Search: product or code": "Cerca: prodotto o codice",
   "Show only products with a missing sheet": "Mostra solo i prodotti con una scheda mancante",
   "Nothing is missing here. Thank you!": "Non manca nulla. Grazie!",
+  "Remove this sheet?": "Rimuovere questa scheda?",
+  "Remove this sheet": "Rimuovi questa scheda",
+  "Removed sheets": "Schede rimosse",
+  "Put back": "Ripristina",
 };

@@ -1,11 +1,12 @@
-// page.tsx (src/app/(portal)/[lang]/industries/[key]/page.tsx) · updated 08.12.2026 12:00 (Asia/Jerusalem) — v1.39.0 foam-control band on the antifoam industries · 08.12.2026 11:40 — v1.38.0 NEW LOOK: industry picture on top; leather / oil & gas / print pages = Silitex range block only (no catalogue table) · 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 cosmetics = full landing text (CosmeticsLanding); every industry: 'The Silitex range' block parsed from silitex.it (SilitexRange) · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 LANDING PAGE: heading '<industry> — industrial silicones', contact buttons in the first screen, 📦 supply pitch box, product count · 18.10.2026 18:35 (Asia/Jerusalem) — phone layout — PUBLIC PORTAL industry page: typical questions + matching Silitex products (catalogue 2026) with key data and links
+// page.tsx (src/app/(portal)/[lang]/industries/[key]/page.tsx) · updated 13.12.2026 13:40 (Asia/Jerusalem) — v1.70.0 "Typical questions" in every language (was Hebrew only) · updated 08.12.2026 12:00 (Asia/Jerusalem) — v1.39.0 foam-control band on the antifoam industries · 08.12.2026 11:40 — v1.38.0 NEW LOOK: industry picture on top; leather / oil & gas / print pages = Silitex range block only (no catalogue table) · 06.12.2026 12:20 (Asia/Jerusalem) — v1.29.0 cosmetics = full landing text (CosmeticsLanding); every industry: 'The Silitex range' block parsed from silitex.it (SilitexRange) · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 LANDING PAGE: heading '<industry> — industrial silicones', contact buttons in the first screen, 📦 supply pitch box, product count · 18.10.2026 18:35 (Asia/Jerusalem) — phone layout — PUBLIC PORTAL industry page: typical questions + matching Silitex products (catalogue 2026) with key data and links
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PortalPage from "@/portal/components/PortalPage";
 import { pt } from "@/portal/i18n";
 import { meta } from "@/portal/seo";
-import { P_INDUSTRIES, industryRows, industryQuestions, productSlugFor, isExtraInd } from "@/portal/data";
+import { P_INDUSTRIES, industryRows, productSlugFor, isExtraInd } from "@/portal/data";
+import { questionsFor } from "@/portal/industry-q";
 import { IND_SUB } from "@/portal/home";
 import { PORTAL_LANGS, type PLang } from "@/portal/config";
 import ContactButtons from "@/portal/components/ContactButtons";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: PLa
 }
 export default async function Industry({ params }: { params: Promise<{ lang: PLang; key: string }> }) {
   const { lang, key } = await params; const i = P_INDUSTRIES.find((x) => x.key === key); if (!i) notFound();
-  const t = (k: string) => pt(lang, k); const b = "/" + lang; const rows = industryRows(key); const qs = lang === "he" ? industryQuestions(key) : [];
+  const t = (k: string) => pt(lang, k); const b = "/" + lang; const rows = industryRows(key); const qs = questionsFor(key, lang);
   return (
     <PortalPage lang={lang} path={"/industries/" + key} crumbs={[{ name: t("home"), url: b }, { name: t("industries"), url: b + "/industries" }, { name: i.name[lang], url: b + "/industries/" + key }]}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

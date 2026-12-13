@@ -1,0 +1,534 @@
+{
+ "Waste treatment": {
+  "it": "Trattamento acque reflue",
+  "ru": "Очистка сточных вод"
+ },
+ "A selected antifoam range for the technical needs of water-treatment plants, plus custom antifoams developed by the technical service for especially persistent foam.": {
+  "it": "Una gamma selezionata di antischiuma per le esigenze tecniche degli impianti di trattamento acque, più antischiuma su misura sviluppati dal servizio tecnico per schiume particolarmente persistenti.",
+  "ru": "Подобранная линейка пеногасителей для технических задач водоочистных сооружений, а также пеногасители, разработанные технической службой под заказ для особо стойкой пены."
+ },
+ "Silicone antifoams": {
+  "it": "Antischiuma siliconici",
+  "ru": "Силиконовые пеногасители"
+ },
+ "Water-based silicone emulsions that suppress and control foam in aqueous systems.": {
+  "it": "Emulsioni siliconiche a base acqua che abbattono e controllano la schiuma nei sistemi acquosi.",
+  "ru": "Силиконовые эмульсии на водной основе, которые подавляют и контролируют пену в водных системах."
+ },
+ "Silicone-free antifoams": {
+  "it": "Antischiuma non siliconici",
+  "ru": "Бессиликоновые пеногасители"
+ },
+ "Hydrocarbon-based antifoams, self-emulsifying in water, for low-viscosity systems.": {
+  "it": "Antischiuma a base di idrocarburi, autoemulsionanti in acqua, per sistemi a bassa viscosità.",
+  "ru": "Пеногасители на углеводородной основе, самоэмульгирующиеся в воде, для систем с низкой вязкостью."
+ },
+ "Antifoams for oxidation vessels": {
+  "it": "Antischiuma per vasche di ossidazione",
+  "ru": "Пеногасители для окислительных резервуаров"
+ },
+ "Silicone-free or fatty-alcohol antifoams for oxidation tanks and aeration.": {
+  "it": "Antischiuma non siliconici o a base di alcoli grassi per vasche di ossidazione e aerazione.",
+  "ru": "Бессиликоновые пеногасители или пеногасители на жирных спиртах для окислительных резервуаров и аэрации."
+ },
+ "Eco-friendly antifoams": {
+  "it": "Antischiuma ecologici",
+  "ru": "Экологичные пеногасители"
+ },
+ "Antifoams based on vegetable or natural fatty-acid raw materials, self-emulsifying in water.": {
+  "it": "Antischiuma a base di materie prime vegetali o di acidi grassi naturali, autoemulsionanti in acqua.",
+  "ru": "Пеногасители на основе растительного сырья или природных жирных кислот, самоэмульгирующиеся в воде."
+ },
+ "Paint & coating": {
+  "it": "Pitture e vernici",
+  "ru": "Краски и покрытия"
+ },
+ "Defoamers in water-emulsion and anhydrous form, based on modified polyether silicone, hydrocarbons, mineral oil, alcohols and vegetable fatty acids, including defoamers made for glues.": {
+  "it": "Antischiuma in emulsione acquosa e in forma anidra, a base di silicone polietere modificato, idrocarburi, olio minerale, alcoli e acidi grassi vegetali, compresi antischiuma specifici per colle.",
+  "ru": "Пеногасители в виде водной эмульсии и в безводной форме на основе модифицированного силикон-полиэфира, углеводородов, минерального масла, спиртов и растительных жирных кислот, включая пеногасители для клеёв."
+ },
+ "Silicone polyether antifoams, 100% active": {
+  "it": "Antischiuma silicone polietere, 100% attivo",
+  "ru": "Силикон-полиэфирные пеногасители, 100 % активного вещества"
+ },
+ "Self-emulsifying defoamers and de-aerators for resins, acrylics, polyurethane dispersions and printing inks.": {
+  "it": "Antischiuma e disaeranti autoemulsionanti per resine, acrilici, dispersioni poliuretaniche e inchiostri da stampa.",
+  "ru": "Самоэмульгирующиеся пеногасители и деаэраторы для смол, акрилов, полиуретановых дисперсий и печатных красок."
+ },
+ "Silicone polyether antifoams, water emulsion": {
+  "it": "Antischiuma silicone polietere, emulsione acquosa",
+  "ru": "Силикон-полиэфирные пеногасители, водная эмульсия"
+ },
+ "Prevent micro and macro foam in paints, varnishes and inks.": {
+  "it": "Prevengono micro e macro schiuma in pitture, vernici e inchiostri.",
+  "ru": "Предотвращают микро- и макропену в красках, лаках и печатных красках."
+ },
+ "Hydrocarbon antifoams, 100% active": {
+  "it": "Antischiuma a base di idrocarburi, 100% attivo",
+  "ru": "Углеводородные пеногасители, 100 % активного вещества"
+ },
+ "Self-emulsifying defoamers for water-based paints, enamels and glues.": {
+  "it": "Antischiuma autoemulsionanti per pitture all'acqua, smalti e colle.",
+  "ru": "Самоэмульгирующиеся пеногасители для водных красок, эмалей и клеёв."
+ },
+ "Hydrocarbon antifoams, water emulsion": {
+  "it": "Antischiuma a base di idrocarburi, emulsione acquosa",
+  "ru": "Углеводородные пеногасители, водная эмульсия"
+ },
+ "Stable defoamers for low-viscosity water-based systems.": {
+  "it": "Antischiuma stabili per sistemi all'acqua a bassa viscosità.",
+  "ru": "Стабильные пеногасители для водных систем с низкой вязкостью."
+ },
+ "Vegetable-based antifoams": {
+  "it": "Antischiuma a base vegetale",
+  "ru": "Пеногасители на растительной основе"
+ },
+ "Plant-origin defoamers for water-based enamels, varnishes and inks.": {
+  "it": "Antischiuma di origine vegetale per smalti, vernici e inchiostri all'acqua.",
+  "ru": "Пеногасители растительного происхождения для водных эмалей, лаков и печатных красок."
+ },
+ "Solvent-based antifoams": {
+  "it": "Antischiuma a base solvente",
+  "ru": "Пеногасители на основе растворителей"
+ },
+ "Defoamers for acetone, perchloroethylene, white spirit and acetate systems.": {
+  "it": "Antischiuma per sistemi a base di acetone, percloroetilene, acquaragia e acetati.",
+  "ru": "Пеногасители для систем на ацетоне, перхлорэтилене, уайт-спирите и ацетатах."
+ },
+ "Wetting and levelling agents": {
+  "it": "Agenti bagnanti e livellanti",
+  "ru": "Смачивающие и выравнивающие добавки"
+ },
+ "Lower surface tension in water-based systems, with an antifoam effect.": {
+  "it": "Abbassano la tensione superficiale nei sistemi all'acqua, con effetto antischiuma.",
+  "ru": "Снижают поверхностное натяжение в водных системах и дают пеногасящий эффект."
+ },
+ "Water-based wax emulsions": {
+  "it": "Emulsioni di cera a base acqua",
+  "ru": "Восковые эмульсии на водной основе"
+ },
+ "Carnauba, beeswax, paraffin and polyethylene wax emulsions.": {
+  "it": "Emulsioni di cera carnauba, cera d'api, paraffina e polietilene.",
+  "ru": "Эмульсии карнаубского воска, пчелиного воска, парафина и полиэтиленового воска."
+ },
+ "Silicone resins": {
+  "it": "Resine siliconiche",
+  "ru": "Силиконовые смолы"
+ },
+ "Methyl-phenyl silicone resins that improve heat resistance.": {
+  "it": "Resine siliconiche metil-feniliche che migliorano la resistenza al calore.",
+  "ru": "Метилфенильные силиконовые смолы, повышающие термостойкость."
+ },
+ "Architectural chemicals": {
+  "it": "Chimica per l'edilizia",
+  "ru": "Строительная химия"
+ },
+ "Water-repellent, stain-resistant and special-effect agents in emulsion and powder form for companies that formulate or apply surface treatments, plus antifoams for mortar and cement and wetting agents.": {
+  "it": "Idrorepellenti, antimacchia e agenti a effetto speciale in emulsione e in polvere per le aziende che formulano o applicano trattamenti superficiali, più antischiuma per malta e cemento e agenti bagnanti.",
+  "ru": "Гидрофобизаторы, грязеотталкивающие составы и добавки для особых эффектов в виде эмульсий и порошков для компаний, которые разрабатывают или наносят составы для обработки поверхностей, а также пеногасители для раствора и цемента и смачиватели."
+ },
+ "Water repellent for concrete mix": {
+  "it": "Idrorepellente per impasto di calcestruzzo",
+  "ru": "Гидрофобизатор для бетонной смеси"
+ },
+ "Admixture that adds water repellency to mortar and concrete.": {
+  "it": "Additivo che conferisce idrorepellenza a malta e calcestruzzo.",
+  "ru": "Добавка, придающая водоотталкивающие свойства раствору и бетону."
+ },
+ "Waxes, fluids and emulsions for special results": {
+  "it": "Cere, fluidi ed emulsioni per effetti speciali",
+  "ru": "Воски, жидкости и эмульсии для особых эффектов"
+ },
+ "Wax, polymer and silicone emulsions that protect, shine or restructure surfaces.": {
+  "it": "Emulsioni di cere, polimeri e siliconi che proteggono, lucidano o ristrutturano le superfici.",
+  "ru": "Эмульсии восков, полимеров и силиконов, которые защищают поверхность, придают блеск или восстанавливают её."
+ },
+ "Ready-to-use water repellents for marble, granite and stone (water-based)": {
+  "it": "Idrorepellenti pronti all'uso per marmo, granito e pietra (base acqua)",
+  "ru": "Готовые гидрофобизаторы для мрамора, гранита и камня (на водной основе)"
+ },
+ "Water-based silicone and nano dispersions that repel water and stains.": {
+  "it": "Dispersioni siliconiche e nano-dispersioni a base acqua che respingono acqua e macchie.",
+  "ru": "Силиконовые и нанодисперсии на водной основе, отталкивающие воду и загрязнения."
+ },
+ "Ready-to-use water repellents for marble, granite and stone (solvent-based)": {
+  "it": "Idrorepellenti pronti all'uso per marmo, granito e pietra (base solvente)",
+  "ru": "Готовые гидрофобизаторы для мрамора, гранита и камня (на растворителях)"
+ },
+ "Solvent-based silicone and fluorocarbon dispersions for lasting water and stain resistance.": {
+  "it": "Dispersioni siliconiche e fluorocarboniche a base solvente per una resistenza duratura ad acqua e macchie.",
+  "ru": "Силиконовые и фторуглеродные дисперсии на растворителях для долговременной защиты от воды и пятен."
+ },
+ "Ready-to-use water repellents for wood": {
+  "it": "Idrorepellenti pronti all'uso per legno",
+  "ru": "Готовые гидрофобизаторы для древесины"
+ },
+ "Dispersions that repel water and strengthen wood and paper fibres.": {
+  "it": "Dispersioni che respingono l'acqua e rinforzano le fibre di legno e carta.",
+  "ru": "Дисперсии, которые отталкивают воду и укрепляют волокна древесины и бумаги."
+ },
+ "Water-repellent concentrates for formulators (water-based)": {
+  "it": "Concentrati idrorepellenti per formulatori (base acqua)",
+  "ru": "Гидрофобизирующие концентраты для разработчиков рецептур (на водной основе)"
+ },
+ "Concentrates that the customer dilutes before use.": {
+  "it": "Concentrati che il cliente diluisce prima dell'uso.",
+  "ru": "Концентраты, которые заказчик разбавляет перед применением."
+ },
+ "Water-repellent concentrates for formulators (solvent-based)": {
+  "it": "Concentrati idrorepellenti per formulatori (base solvente)",
+  "ru": "Гидрофобизирующие концентраты для разработчиков рецептур (на растворителях)"
+ },
+ "Reactive siloxane and fluorocarbon concentrates.": {
+  "it": "Concentrati di silossani reattivi e fluorocarburi.",
+  "ru": "Концентраты реакционноспособных силоксанов и фторуглеродов."
+ },
+ "Water-repellent concentrate for wood": {
+  "it": "Concentrato idrorepellente per legno",
+  "ru": "Гидрофобизирующий концентрат для древесины"
+ },
+ "Reactive polymer for making wood water repellents.": {
+  "it": "Polimero reattivo per produrre idrorepellenti per legno.",
+  "ru": "Реакционноспособный полимер для производства гидрофобизаторов для древесины."
+ },
+ "Textile": {
+  "it": "Tessile",
+  "ru": "Текстиль"
+ },
+ "A textile range covering softeners, waxes, lubricants, water repellents and antifoams for textile processing.": {
+  "it": "Una gamma per il tessile che comprende ammorbidenti, cere, lubrificanti, idrorepellenti e antischiuma per le lavorazioni tessili.",
+  "ru": "Линейка для текстиля: мягчители, воски, смазки, гидрофобизаторы и пеногасители для текстильной обработки."
+ },
+ "Reactive silicone softeners, hydrophobic effect": {
+  "it": "Ammorbidenti siliconici reattivi, effetto idrofobo",
+  "ru": "Реактивные силиконовые мягчители, гидрофобный эффект"
+ },
+ "Silicone emulsions and microemulsions that bond to the fibre for a soft, velvety feel.": {
+  "it": "Emulsioni e microemulsioni siliconiche che si legano alla fibra per una mano morbida e vellutata.",
+  "ru": "Силиконовые эмульсии и микроэмульсии, которые связываются с волокном и дают мягкий бархатистый гриф."
+ },
+ "Reactive silicone softeners, hydrophilic effect": {
+  "it": "Ammorbidenti siliconici reattivi, effetto idrofilo",
+  "ru": "Реактивные силиконовые мягчители, гидрофильный эффект"
+ },
+ "Softeners that add softness together with water absorbency.": {
+  "it": "Ammorbidenti che uniscono morbidezza e assorbenza d'acqua.",
+  "ru": "Мягчители, сочетающие мягкость с впитываемостью."
+ },
+ "Silicone softeners without cyclosiloxanes": {
+  "it": "Ammorbidenti siliconici senza ciclosilossani",
+  "ru": "Силиконовые мягчители без циклосилоксанов"
+ },
+ "Softeners made without cyclic silicone fluids.": {
+  "it": "Ammorbidenti prodotti senza fluidi siliconici ciclici.",
+  "ru": "Мягчители, изготовленные без циклических силиконовых жидкостей."
+ },
+ "Non-reactive softeners": {
+  "it": "Ammorbidenti non reattivi",
+  "ru": "Нереактивные мягчители"
+ },
+ "Silicone and vegetable-based softeners for slip, antistatic and softening effects.": {
+  "it": "Ammorbidenti siliconici e a base vegetale per effetti di scorrevolezza, antistatici e ammorbidenti.",
+  "ru": "Силиконовые мягчители и мягчители на растительной основе для скольжения, антистатического и смягчающего эффекта."
+ },
+ "Wax and lubricant for sewing yarn": {
+  "it": "Cera e lubrificante per filati cucirini",
+  "ru": "Воск и смазка для швейных ниток"
+ },
+ "Waxes and lubricants that reduce friction during sewing.": {
+  "it": "Cere e lubrificanti che riducono l'attrito durante la cucitura.",
+  "ru": "Воски и смазки, снижающие трение при шитье."
+ },
+ "Water-repellent and anti-stain agents": {
+  "it": "Agenti idrorepellenti e antimacchia",
+  "ru": "Водо- и грязеотталкивающие средства"
+ },
+ "Finishes that repel water and resist stains.": {
+  "it": "Finissaggi che respingono l'acqua e resistono alle macchie.",
+  "ru": "Отделочные составы, которые отталкивают воду и защищают от пятен."
+ },
+ "Antifoams": {
+  "it": "Antischiuma",
+  "ru": "Пеногасители"
+ },
+ "Silicone, silicone-polyether and silicone-free foam control for water-based and high-temperature processes.": {
+  "it": "Controllo della schiuma siliconico, silicone-polietere e non siliconico per processi a base acqua e ad alta temperatura.",
+  "ru": "Силиконовые, силикон-полиэфирные и бессиликоновые средства контроля пены для водных и высокотемпературных процессов."
+ },
+ "Leather finishing & tanneries": {
+  "it": "Rifinizione pelle e concerie",
+  "ru": "Отделка кожи и кожевенное производство"
+ },
+ "Leather-finishing and tannery chemicals: silicone and silicone-free antifoams, wax emulsions, wetting agents and levelling and finishing additives.": {
+  "it": "Prodotti chimici per la rifinizione della pelle e per le concerie: antischiuma siliconici e non siliconici, emulsioni di cera, agenti bagnanti e additivi livellanti e di rifinizione.",
+  "ru": "Химия для отделки кожи и кожевенных заводов: силиконовые и бессиликоновые пеногасители, восковые эмульсии, смачиватели, выравнивающие и отделочные добавки."
+ },
+ "Silicone emulsions that suppress and prevent foam in tanneries, spray booths and water treatment.": {
+  "it": "Emulsioni siliconiche che abbattono e prevengono la schiuma in concerie, cabine di spruzzatura e trattamento acque.",
+  "ru": "Силиконовые эмульсии, которые подавляют и предотвращают пену на кожевенных заводах, в окрасочных камерах и при водоочистке."
+ },
+ "Silicone finishing for leather": {
+  "it": "Rifinizione siliconica per pelle",
+  "ru": "Силиконовая отделка кожи"
+ },
+ "Silicone emulsions and microemulsions that soften leather and give a smooth feel.": {
+  "it": "Emulsioni e microemulsioni siliconiche che ammorbidiscono la pelle e danno un tatto liscio.",
+  "ru": "Силиконовые эмульсии и микроэмульсии, которые смягчают кожу и дают гладкий гриф."
+ },
+ "Wax emulsions": {
+  "it": "Emulsioni di cera",
+  "ru": "Восковые эмульсии"
+ },
+ "Water-based paraffin, polyethylene, carnauba and beeswax emulsions for finishing.": {
+  "it": "Emulsioni a base acqua di paraffina, polietilene, carnauba e cera d'api per la rifinizione.",
+  "ru": "Водные эмульсии парафина, полиэтилена, карнаубского и пчелиного воска для отделки."
+ },
+ "Water-repellent and anti-stain products": {
+  "it": "Prodotti idrorepellenti e antimacchia",
+  "ru": "Водо- и грязеотталкивающие продукты"
+ },
+ "Water- and oil-repellent agents, including silicone and fluorocarbon chemistries.": {
+  "it": "Agenti idro e oleorepellenti, comprese chimiche siliconiche e fluorocarboniche.",
+  "ru": "Водо- и маслоотталкивающие средства, включая силиконовую и фторуглеродную химию."
+ },
+ "Rubber and plastic": {
+  "it": "Gomma e plastica",
+  "ru": "Резина и пластик"
+ },
+ "Release agents in water-based or solvent form and 100% active fluids; the emulsions stay stable when diluted and are protected against bacteria.": {
+  "it": "Distaccanti a base acqua o solvente e fluidi 100% attivi; le emulsioni restano stabili alla diluizione e sono protette contro i batteri.",
+  "ru": "Разделительные составы на водной основе или на растворителях и жидкости со 100 % активного вещества; эмульсии остаются стабильными при разбавлении и защищены от бактерий."
+ },
+ "Release, slip and polish — water emulsions": {
+  "it": "Distacco, scorrevolezza e lucidatura — emulsioni acquose",
+  "ru": "Разделение, скольжение и полировка — водные эмульсии"
+ },
+ "Water-based silicone emulsions that release moulds and lubricate parts.": {
+  "it": "Emulsioni siliconiche a base acqua che distaccano dagli stampi e lubrificano i pezzi.",
+  "ru": "Силиконовые эмульсии на водной основе для отделения изделий от форм и смазки деталей."
+ },
+ "Paintable silicone": {
+  "it": "Silicone verniciabile",
+  "ru": "Окрашиваемый силикон"
+ },
+ "Silicone emulsion and fluid that can be painted over after treatment.": {
+  "it": "Emulsione e fluido siliconico sovraverniciabili dopo il trattamento.",
+  "ru": "Силиконовая эмульсия и жидкость, после обработки которыми поверхность можно окрашивать."
+ },
+ "Silicone-free, paintable": {
+  "it": "Senza silicone, verniciabile",
+  "ru": "Без силикона, окрашиваемые"
+ },
+ "Water-based silicone-free emulsions that allow painting, screen printing and bonding.": {
+  "it": "Emulsioni a base acqua senza silicone che consentono verniciatura, serigrafia e incollaggio.",
+  "ru": "Бессиликоновые эмульсии на водной основе, допускающие окраску, трафаретную печать и склеивание."
+ },
+ "Silicone fluids": {
+  "it": "Fluidi siliconici",
+  "ru": "Силиконовые жидкости"
+ },
+ "Pure silicone fluids in several viscosities for release and slip.": {
+  "it": "Fluidi siliconici puri in diverse viscosità per distacco e scorrevolezza.",
+  "ru": "Чистые силиконовые жидкости разной вязкости для разделения и скольжения."
+ },
+ "Metalworking": {
+  "it": "Lavorazione dei metalli",
+  "ru": "Металлообработка"
+ },
+ "Antifoams for phosphate degreasing and paint booths that stay effective across a wide range of pH and foaming conditions, and silicone water emulsions for release and lubrication.": {
+  "it": "Antischiuma per sgrassaggio fosfatico e cabine di verniciatura, efficaci in un ampio intervallo di pH e di condizioni di schiuma, ed emulsioni siliconiche acquose per distacco e lubrificazione.",
+  "ru": "Пеногасители для фосфатного обезжиривания и окрасочных камер, эффективные в широком диапазоне pH и условий пенообразования, и водные силиконовые эмульсии для разделения и смазки."
+ },
+ "Foam control in paint booths, phosphate degreasing plants and water-based enamels.": {
+  "it": "Controllo della schiuma in cabine di verniciatura, impianti di sgrassaggio fosfatico e smalti all'acqua.",
+  "ru": "Контроль пены в окрасочных камерах, установках фосфатного обезжиривания и водных эмалях."
+ },
+ "Silicone-based antifoams": {
+  "it": "Antischiuma a base siliconica",
+  "ru": "Пеногасители на силиконовой основе"
+ },
+ "Water-based defoamers, some with levelling or de-aeration, for paints and varnishes.": {
+  "it": "Antischiuma a base acqua, alcuni con effetto livellante o disaerante, per pitture e vernici.",
+  "ru": "Пеногасители на водной основе, некоторые с выравнивающим или деаэрирующим действием, для красок и лаков."
+ },
+ "Lubricants, slip and release agents (water emulsions)": {
+  "it": "Lubrificanti, scivolanti e distaccanti (emulsioni acquose)",
+  "ru": "Смазки, добавки скольжения и разделительные составы (водные эмульсии)"
+ },
+ "Silicone or silicone-free emulsions for lubrication, release or surface preparation before painting.": {
+  "it": "Emulsioni siliconiche o senza silicone per lubrificazione, distacco o preparazione della superficie prima della verniciatura.",
+  "ru": "Силиконовые или бессиликоновые эмульсии для смазки, разделения или подготовки поверхности перед окраской."
+ },
+ "Anhydrous silicone fluids": {
+  "it": "Fluidi siliconici anidri",
+  "ru": "Безводные силиконовые жидкости"
+ },
+ "Pure silicone fluids from 5 to 2,000,000 cSt.": {
+  "it": "Fluidi siliconici puri da 5 a 2.000.000 cSt.",
+  "ru": "Чистые силиконовые жидкости вязкостью от 5 до 2 000 000 сСт."
+ },
+ "Oil & gas": {
+  "it": "Oil & gas",
+  "ru": "Нефть и газ"
+ },
+ "Chemicals and treatment solutions for oil and gas drilling, production, storage and transport, where produced water causes foaming, emulsions, corrosion and bacterial growth.": {
+  "it": "Prodotti chimici e soluzioni di trattamento per la perforazione, la produzione, lo stoccaggio e il trasporto di petrolio e gas, dove l'acqua di produzione causa schiuma, emulsioni, corrosione e crescita batterica.",
+  "ru": "Химические продукты и решения для бурения, добычи, хранения и транспортировки нефти и газа, где пластовая вода вызывает пенообразование, эмульсии, коррозию и рост бактерий."
+ },
+ "Silicone-based agents that suppress foam.": {
+  "it": "Agenti a base siliconica che abbattono la schiuma.",
+  "ru": "Средства на силиконовой основе, подавляющие пену."
+ },
+ "De-emulsifiers": {
+  "it": "Disemulsionanti",
+  "ru": "Деэмульгаторы"
+ },
+ "Agents that break oil-water emulsions.": {
+  "it": "Agenti che rompono le emulsioni olio-acqua.",
+  "ru": "Средства, разрушающие водонефтяные эмульсии."
+ },
+ "Paper, plastic and recycling": {
+  "it": "Carta, plastica e riciclo",
+  "ru": "Бумага, пластик и переработка"
+ },
+ "Silicone and silicone-free antifoams and softeners for the paper industry, and antifoams designed for the pH and temperature conditions of plastic washing.": {
+  "it": "Antischiuma e ammorbidenti siliconici e non siliconici per l'industria cartaria, e antischiuma studiati per le condizioni di pH e temperatura del lavaggio della plastica.",
+  "ru": "Силиконовые и бессиликоновые пеногасители и мягчители для бумажной промышленности и пеногасители, рассчитанные на условия pH и температуры при мойке пластика."
+ },
+ "Antifoams for paper plants (water emulsion)": {
+  "it": "Antischiuma per cartiere (emulsione acquosa)",
+  "ru": "Пеногасители для бумажных фабрик (водная эмульсия)"
+ },
+ "Water-based antifoams for paper production.": {
+  "it": "Antischiuma a base acqua per la produzione della carta.",
+  "ru": "Пеногасители на водной основе для производства бумаги."
+ },
+ "Antifoams, 100% active": {
+  "it": "Antischiuma, 100% attivo",
+  "ru": "Пеногасители, 100 % активного вещества"
+ },
+ "Undiluted antifoams that self-emulsify in water.": {
+  "it": "Antischiuma non diluiti, autoemulsionanti in acqua.",
+  "ru": "Неразбавленные пеногасители, самоэмульгирующиеся в воде."
+ },
+ "Softeners for tissue paper": {
+  "it": "Ammorbidenti per carta tissue",
+  "ru": "Мягчители для бумаги тиссью"
+ },
+ "Softening agents that improve the feel of tissue and paper fibres.": {
+  "it": "Agenti ammorbidenti che migliorano il tatto del tissue e delle fibre di carta.",
+  "ru": "Смягчающие добавки, улучшающие тактильные свойства тиссью и бумажных волокон."
+ },
+ "Water repellents for paper and cardboard": {
+  "it": "Idrorepellenti per carta e cartone",
+  "ru": "Гидрофобизаторы для бумаги и картона"
+ },
+ "Waxes and emulsions that make paper and board water-resistant.": {
+  "it": "Cere ed emulsioni che rendono carta e cartone resistenti all'acqua.",
+  "ru": "Воски и эмульсии, придающие бумаге и картону водостойкость."
+ },
+ "Lubricants, slip and antistatic agents": {
+  "it": "Lubrificanti, scivolanti e antistatici",
+  "ru": "Смазки, добавки скольжения и антистатики"
+ },
+ "Agents that reduce friction, add slip and dissipate static.": {
+  "it": "Agenti che riducono l'attrito, aumentano la scorrevolezza e dissipano le cariche statiche.",
+  "ru": "Средства, которые снижают трение, улучшают скольжение и снимают статический заряд."
+ },
+ "Print": {
+  "it": "Stampa",
+  "ru": "Полиграфия"
+ },
+ "Silicone emulsions for the graphic industry that stay stable and uniform and resist bacteria; used undiluted or mixed with water.": {
+  "it": "Emulsioni siliconiche per l'industria grafica, stabili, uniformi e resistenti ai batteri; si usano tal quali o miscelate con acqua.",
+  "ru": "Силиконовые эмульсии для полиграфии — стабильные, однородные и устойчивые к бактериям; применяются без разбавления или в смеси с водой."
+ },
+ "Antistatics for offset (water emulsion)": {
+  "it": "Antistatici per offset (emulsione acquosa)",
+  "ru": "Антистатики для офсета (водная эмульсия)"
+ },
+ "Silicone or silicone/wax emulsions that reduce static on offset presses.": {
+  "it": "Emulsioni siliconiche o silicone/cera che riducono le cariche statiche sulle macchine offset.",
+  "ru": "Силиконовые или силиконово-восковые эмульсии, снижающие статический заряд на офсетных машинах."
+ },
+ "Antistatic anhydrous fluids": {
+  "it": "Fluidi anidri antistatici",
+  "ru": "Безводные антистатические жидкости"
+ },
+ "Pure silicone fluids at several viscosities.": {
+  "it": "Fluidi siliconici puri in diverse viscosità.",
+  "ru": "Чистые силиконовые жидкости разной вязкости."
+ },
+ "Agriculture": {
+  "it": "Agricoltura",
+  "ru": "Сельское хозяйство"
+ },
+ "Defoamers and wetting products for agricultural formulations that work at low dosage.": {
+  "it": "Antischiuma e bagnanti per formulati agricoli, efficaci a basso dosaggio.",
+  "ru": "Пеногасители и смачиватели для агрохимических рецептур, эффективные при низкой дозировке."
+ },
+ "Antifoams for agricultural formulations": {
+  "it": "Antischiuma per formulati agricoli",
+  "ru": "Пеногасители для агрохимических рецептур"
+ },
+ "Silicone antifoams in water emulsion.": {
+  "it": "Antischiuma siliconici in emulsione acquosa.",
+  "ru": "Силиконовые пеногасители в виде водной эмульсии."
+ },
+ "Wetting and surface-tension levelling agents": {
+  "it": "Agenti bagnanti e livellanti della tensione superficiale",
+  "ru": "Смачиватели и добавки, выравнивающие поверхностное натяжение"
+ },
+ "Silicone polyethers that improve wetting and spreading.": {
+  "it": "Siliconi polieteri che migliorano bagnabilità e distribuzione.",
+  "ru": "Силикон-полиэфиры, улучшающие смачивание и растекание."
+ },
+ "Antifoams for gas plants": {
+  "it": "Antischiuma per impianti a gas",
+  "ru": "Пеногасители для газовых установок"
+ },
+ "Self-emulsifying antifoams for water-based systems.": {
+  "it": "Antischiuma autoemulsionanti per sistemi a base acqua.",
+  "ru": "Самоэмульгирующиеся пеногасители для водных систем."
+ },
+ "Compounds": {
+  "it": "Compound",
+  "ru": "Компаунды"
+ },
+ "Water-free preparations developed in Silitex's laboratories and made at its plant — the core of every Silitex product. They are used as antifoams in detergents, paints, varnishes, glues and water treatment, can be water-soluble or self-emulsifying, and some are the base for emulsions, micro-emulsions and nano-emulsions.": {
+  "it": "Preparati anidri sviluppati nei laboratori Silitex e prodotti nel suo stabilimento — il cuore di ogni prodotto Silitex. Si usano come antischiuma in detergenti, pitture, vernici, colle e trattamento acque, possono essere idrosolubili o autoemulsionanti, e alcuni sono la base di emulsioni, microemulsioni e nanoemulsioni.",
+  "ru": "Безводные составы, разработанные в лабораториях Silitex и произведённые на её заводе, — основа каждого продукта Silitex. Применяются как пеногасители в моющих средствах, красках, лаках, клеях и водоочистке, бывают водорастворимыми или самоэмульгирующимися, а некоторые служат основой для эмульсий, микроэмульсий и наноэмульсий."
+ },
+ "Emulsions": {
+  "it": "Emulsioni",
+  "ru": "Эмульсии"
+ },
+ "A stable way to bring oils, fats and other materials that do not mix with water into water-based systems. Silitex's own equipment emulsifies silicone fluids and compounds, fatty acids, hydrocarbons, reactive silicones and perfumes, and the emulsions can be strongly diluted.": {
+  "it": "Un modo stabile per portare oli, grassi e altri materiali non miscibili con l'acqua nei sistemi a base acqua. Con impianti propri Silitex emulsiona fluidi e compound siliconici, acidi grassi, idrocarburi, siliconi reattivi e profumi, e le emulsioni possono essere fortemente diluite.",
+  "ru": "Стабильный способ ввести масла, жиры и другие не смешивающиеся с водой материалы в водные системы. На собственном оборудовании Silitex эмульгирует силиконовые жидкости и компаунды, жирные кислоты, углеводороды, реактивные силиконы и отдушки; эмульсии можно сильно разбавлять."
+ },
+ "Micro-emulsions": {
+  "it": "Microemulsioni",
+  "ru": "Микроэмульсии"
+ },
+ "Ultra-fine water-based dispersions: the micelles are so small that the product is transparent and dissolves quickly in water, and even normally insoluble polymers disperse fast.": {
+  "it": "Dispersioni ultrafini a base acqua: le micelle sono così piccole che il prodotto è trasparente e si scioglie rapidamente in acqua, e anche polimeri normalmente insolubili si disperdono velocemente.",
+  "ru": "Сверхтонкие дисперсии на водной основе: мицеллы настолько малы, что продукт прозрачен и быстро растворяется в воде, и даже обычно нерастворимые полимеры быстро диспергируются."
+ },
+ "Nano-emulsions": {
+  "it": "Nanoemulsioni",
+  "ru": "Наноэмульсии"
+ },
+ "Water-based polymer dispersions whose droplets are so small that they behave almost like solutions. Silitex keeps working to make them finer in order to improve the active material they carry.": {
+  "it": "Dispersioni polimeriche a base acqua con gocce così piccole da comportarsi quasi come soluzioni. Silitex continua a lavorare per renderle più fini e migliorare così la sostanza attiva che trasportano.",
+  "ru": "Полимерные дисперсии на водной основе с такими мелкими каплями, что они ведут себя почти как растворы. Silitex продолжает работать над тем, чтобы сделать их ещё тоньше и тем самым улучшить активное вещество, которое они несут."
+ },
+ "Research & development": {
+  "it": "Ricerca e sviluppo",
+  "ru": "Исследования и разработки"
+ },
+ "A modern laboratory, chemists and researchers trained in emulsions, micro-emulsions and nanotechnology, and cooperation with research centres.": {
+  "it": "Un laboratorio moderno, chimici e ricercatori specializzati in emulsioni, microemulsioni e nanotecnologie, e collaborazione con centri di ricerca.",
+  "ru": "Современная лаборатория, химики и исследователи, специализирующиеся на эмульсиях, микроэмульсиях и нанотехнологиях, и сотрудничество с исследовательскими центрами."
+ }
+}
