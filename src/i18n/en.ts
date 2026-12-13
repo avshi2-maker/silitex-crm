@@ -3002,4 +3002,6 @@ export const EN: Record<string, string> = {
   "עדכן ב-Hub": "Update in the Hub",
   "שלח ליומן הפרסומים ב-Hub": "Send to the Hub calendar",
   "נשלח ל-Hub": "Sent to the Hub",
+  // v1.62.0 unified logo frame (13.12.2026)
+  "שכבת לוגו (PNG) · Sapirim + Silitex": "Logo frame (PNG) · Sapirim + Silitex",
 };

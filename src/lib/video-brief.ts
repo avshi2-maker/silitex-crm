@@ -1,6 +1,6 @@
-// video-brief.ts (src/lib/video-brief.ts) · created 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 🎬 short-video brief for a published answer — same method as the Content Studio (app/lib/videoBrief.js, 11/12/2026):
+// video-brief.ts (src/lib/video-brief.ts) · updated 13.12.2026 05:20 (Asia/Jerusalem) — v1.62.0 UNIFIED header for every clip: Sapirim logo left, Silitex logo right, no words (the same clip serves every language) · created 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 🎬 short-video brief for a published answer — same method as the Content Studio (app/lib/videoBrief.js, 11/12/2026):
 // the video model gets FOOTAGE ONLY (it invents phones, sites and logos), and the brand frame (logo + title + contact) is a PNG layer baked here. THIN frame (12/12/2026): header 110 px of 720 (was 200) and 210 px of 1920 (was 380), so the footage gets the screen. No music, no voice.
-export const BRAND = { bar: "#1F4E79", sub: "#C9D1D8", logo: "/logos/sapirim.png", title: "ספירים · סיליקונים לתעשייה", subtitle: "כ-35 שנה בסיליקונים בישראל · הפצת Silitex", contact: "avshi@sapirim.com  |  050-5231042  |  www.sapirim.com" };
+export const BRAND = { bar: "#1F4E79", logo: "/logos/sapirim.png", logoRight: "/logos/silitex-wordmark.png", contact: "avshi@sapirim.com  |  050-5231042  |  www.sapirim.com" };
 export type VideoFormat = { id: "16:9" | "9:16"; label: string; W: number; H: number; top: number; bottom: number; keep: string };
 export const FORMATS: VideoFormat[] = [
   { id: "16:9", label: "16:9 · YouTube / Facebook / site", W: 1280, H: 720, top: 110, bottom: 48, keep: "top sixth" },

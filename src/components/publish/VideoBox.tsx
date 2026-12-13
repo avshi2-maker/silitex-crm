@@ -1,17 +1,17 @@
 "use client";
-// VideoBox.tsx (src/components/publish/VideoBox.tsx) · created 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 🎬 short clip for a published answer: ① scene (AI, footage only, editable) → ② ready prompt for the video tool (silent, no text) + copy → ③ thin logo frame PNG → ④ upload the finished clip (browser → Cloudinary) → the site plays it above the answer. Also the base for social posts.
+// VideoBox.tsx (src/components/publish/VideoBox.tsx) · updated 13.12.2026 05:20 (Asia/Jerusalem) — v1.62.0 unified logo frame (Sapirim left · Silitex right, no words): title / subtitle boxes removed · created 12.12.2026 08:20 (Asia/Jerusalem) — v1.60.0 🎬 short clip for a published answer: ① scene (AI, footage only, editable) → ② ready prompt for the video tool (silent, no text) + copy → ③ thin logo frame PNG → ④ upload the finished clip (browser → Cloudinary) → the site plays it above the answer. Also the base for social posts.
 import { useRef, useState } from "react";
 import { inputCls, btnPrimary, btnGhost } from "@/components/ui";
 import { useLang } from "@/i18n";
 import type { Usage } from "@/lib/types";
 import type { SiteAnswer } from "@/lib/site-answers-types";
-import { BRAND, FORMATS, HOW_TO, buildVideoPrompt } from "@/lib/video-brief";
+import { FORMATS, HOW_TO, buildVideoPrompt } from "@/lib/video-brief";
 import { bakeOverlay } from "@/lib/overlay-bake";
 import { uploadDeskFile } from "@/components/desk/upload";
 type Props = { site: SiteAnswer; onSite: (s: SiteAnswer) => void; onScene: (v: string) => void; onUsage: (u: Usage) => void };
 export default function VideoBox({ site, onSite, onScene, onUsage }: Props) {
   const { t: tr } = useLang();
-  const [format, setFormat] = useState<string>("16:9"); const [title, setTitle] = useState(BRAND.title); const [subtitle, setSubtitle] = useState(site.q_he || BRAND.subtitle);
+  const [format, setFormat] = useState<string>("16:9");
   const [busy, setBusy] = useState(""); const [msg, setMsg] = useState(""); const fileRef = useRef<HTMLInputElement>(null);
   const scene = site.video_scene || ""; const prompt = scene ? buildVideoPrompt(scene, format) : "";
   const call = async (body: Record<string, unknown>, tag: string) => {
@@ -26,7 +26,7 @@ export default function VideoBox({ site, onSite, onScene, onUsage }: Props) {
   const copy = () => { navigator.clipboard.writeText(prompt).then(() => setMsg("✓ " + tr("הועתק"))).catch(() => setMsg("⚠")); };
   const frame = async () => {
     setBusy("frame"); setMsg("");
-    try { const b = await bakeOverlay(title, subtitle, format); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "sapirim-video-frame-" + format.replace(":", "x") + ".png"; a.click(); }
+    try { const b = await bakeOverlay(format); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "sapirim-video-frame-" + format.replace(":", "x") + ".png"; a.click(); }
     catch { setMsg("⚠ " + tr("יצירת שכבת הלוגו נכשלה")); }
     setBusy("");
   };
@@ -48,13 +48,9 @@ export default function VideoBox({ site, onSite, onScene, onUsage }: Props) {
       {scene && <>
         <textarea className={inputCls} dir="ltr" rows={3} value={scene} onChange={(e) => onScene(e.target.value)} aria-label={tr("סצנה (אנגלית, צילום בלבד)")} />
         <pre className="whitespace-pre-wrap text-sm bg-ink-900 text-white rounded-lg p-3" dir="ltr">{prompt}</pre>
-        <div className="grid md:grid-cols-2 gap-2">
-          <input className={inputCls} dir="rtl" value={title} onChange={(e) => setTitle(e.target.value)} aria-label={tr("כותרת בשכבת הלוגו")} />
-          <input className={inputCls} dir="rtl" value={subtitle} onChange={(e) => setSubtitle(e.target.value)} aria-label={tr("תת-כותרת בשכבת הלוגו")} />
-        </div>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className={btnPrimary} onClick={copy}>📋 {tr("העתק פרומפט")}</button>
-          <button type="button" className={btnGhost} disabled={!!busy} onClick={frame}>{busy === "frame" ? "⏳" : "⬇"} {tr("שכבת לוגו דקה (PNG)")}</button>
+          <button type="button" className={btnGhost} disabled={!!busy} onClick={frame}>{busy === "frame" ? "⏳" : "⬇"} {tr("שכבת לוגו (PNG) · Sapirim + Silitex")}</button>
           <input ref={fileRef} type="file" accept="video/mp4,video/quicktime,video/webm" className="hidden" onChange={(e) => upload(e.target.files?.[0])} />
           <button type="button" className={btnGhost} disabled={!!busy} onClick={() => fileRef.current?.click()}>{busy === "clip" ? "⏳" : "⬆"} {site.video_url ? tr("החלף סרטון") : tr("העלה את הסרטון המוכן")}</button>
           {site.video_url && <button type="button" className={btnGhost} disabled={!!busy} onClick={() => call({ action: "clip", url: "" }, "clip")}>✖ {tr("הסר סרטון")}</button>}
