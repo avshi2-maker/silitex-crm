@@ -3411,4 +3411,7 @@ export const RU: Record<string, string> = {
   "Sapirim checks": "Проверит Sapirim",
   "PDF files only": "Только файлы PDF",
   "Product not recognised — Sapirim will file it": "Продукт не распознан — разместит Sapirim",
+  // 15.12.2026 v1.76.0 ↩ reply in the Latest box
+  "התשובה שלך נשלחה": "Ваш ответ отправлен",
+  "ענה ל-Silitex": "Ответить Silitex",
 };

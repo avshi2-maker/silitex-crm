@@ -3401,4 +3401,7 @@ export const IT: Record<string, string> = {
   "Sapirim checks": "Verifica Sapirim",
   "PDF files only": "Solo file PDF",
   "Product not recognised — Sapirim will file it": "Prodotto non riconosciuto — lo archivia Sapirim",
+  // 15.12.2026 v1.76.0 ↩ reply in the Latest box
+  "התשובה שלך נשלחה": "La tua risposta è stata inviata",
+  "ענה ל-Silitex": "Rispondi a Silitex",
 };

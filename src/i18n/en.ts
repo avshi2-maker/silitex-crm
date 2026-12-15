@@ -3098,4 +3098,7 @@ export const EN: Record<string, string> = {
   "נסח תשובה באנגלית": "Draft the reply in English",
   "תשובה / שאלת המשך באותו שרשור": "Reply / follow-up in the same thread",
   "שלח ל-Silitex": "Send to Silitex",
+  // 15.12.2026 v1.76.0 ↩ reply in the Latest box
+  "התשובה שלך נשלחה": "Your reply was sent",
+  "ענה ל-Silitex": "Reply to Silitex",
 };
