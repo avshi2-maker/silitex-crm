@@ -3362,4 +3362,10 @@ export const IT: Record<string, string> = {
   "דפי TDS / SDS של מוצר שאינו באתר": "schede TDS / SDS di un prodotto non presente sul sito",
   // 13.12.2026 v1.72.0 👁 My Desk summary line
   "כניסה אחרונה לפורטל": "Ultimo accesso al portale",
+  // 15.12.2026 v1.73.0 My day: customers / shared portal
+  "תצוגת היום שלי": "Vista della mia giornata",
+  "המכירות שלי — לקוחות": "Le mie vendite — clienti",
+  "הפורטל המשותף — Silitex": "Portale condiviso — Silitex",
+  "כאן רק מה שמגיע מהפורטל המשותף: תשובות של Federica ו-Eleonora שמחכות לטיפול שלך, ומיילים ל-Silitex בלי תשובה.": "Solo ciò che arriva dal portale condiviso: le risposte di Federica ed Eleonora che attendono una tua azione e le mail a Silitex senza risposta.",
+  "פתח את הדסק שלי": "Apri il mio Desk",
 };
