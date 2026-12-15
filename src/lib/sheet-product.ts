@@ -1,4 +1,4 @@
-// sheet-product.ts (src/lib/sheet-product.ts) · created 13.12.2026 17:20 (Asia/Jerusalem) — v1.71.0 🏷 PRODUCT NAME ON EVERY SHEET (server side — it holds the whole catalogue). sheetProduct(): which website product a TDS / SDS file belongs to — by the Silitex code in the file name ("… - E595 (EN_rev.16)"), then by the product name (Italian spelling folded: CICLO… = CYCLO…, DIMETHI… = DIMETI…). A sheet of a product that is not on the website still gets its own name, read from the file name. One rule for the library, the checklist, www.sapirim.com/<lang>/documents and the product pages.
+// sheet-product.ts (src/lib/sheet-product.ts) · updated 15.12.2026 12:40 (Asia/Jerusalem) — v1.81.1 a name typed by hand also finds the one website product that starts with it · created 13.12.2026 17:20 (Asia/Jerusalem) — v1.71.0 🏷 PRODUCT NAME ON EVERY SHEET (server side — it holds the whole catalogue). sheetProduct(): which website product a TDS / SDS file belongs to — by the Silitex code in the file name ("… - E595 (EN_rev.16)"), then by the product name (Italian spelling folded: CICLO… = CYCLO…, DIMETHI… = DIMETI…). A sheet of a product that is not on the website still gets its own name, read from the file name. One rule for the library, the checklist, www.sapirim.com/<lang>/documents and the product pages.
 import { P_PRODUCTS, type PProduct } from "@/portal/data";
 export type SheetProduct = { product: string; slug: string };
 const norm = (s: string) => " " + s.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim() + " ";
@@ -25,4 +25,6 @@ export function sheetProduct(file: string, given = "", trust = false): SheetProd
   return hit ? { product: hit.product, slug: hit.slug } : { product: given.trim() || sheetName(file), slug: "" };
 }
 /** a name set by hand in the CRM: linked to the product page when it is a website product */
-export function setByHand(name: string): SheetProduct { const p = exactProduct(name); return p ? { product: p.product, slug: p.slug } : { product: name.trim().slice(0, 80), slug: "" }; }
+/** a name typed by hand without picking from the list: the ONE website product whose name starts with it ("SILICONE FLUIDS" → "SILICONE FLUIDS (PDMS)"); two candidates = no guess */
+function startsOne(name: string): PProduct | undefined { const n = name.toUpperCase().replace(/\s+/g, " ").trim(); if (n.length < 5) return undefined; const c = P_PRODUCTS.filter((x) => x.product.toUpperCase().startsWith(n + " ") || x.product.toUpperCase().startsWith(n + "(")); return c.length === 1 ? c[0] : undefined; }
+export function setByHand(name: string): SheetProduct { const p = exactProduct(name) || startsOne(name); return p ? { product: p.product, slug: p.slug } : { product: name.trim().slice(0, 80), slug: "" }; }
