@@ -3421,4 +3421,8 @@ export const IT: Record<string, string> = {
   "אשר ושמור במחירון": "Conferma e salva",
   "לא עכשיו": "Non ora",
   "השמירה: מחירון + היסטוריית מחירים + סימון התזכורות. המחירים פנימיים בלבד.": "Salvataggio: listino + storico prezzi + promemoria spuntati. I prezzi restano interni.",
+  "תוקף: מלאי נוכחי / אצווה חדשה": "Validità: stock attuale / nuovo lotto",
+  "תוקף המחיר": "Validità del prezzo",
+  "שני מחירים לאותו מוצר ואותה אריזה: מלא תוקף שונה לכל אחד (מלאי נוכחי / אצווה חדשה) או בטל סימון של אחד.": "Due prezzi per lo stesso prodotto e imballo: indica una validità diversa per ciascuno (stock attuale / nuovo lotto) o deseleziona uno.",
+  "הסוכן קרא את התשובות, תיקן את שם המוצר לפי קוד Silitex והשאיר מסומן רק מה שבטוח. אפשר לתקן שם, אריזה, תוקף ומחיר. כש-Silitex נותנת שני מחירים לאותה אריזה (מלאי נוכחי / אצווה חדשה) — כל מחיר נשמר עם התוקף ותאריך ההצעה שלו. שום דבר לא נשמר לפני האישור.": "L'agente ha letto le risposte, ha messo ogni prezzo sul prodotto giusto tramite il codice Silitex e ha lasciato selezionato solo ciò che è sicuro. Puoi correggere nome, imballo, validità e prezzo. Quando Silitex dà due prezzi per lo stesso imballo (stock attuale / nuovo lotto), ognuno è salvato con la propria validità e data dell'offerta. Nulla è salvato prima della tua conferma.",
 };
