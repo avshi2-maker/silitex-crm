@@ -1,5 +1,5 @@
 "use client";
-// VoiceAnswer.tsx (src/components/desk/VoiceAnswer.tsx) · created 15.12.2026 07:10 (Asia/Jerusalem) — v1.75.0 🎤 ANSWER BY VOICE on a Desk question (Federica, Eleonora, the Silitex lab): record up to 3 minutes in any language → the recording goes straight to the file store → a small request returns the text (what we heard + English) → it lands in the answer box, where it can be corrected, and the recording is attached. Nothing is sent before "Send answer". The note under the button says what voice is NOT for: data and safety sheets.
+// VoiceAnswer.tsx (src/components/desk/VoiceAnswer.tsx) · updated 15.12.2026 07:25 (Asia/Jerusalem) — v1.75.1 the recording is stored as a plain file (always accepted) · created 15.12.2026 07:10 (Asia/Jerusalem) — v1.75.0 🎤 ANSWER BY VOICE on a Desk question (Federica, Eleonora, the Silitex lab): record up to 3 minutes in any language → the recording goes straight to the file store → a small request returns the text (what we heard + English) → it lands in the answer box, where it can be corrected, and the recording is attached. Nothing is sent before "Send answer". The note under the button says what voice is NOT for: data and safety sheets.
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n";
 import { uploadDeskFile } from "./upload";
@@ -20,7 +20,7 @@ export default function VoiceAnswer({ qid, disabled, onDone }: { qid: string; di
       const type = (mime || "audio/webm").split(";")[0]; const ext = /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm";
       const blob = new Blob(parts.current, { type }); if (blob.size < 1500) throw new Error(tr("The recording is empty. Please try again."));
       const d = new Date(); const name = "voice-answer-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "." + ext;
-      const up = await uploadDeskFile(qid, new File([blob], name, { type: /mp4|m4a|aac/.test(type) ? "audio/mp4" : type }));
+      const up = await uploadDeskFile(qid, new File([blob], name, { type: /mp4|m4a|aac/.test(type) ? "audio/mp4" : type }), true);
       const r = await fetch("/api/desk/voice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: up.url }) }); const j = await r.json();
       if (!r.ok || !j.text) throw new Error(j.error || tr("The recording could not be read. Please try again or type the answer."));
       setGot({ heard: String(j.heard || ""), en: String(j.en || ""), langName: String(j.langName || "") }); onDone(String(j.text), up);
