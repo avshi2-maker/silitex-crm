@@ -3368,4 +3368,12 @@ export const IT: Record<string, string> = {
   "הפורטל המשותף — Silitex": "Portale condiviso — Silitex",
   "כאן רק מה שמגיע מהפורטל המשותף: תשובות של Federica ו-Eleonora שמחכות לטיפול שלך, ומיילים ל-Silitex בלי תשובה.": "Solo ciò che arriva dal portale condiviso: le risposte di Federica ed Eleonora che attendono una tua azione e le mail a Silitex senza risposta.",
   "פתח את הדסק שלי": "Apri il mio Desk",
+  // 15.12.2026 v1.74.0 🆕 latest from Silitex
+  "האחרונות מ-Federica ו-Eleonora": "Ultime da Federica ed Eleonora",
+  "עדיין אין תשובות או מסמכים.": "Ancora nessuna risposta o scheda.",
+  "ענתה בדסק": "ha risposto sul Desk",
+  "העלתה מסמכים": "ha caricato schede",
+  "פתח בדסק שלי": "Apri nel mio Desk",
+  "פתח מסמכים טכניים": "Apri Documenti tecnici",
+  "הצג עוד": "Mostra altro",
 };

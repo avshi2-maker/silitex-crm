@@ -35,10 +35,6 @@
     {
       "path": "/api/cron/note-alarm",
       "schedule": "23 * * * *"
-    },
-    {
-      "path": "/api/cron/desk-weekly",
-      "schedule": "0 16 * * 5"
     }
   ],
   "$schema": "https://openapi.vercel.sh/vercel.json",
