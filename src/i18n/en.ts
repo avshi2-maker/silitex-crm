@@ -3101,4 +3101,7 @@ export const EN: Record<string, string> = {
   // 15.12.2026 v1.76.0 ↩ reply in the Latest box
   "התשובה שלך נשלחה": "Your reply was sent",
   "ענה ל-Silitex": "Reply to Silitex",
+  // 15.12.2026 v1.77.0 🎯 reply recipient
+  "לשלוח אל": "Send to",
+  "שתיהן": "Both",
 };
