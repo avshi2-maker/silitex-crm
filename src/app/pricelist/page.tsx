@@ -1,10 +1,11 @@
 "use client";
-// page.tsx (src/app/pricelist/page.tsx) · updated 13.12.2026 16:20 (Asia/Jerusalem) — v1.68.2 💶 /pricelist?doc=<document id>&ref=SPR-… opens the quote reader with the text of a Desk file that holds prices · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 💶 /pricelist?desk=<question>&ref=SPR-… opens the quote reader pre-filled with that Desk answer · created 13.11.2026 13:35 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: every catalogue name (239) + quoted extras · INCI · CAS · packs × €/kg · RDA · TDS / MSDS · PO ref · price age · landed cost · 📥 AI quote reader · Excel + export bar
+// page.tsx (src/app/pricelist/page.tsx) · updated 15.12.2026 10:20 (Asia/Jerusalem) — v1.78.0 💶 the price agent card (new Silitex prices waiting for one confirm) · updated 13.12.2026 16:20 (Asia/Jerusalem) — v1.68.2 💶 /pricelist?doc=<document id>&ref=SPR-… opens the quote reader with the text of a Desk file that holds prices · updated 12.12.2026 07:40 (Asia/Jerusalem) — v1.59.0 💶 /pricelist?desk=<question>&ref=SPR-… opens the quote reader pre-filled with that Desk answer · created 13.11.2026 13:35 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: every catalogue name (239) + quoted extras · INCI · CAS · packs × €/kg · RDA · TDS / MSDS · PO ref · price age · landed cost · 📥 AI quote reader · Excel + export bar
 import { useEffect, useMemo, useState } from "react";
 import { Card, H1, Badge, Stat, inputCls, btnGhost } from "@/components/ui";
 import ExportBar from "@/components/ExportBar";
 import PriceEditor from "@/components/pricelist/PriceEditor";
 import PasteQuote, { type QuoteInit } from "@/components/pricelist/PasteQuote";
+import PriceAgentCard from "@/components/pricelist/PriceAgentCard";
 import { mergeList, emptyRow, bestPack, ageOf, AGE_TONE, AGE_HE, eur, poLink, casOk, CATALOG_NAMES, type ListRow, type PriceRow } from "@/lib/pricelist";
 import { emitSave } from "@/lib/save-signal";
 import { fmtDate } from "@/lib/format";
@@ -72,6 +73,7 @@ export default function PriceListPage() {
         </div>
         <div className="flex flex-wrap gap-1.5">{fBtn("priced", tr("💶 עם מחיר"))}{fBtn("unpriced", tr("ללא מחיר"))}{fBtn("stale", tr("⏳ מחיר מתיישן"))}{fBtn("nocas", tr("חסר CAS"))}{fBtn("nodocs", tr("חסר TDS/MSDS"))}{fBtn("extra", tr("לא בקטלוג 2026"))}<span className="text-xs text-slate-500 self-center ms-2">{list.length} / {all.length}</span></div>
       </Card>
+      <PriceAgentCard onSaved={load} />
       {paste && <PasteQuote key={quote ? "desk" : "manual"} initial={quote || undefined} all={all} onApply={async (rows) => { const ok = await save(rows); if (ok) setPaste(false); return ok; }} />}
       <Card className="p-0 overflow-x-auto">
         <table className="w-full text-sm">

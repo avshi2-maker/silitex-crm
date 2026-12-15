@@ -3104,4 +3104,18 @@ export const EN: Record<string, string> = {
   // 15.12.2026 v1.77.0 🎯 reply recipient
   "לשלוח אל": "Send to",
   "שתיהן": "Both",
+  // 15.12.2026 v1.78.0 💶 price agent
+  "המחירים החדשים לא נטענו — רענן את הדף": "The new prices did not load — refresh the page",
+  "מחירים נשמרו במחירון": "prices saved to the price list",
+  "תזכורות סומנו": "reminders ticked off",
+  "בודק אם הגיעו מחירים חדשים מ-Silitex…": "Checking for new prices from Silitex…",
+  "מחירים חדשים מ-Silitex": "New prices from Silitex",
+  "מחכים לאישור שלך": "waiting for your OK",
+  "קורא עוד תשובות…": "Reading more answers…",
+  "הסוכן קרא את התשובות, תיקן את שם המוצר לפי קוד Silitex והשאיר מסומן רק מה שבטוח. אפשר לתקן שם, אריזה ומחיר. שום דבר לא נשמר לפני האישור.": "The agent read the answers, put each price on the right product by its Silitex code, and ticked only what is sure. You can correct a name, pack or price. Nothing is saved before you confirm.",
+  "לא למחירון": "Not for the price list",
+  "לכלול במחירון": "Include in the price list",
+  "אשר ושמור במחירון": "Confirm and save",
+  "לא עכשיו": "Not now",
+  "השמירה: מחירון + היסטוריית מחירים + סימון התזכורות. המחירים פנימיים בלבד.": "Saving: price list + price history + reminders ticked. Prices stay internal.",
 };

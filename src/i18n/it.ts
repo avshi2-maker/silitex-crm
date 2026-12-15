@@ -3407,4 +3407,18 @@ export const IT: Record<string, string> = {
   // 15.12.2026 v1.77.0 🎯 reply recipient
   "לשלוח אל": "Invia a",
   "שתיהן": "Entrambe",
+  // 15.12.2026 v1.78.0 💶 price agent
+  "המחירים החדשים לא נטענו — רענן את הדף": "I nuovi prezzi non sono stati caricati — aggiorna la pagina",
+  "מחירים נשמרו במחירון": "prezzi salvati nel listino",
+  "תזכורות סומנו": "promemoria spuntati",
+  "בודק אם הגיעו מחירים חדשים מ-Silitex…": "Controllo se ci sono nuovi prezzi da Silitex…",
+  "מחירים חדשים מ-Silitex": "Nuovi prezzi da Silitex",
+  "מחכים לאישור שלך": "in attesa del tuo OK",
+  "קורא עוד תשובות…": "Leggo altre risposte…",
+  "הסוכן קרא את התשובות, תיקן את שם המוצר לפי קוד Silitex והשאיר מסומן רק מה שבטוח. אפשר לתקן שם, אריזה ומחיר. שום דבר לא נשמר לפני האישור.": "L'agente ha letto le risposte, ha messo ogni prezzo sul prodotto giusto tramite il codice Silitex e ha spuntato solo ciò che è certo. Puoi correggere nome, confezione o prezzo. Nulla viene salvato prima della conferma.",
+  "לא למחירון": "Non per il listino",
+  "לכלול במחירון": "Includi nel listino",
+  "אשר ושמור במחירון": "Conferma e salva",
+  "לא עכשיו": "Non ora",
+  "השמירה: מחירון + היסטוריית מחירים + סימון התזכורות. המחירים פנימיים בלבד.": "Salvataggio: listino + storico prezzi + promemoria spuntati. I prezzi restano interni.",
 };
