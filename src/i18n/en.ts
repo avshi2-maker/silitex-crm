@@ -3093,4 +3093,9 @@ export const EN: Record<string, string> = {
   "פתח בדסק שלי": "Open in My Desk",
   "פתח מסמכים טכניים": "Open Technical documents",
   "הצג עוד": "Show more",
+  // 15.12.2026 v1.75.0 ✨ reply with AI · 📥 bulk drop · 🎤 voice answers
+  "מה לענות? שורה אחת בעברית — ה-AI ינסח באנגלית (השורה עצמה לא נשלחת)": "What to reply? One line in Hebrew — the AI writes it in English (the line itself is not sent)",
+  "נסח תשובה באנגלית": "Draft the reply in English",
+  "תשובה / שאלת המשך באותו שרשור": "Reply / follow-up in the same thread",
+  "שלח ל-Silitex": "Send to Silitex",
 };

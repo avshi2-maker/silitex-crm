@@ -1,11 +1,12 @@
 "use client";
-// QCard.tsx (src/components/desk/QCard.tsx) · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 a follow-up question shows the earlier questions and answers of the same thread above it · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 file links open through fileHref (PDF 401 fix) · updated 09.12.2026 06:30 (Asia/Jerusalem) — v1.51.1 question keeps its paragraphs · 09.12.2026 05:55 — v1.50.0 🔗 question links as buttons · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
+// QCard.tsx (src/components/desk/QCard.tsx) · updated 15.12.2026 07:10 (Asia/Jerusalem) — v1.75.0 🎤 answer by voice (VoiceAnswer): the text lands in the answer box, the recording is attached · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 a follow-up question shows the earlier questions and answers of the same thread above it · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 file links open through fileHref (PDF 401 fix) · updated 09.12.2026 06:30 (Asia/Jerusalem) — v1.51.1 question keeps its paragraphs · 09.12.2026 05:55 — v1.50.0 🔗 question links as buttons · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
 import { fileHref } from "@/lib/desk-types";
 import LinkChips from "./LinkChips";
 import { useRef, useState } from "react";
 import Ticker from "./Ticker";
 import { useLang } from "@/i18n";
 import { uploadDeskFile } from "./upload";
+import VoiceAnswer from "./VoiceAnswer";
 import { isPending, stamp, type DeskQ } from "@/lib/desk-types";
 import type { FqFile } from "@/lib/fq-types";
 const btn = "min-h-[44px] px-4 rounded-xl border border-ink-900 bg-white text-sm hover:bg-slate-50 disabled:opacity-40";
@@ -47,6 +48,7 @@ export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) 
         </div>)}
       {(open || edit) && (
         <div className="space-y-2">
+          {open && <VoiceAnswer qid={q.id} disabled={!!busy} onDone={(t, f) => { setText((x) => (x.trim() ? x.trim() + "\n\n" : "") + t); setFiles((x) => [...x, f]); }} />}
           <label className="block text-sm font-semibold">{tr("Your answer")}<textarea className="mt-1 w-full border rounded-xl p-3 text-base font-normal bg-white focus:outline-none focus:ring-2 focus:ring-brand-500" rows={3} placeholder={tr("Type here, in English or Italian. A short answer is fine.")} value={text} onChange={(e) => setText(e.target.value)} /></label>
           {files.length > 0 && <div className="flex flex-wrap gap-2 text-sm">{files.map((f) => <span key={f.url} className="px-2 py-1 rounded-lg bg-white border">📎 {f.name}</span>)}</div>}
           <input ref={pick} type="file" multiple className="hidden" onChange={(e) => attach(e.target.files)} />
