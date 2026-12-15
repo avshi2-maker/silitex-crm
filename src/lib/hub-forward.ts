@@ -1,4 +1,4 @@
-// hub-forward.ts (src/lib/hub-forward.ts) · updated 20.11.2026 08:55 (Asia/Jerusalem) — v1.21.0 ✉️ forwardMailsToHub (non-Silitex Outlook mail → Hub /api/wa/mail) · created 08.11.2026 11:50 — v1.7.0
+// hub-forward.ts (src/lib/hub-forward.ts) · updated 15.12.2026 10:50 (Asia/Jerusalem) — v1.79.0 🇮🇹 nudgeHubAnswer(): a new Silitex answer → Hub phone push · updated 20.11.2026 08:55 (Asia/Jerusalem) — v1.21.0 ✉️ forwardMailsToHub (non-Silitex Outlook mail → Hub /api/wa/mail) · created 08.11.2026 11:50 — v1.7.0
 // 📲 WhatsApp → Sapirim Hub: every customer WhatsApp message (already normalised, media already on Cloudinary) is sent to the Hub,
 // which sorts it to the right CRM (Silitex / Marble Art sinks / Artfloor / AI Architect / NutriClinic / epoxy).
 // Returns null when the Hub is not configured or not reachable → the caller files it the old way (never lose a message).
@@ -22,4 +22,9 @@ export async function forwardMailsToHub(mails: { id: string; from: string; name:
     const j = await r.json().catch(() => ({})) as { ok?: boolean; result?: Record<string, number> };
     return r.ok && j.ok ? Object.entries(j.result || {}).map(([k, v]) => k + " " + v).join("/") || "0" : "failed " + r.status;
   } catch { return "unreachable"; }
+}
+/** 🇮🇹 a new answer from Silitex (Desk answer / uploaded sheets) → the Hub pushes Avshi's phone at once (and once more if still open a day later). Best effort: the Hub's hourly alarm is the safety net. */
+export async function nudgeHubAnswer(taskId: string, title: string): Promise<boolean> {
+  const key = process.env.HUB_WA_KEY; if (!key) return false;
+  try { const r = await fetch(HUB_URL() + "/api/silitex/answer", { method: "POST", headers: { "content-type": "application/json", "x-hub-wa-key": key }, body: JSON.stringify({ id: taskId, title }), signal: AbortSignal.timeout(12000), cache: "no-store" }); return r.ok; } catch { return false; }
 }

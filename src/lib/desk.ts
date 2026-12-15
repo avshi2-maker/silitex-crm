@@ -1,6 +1,6 @@
-// desk.ts (src/lib/desk.ts) · updated 15.12.2026 07:30 (Asia/Jerusalem) — v1.77.0 a reply / follow-up can be addressed: Federica, Eleonora or both (followUp who) · updated 13.12.2026 18:10 (Asia/Jerusalem) — v1.71.1 a Desk question that names its project in the text ("#SPR-0002 …") belongs to that project — the answer with the sample pickup details was missing from the project card and from the sample order · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 followUp (another question in the SAME thread after an answer) · closeDone (issue closed, time-stamped) · resendQ (reminder mail now) · markSeen (read stamp when the partner opens her Desk) · editQ edits the waiting follow-up · reopen returns an answered issue to 'answered' · updated 11.12.2026 12:55 (Asia/Jerusalem) — v1.55.1 projectsByLead: a question linked only to a customer shows that customer's #SPR project · updated 09.12.2026 05:55 (Asia/Jerusalem) — v1.50.0 🔗 links on a question (https only, max 6) — stored in x.links, shown to Federica as buttons · 09.12.2026 05:40 — v1.49.0 editQ (question text / for whom / topic) + setClosed (remove from the list = status 'closed', kept in the register and restorable; never a hard delete) · 08.12.2026 10:20 — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
+// desk.ts (src/lib/desk.ts) · updated 15.12.2026 10:50 (Asia/Jerusalem) — v1.79.0 a reply in the thread or closing it ticks the 'answered' reminders of that question (no second Hub push) · updated 15.12.2026 07:30 (Asia/Jerusalem) — v1.77.0 a reply / follow-up can be addressed: Federica, Eleonora or both (followUp who) · updated 13.12.2026 18:10 (Asia/Jerusalem) — v1.71.1 a Desk question that names its project in the text ("#SPR-0002 …") belongs to that project — the answer with the sample pickup details was missing from the project card and from the sample order · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 followUp (another question in the SAME thread after an answer) · closeDone (issue closed, time-stamped) · resendQ (reminder mail now) · markSeen (read stamp when the partner opens her Desk) · editQ edits the waiting follow-up · reopen returns an answered issue to 'answered' · updated 11.12.2026 12:55 (Asia/Jerusalem) — v1.55.1 projectsByLead: a question linked only to a customer shows that customer's #SPR project · updated 09.12.2026 05:55 (Asia/Jerusalem) — v1.50.0 🔗 links on a question (https only, max 6) — stored in x.links, shown to Federica as buttons · 09.12.2026 05:40 — v1.49.0 editQ (question text / for whom / topic) + setClosed (remove from the list = status 'closed', kept in the register and restorable; never a hard delete) · 08.12.2026 10:20 — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 server only · SILITEX DESK on the existing open-questions register (lib/fq.ts, no new table): list for Federica / Avshi, answer, "we don't have this", forward to Eleonora by e-mail, new question. Every step is written to the row's date-stamped log.
 import { listFq, saveFq } from "./fq";
-import { fileAnswer } from "./desk-file";
+import { fileAnswer, closeDeskTasks } from "./desk-file";
 import { deskMail, ELEONORA, DESK_URL } from "./desk-mail";
 import { forMe } from "./desk-types";
 import type { Fq, FqFile, FqPrio } from "./fq-types";
@@ -74,7 +74,8 @@ export async function followUp(id: string, q: string, he = "", who = ""): Promis
   const round = { q: f.x?.follow?.q || f.q, he: f.x?.follow ? f.x.follow.he || "" : f.x?.he || "", a: f.answer, by: f.x?.by || "Silitex", asked_at: f.x?.follow?.at || f.asked[0] || f.created_at, answered_at: f.answered_at };
   let n: Fq = { ...f, who: who ? whoOf(who) : f.who, status: "asked", answer: "", answered_at: null, x: { ...(f.x || {}), thread: [...(f.x?.thread || []), round].slice(-12), follow: { q: text, he: String(he || "").slice(0, 2000), at: now() }, fresh: true, seen: {}, closed_at: undefined } };
   n = log(n, "Avshi", "follow-up question asked (round " + ((n.x?.thread || []).length + 1) + ")");
-  const w = await saveFq([n]); return "error" in w ? { error: w.error } : { ok: true, q: n };
+  const w = await saveFq([n]); if ("error" in w) return { error: w.error };
+  await closeDeskTasks(id).catch(() => 0); return { ok: true, q: n };
 }
 /** owner only: the answer closes the issue — status "closed" with a time stamp (kept, can be reopened) */
 export async function closeDone(id: string): Promise<{ ok: true; q: Fq } | { error: string }> {
@@ -82,7 +83,8 @@ export async function closeDone(id: string): Promise<{ ok: true; q: Fq } | { err
   if (f.status !== "answered") return { error: "only an answered question can be closed as done" };
   let n: Fq = { ...f, status: "closed", x: { ...(f.x || {}), closed_at: now() } };
   n = log(n, "Avshi", "issue closed");
-  const w = await saveFq([n]); return "error" in w ? { error: w.error } : { ok: true, q: n };
+  const w = await saveFq([n]); if ("error" in w) return { error: w.error };
+  await closeDeskTasks(id).catch(() => 0); return { ok: true, q: n };
 }
 /** owner only: a waiting question again in front of Silitex — marked NEW, read stamps cleared, a short reminder mail to the shared mailbox now */
 export async function resendQ(id: string): Promise<{ ok: true; q: Fq; mailed: boolean } | { error: string }> {
