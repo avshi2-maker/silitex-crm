@@ -1,11 +1,12 @@
 "use client";
-// ProductBrowser.tsx (src/portal/components/ProductBrowser.tsx) · updated 08.12.2026 12:35 (Asia/Jerusalem) — v1.41.0 sector / section / product type shown in the page language · created 08.12.2026 12:25 — v1.40.0 FAST FILTER for all catalogue products on /products: search box + family tabs (antifoams open a second row of tabs) + sector chips. Every row links to the product page, the sector catalogue PDF and a WhatsApp request for the TDS / SDS. /products?f=antifoam opens straight on the antifoams list.
+// ProductBrowser.tsx (src/portal/components/ProductBrowser.tsx) · updated 15.12.2026 12:20 (Asia/Jerusalem) — v1.81.0 ⬇ TDS / SDS download buttons on the card when the product has published sheets; else the WhatsApp request; the catalogue link names its sector · updated 08.12.2026 12:35 (Asia/Jerusalem) — v1.41.0 sector / section / product type shown in the page language · created 08.12.2026 12:25 — v1.40.0 FAST FILTER for all catalogue products on /products: search box + family tabs (antifoams open a second row of tabs) + sector chips. Every row links to the product page, the sector catalogue PDF and a WhatsApp request for the TDS / SDS. /products?f=antifoam opens straight on the antifoams list.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CONTACT, type PLang } from "../config";
 import { FAMS, AF_SUBS, PF, sectorName, sectionName, typeName } from "../families";
 export type PRow = { slug: string; product: string; code: string; sector: string; section: string; type: string; active: string; text: string; inci: string; pdf: string; fam: string; sub: string };
-export default function ProductBrowser({ lang, rows }: { lang: PLang; rows: PRow[] }) {
+export type PDocs = Record<string, { id: string; kind: string }[]>;
+export default function ProductBrowser({ lang, rows, docs = {} }: { lang: PLang; rows: PRow[]; docs?: PDocs }) {
   const [q, setQ] = useState(""); const [fam, setFam] = useState(""); const [sub, setSub] = useState(""); const [sector, setSector] = useState("");
   useEffect(() => { const p = new URLSearchParams(window.location.search); const f = p.get("f") || ""; if (FAMS.some((x) => x.key === f)) setFam(f); const s = p.get("s") || ""; if (AF_SUBS.some((x) => x.key === s)) setSub(s); }, []);
   const l = (k: string) => PF[k][lang];
@@ -40,7 +41,7 @@ export default function ProductBrowser({ lang, rows }: { lang: PLang; rows: PRow
           <div className="flex flex-wrap items-baseline gap-x-2"><Link dir="ltr" href={"/" + lang + "/products/" + r.slug} className="font-bold text-brand-700 underline">{r.product}</Link><span className="text-xs text-slate-500">{r.code}</span><span className="text-xs text-slate-500">{[typeName(r.type, lang), r.active && r.active + "% " + l("active")].filter(Boolean).join(" · ")}</span></div>
           <div className="text-xs text-slate-500" dir="auto">{sectionName(r.section, lang)} · {sectorName(r.sector, lang)}</div>
           <div className="text-sm text-slate-700 line-clamp-2" dir="ltr">{r.text}</div>
-          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">{r.pdf && <a href={"/catalogues/" + r.pdf} target="_blank" rel="nofollow noopener" className="underline">{l("cat")}</a>}<a href={wa(r.product)} target="_blank" rel="nofollow noopener" className="underline">{l("tds")}</a></div>
+          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">{(docs[r.slug] || []).map((d) => <a key={d.id} href={"/" + lang + "/documents/file/" + d.id} download className="inline-flex items-center min-h-[32px] px-2.5 rounded-md bg-brand-500 text-white font-bold" dir="ltr">⬇ {d.kind}</a>)}{!(docs[r.slug] || []).length && <a href={wa(r.product)} target="_blank" rel="nofollow noopener" className="underline">{l("tds")}</a>}{r.pdf && <a href={"/catalogues/" + r.pdf} target="_blank" rel="nofollow noopener" className="underline text-slate-600">{l("cat").replace("{s}", sectorName(r.sector, lang))}</a>}</div>
         </li>))}</ul>
     </div>
   );

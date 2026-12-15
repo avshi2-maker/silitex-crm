@@ -1,4 +1,4 @@
-// families.ts (src/portal/families.ts) · created 08.12.2026 12:25 (Asia/Jerusalem) — v1.40.0 product families for the fast filter on /products (205 products): family from the catalogue section name; antifoams get a second level (silicone · polyether-modified · silicone-free · powder · eco · special uses). Client-safe (no data imports).
+// families.ts (src/portal/families.ts) · updated 15.12.2026 12:20 (Asia/Jerusalem) — v1.81.0 product card links say what they are: the sector catalogue by name, and "no data sheet on the site yet" on the WhatsApp request · created 08.12.2026 12:25 (Asia/Jerusalem) — v1.40.0 product families for the fast filter on /products (205 products): family from the catalogue section name; antifoams get a second level (silicone · polyether-modified · silicone-free · powder · eco · special uses). Client-safe (no data imports).
 import type { PLang } from "./config";
 type T = Record<PLang, string>;
 export const FAMS: { key: string; name: T }[] = [
@@ -42,8 +42,8 @@ export const PF: Record<string, T> = {
   all: { he: "הכול", en: "All", ru: "Все", it: "Tutti" },
   shown: { he: "מוצרים מוצגים", en: "products shown", ru: "продуктов показано", it: "prodotti mostrati" },
   none: { he: "אין מוצר מתאים לסינון הזה.", en: "No product matches this filter.", ru: "Нет продуктов по этому фильтру.", it: "Nessun prodotto corrisponde a questo filtro." },
-  cat: { he: "קטלוג (PDF)", en: "Catalogue (PDF)", ru: "Каталог (PDF)", it: "Catalogo (PDF)" },
-  tds: { he: "בקשת TDS / SDS", en: "Request TDS / SDS", ru: "Запросить TDS / SDS", it: "Richiedi TDS / SDS" },
+  cat: { he: "קטלוג {s} 2026 — כל מוצרי התחום (PDF)", en: "{s} catalogue 2026 — all products of the sector (PDF)", ru: "Каталог «{s}» 2026 — все продукты сектора (PDF)", it: "Catalogo {s} 2026 — tutti i prodotti del settore (PDF)" },
+  tds: { he: "אין עדיין דף נתונים באתר — בקש TDS / SDS בוואטסאפ", en: "No data sheet on the site yet — request TDS / SDS on WhatsApp", ru: "Листа данных на сайте пока нет — запросить TDS / SDS в WhatsApp", it: "Scheda non ancora sul sito — richiedi TDS / SDS su WhatsApp" },
   tdsText: { he: "שלום אבשי, אבקש דף נתונים טכני (TDS) וגיליון בטיחות (SDS) למוצר: ", en: "Hello Avshi, please send the technical data sheet (TDS) and safety data sheet (SDS) for: ", ru: "Здравствуйте, Авши! Прошу прислать TDS и SDS на продукт: ", it: "Buongiorno Avshi, vorrei ricevere TDS e SDS del prodotto: " },
   active: { he: "פעיל", en: "active", ru: "актив.", it: "attivo" },
   clear: { he: "נקה סינון", en: "Clear filter", ru: "Сбросить", it: "Azzera filtro" },
