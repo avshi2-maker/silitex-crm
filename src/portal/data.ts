@@ -1,8 +1,9 @@
-// data.ts (src/portal/data.ts) · updated 08.12.2026 17:25 (Asia/Jerusalem) — v1.46.0 each presentation page in the sitemap · 08.12.2026 12:50 — v1.42.0 /presentations in the sitemap · 08.12.2026 11:30 — v1.38.0 + 3 public-only industries from the Silitex site (leather · oil & gas · print) → 14 · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 industriesFor(lang): cosmetics first, the rest alphabetical in the page language · 20.10.2026 19:05 (Asia/Jerusalem) — no food-grade product pages (CPL 250 FOOD) · 20.10.2026 17:55 (Asia/Jerusalem) — + Italian industry names · 16:30 — + /complementary /flooring · 13:50 — + /group /ai in sitemap · 18.10.2026 17:50 — PUBLIC PORTAL data, built from the same files as the CRM (catalogue 2026, offsets table, FAQ, industry lines). Public-safe: no customer records, no owner strategy, no Israel market pitch, no food sector (on hold).
+// data.ts (src/portal/data.ts) · updated 22.12.2026 07:58 (Asia/Jerusalem) — v1.92.1 catalogue sentences waiting for Silitex are held back (public-text.ts) · updated 08.12.2026 17:25 (Asia/Jerusalem) — v1.46.0 each presentation page in the sitemap · 08.12.2026 12:50 — v1.42.0 /presentations in the sitemap · 08.12.2026 11:30 — v1.38.0 + 3 public-only industries from the Silitex site (leather · oil & gas · print) → 14 · 06.12.2026 11:40 (Asia/Jerusalem) — v1.28.0 industriesFor(lang): cosmetics first, the rest alphabetical in the page language · 20.10.2026 19:05 (Asia/Jerusalem) — no food-grade product pages (CPL 250 FOOD) · 20.10.2026 17:55 (Asia/Jerusalem) — + Italian industry names · 16:30 — + /complementary /flooring · 13:50 — + /group /ai in sitemap · 18.10.2026 17:50 — PUBLIC PORTAL data, built from the same files as the CRM (catalogue 2026, offsets table, FAQ, industry lines). Public-safe: no customer records, no owner strategy, no Israel market pitch, no food sector (on hold).
 import offsets from "@/data/offsets.json";
 import { TALKS } from "./presentations";
 import faq from "@/data/faq.json";
 import { CAT26, type CatRow } from "@/lib/catalog";
+import { publicRow } from "./public-text";
 import { INDUSTRIES } from "@/config/industries";
 import { industryLine, QUESTIONS } from "@/lib/industry-lines";
 import type { PLang } from "./config";
@@ -26,12 +27,12 @@ export const isExtraInd = (key: string) => P_EXTRA.some((e) => e.key === key);
 export const P_INDUSTRIES: PInd[] = [...INDUSTRIES.filter((i) => i.key !== "food" && IND_NAMES[i.key]).map((i) => ({ key: i.key, name: { he: i.he, en: IND_NAMES[i.key].en, ru: IND_NAMES[i.key].ru, it: IND_NAMES[i.key].it } })), ...P_EXTRA];
 /** display order (Avshi 06/12/2026): cosmetics first, the rest alphabetical in the page language */
 export const industriesFor = (lang: PLang): PInd[] => [...P_INDUSTRIES.filter((i) => i.key === "cosm"), ...P_INDUSTRIES.filter((i) => i.key !== "cosm").sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang))];
-export const industryRows = (key: string) => industryLine(key).rows;
+export const industryRows = (key: string) => industryLine(key).rows.map(publicRow);
 export const industryQuestions = (key: string) => QUESTIONS[key] || [];
 // ── products (catalogue 2026, food sector excluded), one page per product name
 export type PProduct = CatRow & { slug: string };
 const seen = new Set<string>();
-export const P_PRODUCTS: PProduct[] = CAT26.filter((r) => r.sector !== "Food & Agri" && !/\bfood\b/i.test(r.product)).filter((r) => { const k = r.product.toUpperCase().trim(); if (seen.has(k)) return false; seen.add(k); return true; }).map((r) => ({ ...r, slug: slugify(r.product + (r.code ? "-" + r.code : "")) }));
+export const P_PRODUCTS: PProduct[] = CAT26.filter((r) => r.sector !== "Food & Agri" && !/\bfood\b/i.test(r.product)).filter((r) => { const k = r.product.toUpperCase().trim(); if (seen.has(k)) return false; seen.add(k); return true; }).map((r) => ({ ...publicRow(r), slug: slugify(r.product + (r.code ? "-" + r.code : "")) }));
 export const productBySlug = (s: string) => P_PRODUCTS.find((p) => p.slug === s);
 export const productSlugFor = (name: string) => P_PRODUCTS.find((p) => p.product.toUpperCase() === name.toUpperCase().trim())?.slug;
 export const P_SECTORS = Array.from(new Set(P_PRODUCTS.map((p) => p.sector)));
