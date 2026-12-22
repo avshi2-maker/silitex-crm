@@ -6,6 +6,7 @@ import { liveArticles } from "@/lib/site-articles";
 import { publicDocs } from "@/lib/desk-docs";
 import { TECH_FACTS } from "@/portal/tech-facts";
 import { productSlugFor } from "@/portal/data";
+import { FACT_DAY } from "@/portal/tech-table";
 /** the day the portal's fixed content (catalogue, texts, page layout) last changed — bump it with every such change. Pages with their own date (a product with newly published sheets, an article) use the later of the two. A real <lastmod> is what tells Google / the Hub re-index agent which pages to read again. */
 const CONTENT_DAY = "2026-12-15";
 export const revalidate = 300;
@@ -14,7 +15,7 @@ export async function GET() {
   const docDay = new Map<string, string>(); let lastDoc = "";
   for (const d of await publicDocs().catch(() => [])) { const at = String(d.published_at || "").slice(0, 10); if (!at) continue; lastDoc = later(lastDoc, at); if (d.slug) docDay.set(d.slug, later(docDay.get(d.slug) || "", at)); }
   for (const f of TECH_FACTS) { const s = productSlugFor(f.product); if (s) docDay.set(s, later(docDay.get(s) || "", f.day)); }
-  const dayOf = (path: string) => (path === "/products" ? later(day, lastDoc) : path.startsWith("/products/") ? later(day, docDay.get(path.slice(10)) || "") : day);
+  const dayOf = (path: string) => (path === "/tech-data" ? later(day, FACT_DAY) : path === "/products" ? later(later(day, lastDoc), FACT_DAY) : path.startsWith("/products/") ? later(day, docDay.get(path.slice(10)) || "") : day);
   const urls = allPortalPaths().flatMap((path) => PORTAL_LANGS.map((l) => "<url><loc>" + PORTAL_URL + "/" + l + path + "</loc><lastmod>" + dayOf(path) + "</lastmod>" + PORTAL_LANGS.map((a) => '<xhtml:link rel="alternate" hreflang="' + a + '" href="' + PORTAL_URL + "/" + a + path + '"/>').join("") + "</url>"));
   const alt = (path: string) => PORTAL_LANGS.map((a) => '<xhtml:link rel="alternate" hreflang="' + a + '" href="' + PORTAL_URL + "/" + a + path + '"/>').join("");
   urls.push(...PORTAL_LANGS.map((l) => "<url><loc>" + PORTAL_URL + "/" + l + "/articles</loc><lastmod>" + day + "</lastmod>" + alt("/articles") + "</url>"));

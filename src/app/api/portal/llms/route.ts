@@ -4,6 +4,7 @@ import { TALKS } from "@/portal/presentations";
 import { P_FAMILIES, P_PRODUCTS, industriesFor } from "@/portal/data";
 import { PITCH } from "@/portal/pitch";
 import { SX_TECH } from "@/portal/silitexSite";
+import { FACT_SLUGS } from "@/portal/tech-table";
 export function GET() {
   const u = (p: string) => PORTAL_URL + "/en" + p; const he = (p: string) => PORTAL_URL + "/he" + p;
   const inds = industriesFor("en"); const p = PITCH.en;
@@ -24,6 +25,7 @@ export function GET() {
     "- [Alternatives to known codes](" + u("/alternatives") + "): " + P_FAMILIES.length + " product families mapping Dow/DOWSIL/XIAMETER, Wacker, Momentive, Shin-Etsu, Evonik, Elkem codes to the Silitex equivalent",
     "- [Find an alternative by competitor code](" + u("/codes") + ")",
     "- [Products](" + u("/products") + "): " + P_PRODUCTS.length + " products with INCI, active matter, application and compliance",
+    "- [Technical data](" + u("/tech-data") + "): " + FACT_SLUGS.length + " products in one table from the manufacturer's TDS / SDS: CAS numbers, viscosity, pH, density, hazard class, D4/D5/D6 status, transport class; searchable by CAS number",
     "- [Antifoams](" + u("/products?f=antifoam") + "): the largest family in the range (silicone, polyether-modified, silicone-free, powder, eco-friendly and special-use antifoams), filterable by type and sector",
     ...TALKS.map((t) => "- [" + t.title.en + "](" + u("/presentations/" + t.key) + "): " + t.points.map((p) => p.h.en).join("; ")),
     "- [Technologies](" + u("/technologies") + "): " + SX_TECH.map((t) => t.title.en).join(", "),
