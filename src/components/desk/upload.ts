@@ -1,8 +1,8 @@
 "use client";
-// upload.ts (src/components/desk/upload.ts) · updated 15.12.2026 07:25 (Asia/Jerusalem) — v1.75.1 asFile: store the bytes as they are (voice recordings — the media pipeline refuses some browser audio) · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 PDF / Office files upload as raw (always open) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 answer file → Cloudinary DIRECT (signed by /api/desk/sign); returns {name, url}. Max 20 MB.
+// upload.ts (src/components/desk/upload.ts) · updated 23.12.2026 12:00 (Asia/Jerusalem) — v1.94.0 size limit per call · updated 15.12.2026 07:25 (Asia/Jerusalem) — v1.75.1 asFile: store the bytes as they are (voice recordings — the media pipeline refuses some browser audio) · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 PDF / Office files upload as raw (always open) · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 answer file → Cloudinary DIRECT (signed by /api/desk/sign); returns {name, url}. Max 20 MB.
 import type { FqFile } from "@/lib/fq-types";
-export async function uploadDeskFile(id: string, file: File, asFile = false): Promise<FqFile> {
-  if (file.size > 20 * 1024 * 1024) throw new Error("File is larger than 20 MB");
+export async function uploadDeskFile(id: string, file: File, asFile = false, maxMb = 20): Promise<FqFile> {
+  if (file.size > maxMb * 1024 * 1024) throw new Error("File is larger than " + maxMb + " MB");
   const s = await fetch("/api/desk/sign", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
   const p = await s.json(); if (!s.ok) throw new Error(p.error || "sign " + s.status);
   const fd = new FormData(); fd.append("file", file, file.name);
