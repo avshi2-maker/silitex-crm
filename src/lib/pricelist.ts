@@ -1,4 +1,4 @@
-// pricelist.ts (src/lib/pricelist.ts) · updated 15.12.2026 11:10 (Asia/Jerusalem) — v1.80.0 Pack.validity (which stock / batch / period a price belongs to) · created 13.11.2026 13:20 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: types, catalogue merge (all 239 names), price age, landed-cost calculator
+// pricelist.ts (src/lib/pricelist.ts) · updated 23.12.2026 11:55 (Asia/Jerusalem) — v1.93.0 keyOf keeps the decimal point (EVERSIL 3.5 ≠ EVERSIL 35, 6.0 ≠ 60) · updated 15.12.2026 11:10 (Asia/Jerusalem) — v1.80.0 Pack.validity (which stock / batch / period a price belongs to) · created 13.11.2026 13:20 (Asia/Jerusalem) — v1.11.0 💶 Silitex price list: types, catalogue merge (all 239 names), price age, landed-cost calculator
 // The truth list of names = the 5 Silitex catalogues 2026 (CAT26). DB table price_list holds only what we KNOW: quotes, INCI/CAS fixes, RDA, TDS/SDS links, PO ref.
 // A quoted product that is not in the catalogues (e.g. H 380) is still listed — flagged "לא בקטלוג".
 import { CAT26, PDFS } from "@/lib/catalog";
@@ -14,7 +14,7 @@ export type PriceRow = {
 export type ListRow = PriceRow & { inCatalog: boolean; catCode: string; catInci: string; catalogPdf: string; inDb: boolean };
 
 /** stable key of a product name: "H 160", "h160", "H 160 [PO425]" → "H160" */
-export function keyOf(name: string): string { return name.toUpperCase().replace(/\[.*?\]|\(.*?\)/g, "").replace(/[^A-Z0-9]/g, ""); }
+export function keyOf(name: string): string { return name.toUpperCase().replace(/\[.*?\]|\(.*?\)/g, "").replace(/(\d)[.,](\d)/g, "$1P$2").replace(/[^A-Z0-9]/g, ""); }
 
 type Cat = { product: string; code: string; sectors: string[]; inci: string };
 const CATS: Cat[] = (() => {

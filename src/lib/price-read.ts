@@ -1,4 +1,4 @@
-// price-read.ts (src/lib/price-read.ts) · updated 15.12.2026 11:10 (Asia/Jerusalem) — v1.80.0 validity per price line (current stock vs new batch) · created 15.12.2026 10:20 (Asia/Jerusalem) — v1.78.0 server only · the Silitex quote reader (moved out of /api/pricelist/parse so the price agent uses the very same reading): a quote / Desk answer → product × pack × €/kg lines.
+// price-read.ts (src/lib/price-read.ts) · updated 23.12.2026 11:45 (Asia/Jerusalem) — v1.93.0 names of attached files are part of the text · updated 15.12.2026 11:10 (Asia/Jerusalem) — v1.80.0 validity per price line (current stock vs new batch) · created 15.12.2026 10:20 (Asia/Jerusalem) — v1.78.0 server only · the Silitex quote reader (moved out of /api/pricelist/parse so the price agent uses the very same reading): a quote / Desk answer → product × pack × €/kg lines.
 import { ask } from "./ai";
 import type { Usage } from "./types";
 export type QuoteLine = { product: string; code: string; pack_label: string; kg: number; eur_kg: number; validity?: string; incoterm: string; countertype: string; inci: string; cas: string; note: string };
@@ -12,7 +12,7 @@ Rules:
 - incoterm as written (EXW, FCA, DAP…), else "".
 - countertype = the competitor product it replaces, if stated (e.g. "XIAMETER OFX-8040"), else "".
 - inci / cas ONLY if written in the mail. Never invent INCI or CAS.
-- note = short English note: what the product is for, low cyclics, samples, TDS/MSDS attached or pending.
+- note = short English note: what the product is for, low cyclics, samples. A list "FILES ATTACHED TO THE ANSWER" shows the sheets that DID come with it: never write that a listed sheet is missing.
 - The quote date is ${at}.`;
 export async function readQuote(text: string, at: string): Promise<{ lines: QuoteLine[]; usage: Usage; raw: string }> {
   const { text: out, usage } = await ask(PROMPT(at), text.slice(0, 12000), 2000, "en");
