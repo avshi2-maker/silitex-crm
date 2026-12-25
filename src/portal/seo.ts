@@ -1,4 +1,4 @@
-// seo.ts (src/portal/seo.ts) · updated 25.12.2026 18:15 (Asia/Jerusalem) — v1.96.0 🌍 en / it / ru: company texts speak to customers worldwide (no 'Israel'), phone as +972 · updated 22.12.2026 07:20 (Asia/Jerusalem) — v1.90.0 productLd takes extra properties (CAS, HS, viscosity…) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 + videoLd (VideoObject for the short clips: Google video results) · updated 08.12.2026 17:25 (Asia/Jerusalem) — v1.46.0 + articleLd for the presentation pages · 08.12.2026 13:25 — v1.43.1 home page title no longer repeats the brand twice · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 Organization JSON-LD: description + slogan (supply pitch) · 20.10.2026 17:55 (Asia/Jerusalem) — it_IT locale · 18.10.2026 17:55 — PUBLIC PORTAL metadata: title/description, canonical on PORTAL_URL, hreflang alternates (he/en/ru + x-default), Open Graph; JSON-LD builders (Organization, Product, FAQPage, BreadcrumbList).
+// seo.ts (src/portal/seo.ts) · updated 25.12.2026 18:35 (Asia/Jerusalem) — v1.96.1 🌍 x-default = English · updated 25.12.2026 18:15 (Asia/Jerusalem) — v1.96.0 🌍 en / it / ru: company texts speak to customers worldwide (no 'Israel'), phone as +972 · updated 22.12.2026 07:20 (Asia/Jerusalem) — v1.90.0 productLd takes extra properties (CAS, HS, viscosity…) · updated 13.12.2026 07:10 (Asia/Jerusalem) — v1.63.0 + videoLd (VideoObject for the short clips: Google video results) · updated 08.12.2026 17:25 (Asia/Jerusalem) — v1.46.0 + articleLd for the presentation pages · 08.12.2026 13:25 — v1.43.1 home page title no longer repeats the brand twice · 06.12.2026 12:35 (Asia/Jerusalem) — v1.29.1 Organization JSON-LD: description + slogan (supply pitch) · 20.10.2026 17:55 (Asia/Jerusalem) — it_IT locale · 18.10.2026 17:55 — PUBLIC PORTAL metadata: title/description, canonical on PORTAL_URL, hreflang alternates (he/en/ru + x-default), Open Graph; JSON-LD builders (Organization, Product, FAQPage, BreadcrumbList).
 import type { Metadata } from "next";
 import { PORTAL_URL, PORTAL_LANGS, CONTACT, type PLang } from "./config";
 import { pt } from "./i18n";
@@ -6,7 +6,7 @@ import { PITCH } from "./pitch";
 export function meta(lang: PLang, path: string, title: string, description: string): Metadata {
   const url = PORTAL_URL + "/" + lang + path;
   const languages: Record<string, string> = Object.fromEntries(PORTAL_LANGS.map((l) => [l, PORTAL_URL + "/" + l + path]));
-  languages["x-default"] = PORTAL_URL + "/he" + path;
+  languages["x-default"] = PORTAL_URL + "/en" + path;
   const brand = pt(lang, "brand");
   return { title: title === brand ? brand : title + " · " + brand, description: description.slice(0, 300), alternates: { canonical: url, languages }, openGraph: { title, description: description.slice(0, 300), url, siteName: "Sapirim", locale: lang === "he" ? "he_IL" : lang === "ru" ? "ru_RU" : lang === "it" ? "it_IT" : "en_US", type: "website" } };
 }
