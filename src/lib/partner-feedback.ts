@@ -1,5 +1,7 @@
-// partner-feedback.ts (src/lib/partner-feedback.ts) · updated 09.12.2026 16:05 (Asia/Jerusalem) — v1.53.0 a reply or Done also closes the ⏰ Hub task (sh_tasks note24:<id>) · 09.12.2026 15:45 — v1.52.0 💬 reply inside the portal: replyFeedback (reply + replied_at, columns reply / reply_by), notesFor(partner) for her Desk, partnerNotes() for /mydesk; mail link → /mydesk · 19.10.2026 12:05 — + deleteFeedback (owner) · 13.10.2026 07:20 — server only. "Ask Sapirim" notes from Silitex partners: Supabase partner_feedback + email via Resend to FORMS_TO (avshi@sapirim.com). Owner can mark replied.
+// partner-feedback.ts (src/lib/partner-feedback.ts) · updated 25.12.2026 17:50 (Asia/Jerusalem) — v1.95.0 🤝 shareNote, sharedNotes (column shared) · updated 09.12.2026 16:05 (Asia/Jerusalem) — v1.53.0 a reply or Done also closes the ⏰ Hub task (sh_tasks note24:<id>) · 09.12.2026 15:45 — v1.52.0 💬 reply inside the portal: replyFeedback (reply + replied_at, columns reply / reply_by), notesFor(partner) for her Desk, partnerNotes() for /mydesk; mail link → /mydesk · 19.10.2026 12:05 — + deleteFeedback (owner) · 13.10.2026 07:20 — server only. "Ask Sapirim" notes from Silitex partners: Supabase partner_feedback + email via Resend to FORMS_TO (avshi@sapirim.com). Owner can mark replied.
 import { serviceClient } from "./server-data";
+import { nextShare } from "./desk-types";
+import type { DeskShare } from "./fq-types";
 export type Feedback = { partner: string; page: string; topic?: string; message: string; lang?: string };
 const TO = process.env.FORMS_TO || "avshi@sapirim.com";
 const FROM = process.env.FORMS_FROM || "Silitex Israel <onboarding@resend.dev>";
@@ -35,19 +37,33 @@ export async function deleteFeedback(id: number) {
   const { error } = await sb.from("partner_feedback").delete().eq("id", id);
   return !error;
 }
-export type Note = { id: number; at: string; partner: string; page: string; topic: string | null; message: string; reply: string | null; reply_by: string | null; replied_at: string | null };
-const COLS = "id, at, partner, page, topic, message, reply, reply_by, replied_at";
+export type Note = { id: number; at: string; partner: string; page: string; topic: string | null; message: string; reply: string | null; reply_by: string | null; replied_at: string | null; shared?: DeskShare | null };
+const COLS = "id, at, partner, page, topic, message, reply, reply_by, replied_at, shared";
 /** owner: notes sent by Silitex partners (not Avshi's own notes or tests), newest first */
 export async function partnerNotes(): Promise<Note[]> {
   const sb = serviceClient(); if (!sb) return [];
   const { data } = await sb.from("partner_feedback").select(COLS).in("partner", ["federica", "eleonora"]).order("at", { ascending: false }).limit(60);
   return (data || []) as Note[];
 }
-/** partner: her own notes and Avshi's replies */
+/** partner: her own notes and Avshi's replies + notes her colleague shared with her */
 export async function notesFor(partner: string): Promise<Note[]> {
   const sb = serviceClient(); if (!sb) return [];
-  const { data } = await sb.from("partner_feedback").select(COLS).eq("partner", partner.toLowerCase()).order("at", { ascending: false }).limit(20);
-  return (data || []) as Note[];
+  const { data } = await sb.from("partner_feedback").select(COLS).in("partner", ["federica", "eleonora"]).order("at", { ascending: false }).limit(200);
+  const me = partner.toLowerCase();
+  return ((data || []) as Note[]).filter((n) => n.partner === me || n.shared?.to.toLowerCase() === me).slice(0, 30);
+}
+/** 🤝 her own note + Avshi's reply, shown to her colleague too (or taken back) */
+export async function shareNote(id: number, partner: string, on: boolean, note = ""): Promise<Note | string> {
+  const sb = serviceClient(); if (!sb) return "not saved";
+  const { data } = await sb.from("partner_feedback").select(COLS).eq("id", id).maybeSingle(); if (!data) return "note not found";
+  const s = nextShare({ who: (data as Note).partner }, partner, on, note); if (typeof s === "string") return s;
+  const w = await sb.from("partner_feedback").update({ shared: s }).eq("id", id).select(COLS).single(); return w.error ? "not saved" : (w.data as Note);
+}
+/** notes shared inside Silitex — for the morning mail */
+export async function sharedNotes(): Promise<{ to: string; at: string }[]> {
+  const sb = serviceClient(); if (!sb) return [];
+  const { data } = await sb.from("partner_feedback").select("shared").not("shared", "is", null).limit(200);
+  return ((data || []) as { shared: DeskShare }[]).map((r) => ({ to: r.shared.to, at: r.shared.at }));
 }
 export async function replyFeedback(id: number, reply: string, by = "Avshi"): Promise<Note | null> {
   const sb = serviceClient(); if (!sb) return null;

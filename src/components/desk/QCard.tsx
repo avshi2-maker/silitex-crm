@@ -1,6 +1,7 @@
 "use client";
-// QCard.tsx (src/components/desk/QCard.tsx) · updated 23.12.2026 12:00 (Asia/Jerusalem) — v1.94.0 📎 files that came with the question / follow-up · updated 15.12.2026 16:10 (Asia/Jerusalem) — v1.83.0 🔗 web addresses in a question / follow-up / answer are clickable links · updated 15.12.2026 07:10 (Asia/Jerusalem) — v1.75.0 🎤 answer by voice (VoiceAnswer): the text lands in the answer box, the recording is attached · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 a follow-up question shows the earlier questions and answers of the same thread above it · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 file links open through fileHref (PDF 401 fix) · updated 09.12.2026 06:30 (Asia/Jerusalem) — v1.51.1 question keeps its paragraphs · 09.12.2026 05:55 — v1.50.0 🔗 question links as buttons · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
+// QCard.tsx (src/components/desk/QCard.tsx) · updated 25.12.2026 17:50 (Asia/Jerusalem) — v1.95.0 🤝 share with the colleague · updated 23.12.2026 12:00 (Asia/Jerusalem) — v1.94.0 📎 files that came with the question / follow-up · updated 15.12.2026 16:10 (Asia/Jerusalem) — v1.83.0 🔗 web addresses in a question / follow-up / answer are clickable links · updated 15.12.2026 07:10 (Asia/Jerusalem) — v1.75.0 🎤 answer by voice (VoiceAnswer): the text lands in the answer box, the recording is attached · updated 13.12.2026 12:10 (Asia/Jerusalem) — v1.64.0 🧵 a follow-up question shows the earlier questions and answers of the same thread above it · updated 11.12.2026 11:40 (Asia/Jerusalem) — v1.53.2 file links open through fileHref (PDF 401 fix) · updated 09.12.2026 06:30 (Asia/Jerusalem) — v1.51.1 question keeps its paragraphs · 09.12.2026 05:55 — v1.50.0 🔗 question links as buttons · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · created 06.12.2026 17:30 (Asia/Jerusalem) — v1.30.0 📬 ONE question on Federica's desk: NEW (amber) or PENDING (grey) colour, date-stamp ticker, answer box, attach file, "ask a colleague" (e-mail to Eleonora), "we don't have this", visible Send button. Answered = green, can be corrected.
 import { fileHref } from "@/lib/desk-types";
+import ShareBox from "./ShareBox";
 import LinkChips from "./LinkChips";
 import FileChips from "./FileChips";
 import LinkText from "./LinkText";
@@ -9,10 +10,10 @@ import Ticker from "./Ticker";
 import { useLang } from "@/i18n";
 import { uploadDeskFile } from "./upload";
 import VoiceAnswer from "./VoiceAnswer";
-import { isPending, stamp, type DeskQ } from "@/lib/desk-types";
+import { isPending, soloOf, stamp, type DeskQ } from "@/lib/desk-types";
 import type { FqFile } from "@/lib/fq-types";
 const btn = "min-h-[44px] px-4 rounded-xl border border-ink-900 bg-white text-sm hover:bg-slate-50 disabled:opacity-40";
-export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) => void }) {
+export default function QCard({ q, onChange, me = "" }: { q: DeskQ; onChange: (q: DeskQ) => void; me?: string }) {
   const { t: tr } = useLang();
   const [text, setText] = useState(""); const [files, setFiles] = useState<FqFile[]>([]); const [busy, setBusy] = useState(""); const [err, setErr] = useState(""); const [edit, setEdit] = useState(false);
   const pick = useRef<HTMLInputElement>(null); const open = isPending(q);
@@ -21,6 +22,7 @@ export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) 
     try { const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: q.id, ...body }) }); const j = await r.json(); if (!r.ok || !j.item) throw new Error(j.error || "not saved"); setText(""); setFiles([]); setEdit(false); onChange(j.item as DeskQ); }
     catch (e: unknown) { setErr(e instanceof Error ? e.message : "error"); } finally { setBusy(""); }
   };
+  const share = async (on: boolean, note: string): Promise<string> => { try { const r = await fetch("/api/desk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: on ? "share" : "unshare", id: q.id, note }) }); const j = await r.json(); if (!r.ok || !j.item) return j.error || "not saved"; onChange(j.item as DeskQ); return ""; } catch { return "not saved"; } };
   const attach = async (list: FileList | null) => { if (!list?.length) return; setBusy("file"); setErr(""); try { const add: FqFile[] = []; for (const f of Array.from(list).slice(0, 4)) add.push(await uploadDeskFile(q.id, f)); setFiles((x) => [...x, ...add]); } catch (e: unknown) { setErr(e instanceof Error ? e.message : "upload failed"); } finally { setBusy(""); if (pick.current) pick.current.value = ""; } };
   const tone = !open ? "border-emerald-400 bg-emerald-50/40" : q.fresh ? "border-amber-500 bg-amber-50" : "border-slate-300 bg-white";
   return (
@@ -44,6 +46,7 @@ export default function QCard({ q, onChange }: { q: DeskQ; onChange: (q: DeskQ) 
       {q.follow && <div className="rounded-xl border-2 border-amber-400 bg-amber-50 p-3"><div className="text-xs font-bold text-amber-900">↪ {tr("Follow-up question")} · {stamp(q.follow.at)}</div><div className={"leading-snug whitespace-pre-line " + (open ? "text-xl font-bold text-ink-900" : "text-lg font-semibold text-slate-800")}><LinkText text={q.follow.q} /></div><FileChips files={q.follow.files} /></div>}
       <LinkChips links={q.links} />
       <Ticker q={q} />
+      <ShareBox solo={soloOf(q.who)} me={me} share={q.share} onSend={share} />
       {!open && !edit && (
         <div className="space-y-2">
           <div className="rounded-xl bg-white border p-3 text-[15px] whitespace-pre-wrap"><LinkText text={q.answer} /><div className="text-xs text-slate-500 mt-1">— {q.by || "Silitex"}, {stamp(q.answered_at)}{q.kb && " · " + tr("saved to the knowledge base")}</div></div>

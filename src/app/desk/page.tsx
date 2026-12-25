@@ -1,5 +1,5 @@
 "use client";
-// page.tsx (src/app/desk/page.tsx) · updated 09.12.2026 15:45 (Asia/Jerusalem) — v1.52.0 💬 her notes to Avshi + his replies under 'Your question to Avshi' · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered tabs on top (FedTabs) replace the three side cards · 07.12.2026 10:15 — v1.33.0 + 📰 Articles card · 06.12.2026 18:40 — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
+// page.tsx (src/app/desk/page.tsx) · updated 25.12.2026 17:50 (Asia/Jerusalem) — v1.95.0 🤝 a question the colleague shared is in her own list · updated 09.12.2026 15:45 (Asia/Jerusalem) — v1.52.0 💬 her notes to Avshi + his replies under 'Your question to Avshi' · updated 08.12.2026 10:20 (Asia/Jerusalem) — v1.37.0 items "For Federica / Eleonora / both": own items on top, the rest folded; morning mail split by person + articles · updated 08.12.2026 09:20 (Asia/Jerusalem) — v1.35.0 partner side in EN / IT / RU, never Hebrew · updated 07.12.2026 11:45 (Asia/Jerusalem) — v1.34.0 four numbered tabs on top (FedTabs) replace the three side cards · 07.12.2026 10:15 — v1.33.0 + 📰 Articles card · 06.12.2026 18:40 — v1.32.0 + 🎯 Focus map card · 06.12.2026 17:45 — v1.30.1 + direct buttons: equivalents, catalogue, Ask AI, website knowledge · created 06.12.2026 17:30 — v1.30.0 📬 SILITEX DESK — Federica's side (partner login; the owner sees the same page as a preview): strip "at your own pace", NEW questions first (amber), then PENDING (grey), then answered (green); date-stamp ticker on each; her own question to Avshi; link to the prospect review.
 import MyNotes from "@/components/desk/MyNotes";
 import FedTabs from "@/components/desk/FedTabs";
 import { useLang } from "@/i18n";
@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import QCard from "@/components/desk/QCard";
 import AskAvshi from "@/components/desk/AskAvshi";
-import { isPending, forMe, type DeskQ } from "@/lib/desk-types";
+import { isPending, seesIt, type DeskQ } from "@/lib/desk-types";
 const OPEN = [
   { href: "/offsets", icon: "🌍", t: "Global equivalents", d: "Competitor grade → Silitex equivalent, with INCI checks." },
   { href: "/products", icon: "📕", t: "Catalogue 2026", d: "Your sector catalogues, searchable; PDFs inside." },
@@ -22,7 +22,7 @@ export default function DeskPage() {
   const change = (q: DeskQ) => setItems((x) => (x || []).map((y) => (y.id === q.id ? q : y)));
   const rank = (q: DeskQ) => (q.fresh ? 0 : 1) * 10 + (q.prio === "blocker" ? 0 : q.prio === "important" ? 1 : 2);
   const allPending = (items || []).filter(isPending).sort((a, b) => rank(a) - rank(b) || a.asked_at.localeCompare(b.asked_at));
-  const pending = allPending.filter((q) => forMe(q.who, who)); const others = allPending.filter((q) => !forMe(q.who, who)); const other = who.toLowerCase() === "eleonora" ? "Federica" : "Eleonora";
+  const pending = allPending.filter((q) => seesIt(q, who)); const others = allPending.filter((q) => !seesIt(q, who)); const other = who.toLowerCase() === "eleonora" ? "Federica" : "Eleonora";
   const done = (items || []).filter((q) => q.status === "answered").sort((a, b) => (b.answered_at || "").localeCompare(a.answered_at || ""));
   const fresh = pending.filter((q) => q.fresh).length; const name = who ? who.charAt(0).toUpperCase() + who.slice(1) : "Federica";
   return (
@@ -35,11 +35,11 @@ export default function DeskPage() {
       <div className="flex flex-wrap gap-5 items-start">
         <div className="flex-[999_1_560px] min-w-0 space-y-3">
           {items && !pending.length && <div className="rounded-2xl border bg-white p-5 text-lg">{tr("Nothing is waiting. Thank you!")}</div>}
-          {pending.map((q) => <QCard key={q.id} q={q} onChange={change} />)}
+          {pending.map((q) => <QCard key={q.id} q={q} onChange={change} me={who} />)}
           {others.length > 0 && <button type="button" className="w-full text-left rounded-xl border bg-white px-4 py-3 min-h-[48px] text-[15px] font-semibold text-slate-700" aria-expanded={oth} onClick={() => setOth(!oth)}>{tr("For")} {other} · {others.length} {oth ? "▲" : "▼"} <span className="font-normal text-slate-500">— {tr("not for you; open only if you want to help")}</span></button>}
-          {oth && others.map((q) => <QCard key={q.id} q={q} onChange={change} />)}
+          {oth && others.map((q) => <QCard key={q.id} q={q} onChange={change} me={who} />)}
           {done.length > 0 && <h2 className="text-xl font-bold pt-3">{tr("Your answers")} ({done.length})</h2>}
-          {(all ? done : done.slice(0, 3)).map((q) => <QCard key={q.id} q={q} onChange={change} />)}
+          {(all ? done : done.slice(0, 3)).map((q) => <QCard key={q.id} q={q} onChange={change} me={who} />)}
           {done.length > 3 && <button type="button" className="text-sm underline text-slate-600" onClick={() => setAll(!all)}>{all ? tr("Show fewer") : tr("Show all answers") + " (" + done.length + ")"}</button>}
         </div>
         <div className="flex-[1_1_280px] min-w-0 space-y-3">
