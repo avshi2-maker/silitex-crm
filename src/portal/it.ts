@@ -1,9 +1,9 @@
-// it.ts (src/portal/it.ts) · created 20.10.2026 17:55 (Asia/Jerusalem) — PUBLIC PORTAL Italian layer: L(text, lang) picks he / en / ru / it; Italian comes from the object's own `it`, else from this English→Italian map, else falls back to English.
+// it.ts (src/portal/it.ts) · updated 25.12.2026 18:15 (Asia/Jerusalem) — v1.96.0 🌍 en / it / ru: company texts speak to customers worldwide (no 'Israel'), phone as +972 · created 20.10.2026 17:55 (Asia/Jerusalem) — PUBLIC PORTAL Italian layer: L(text, lang) picks he / en / ru / it; Italian comes from the object's own `it`, else from this English→Italian map, else falls back to English.
 import type { PLang } from "./config";
 export type T = { he: string; en: string; ru: string; it?: string };
 const IT: Record<string, string> = {
   "Industrial silicones — Silitex": "Siliconi industriali — Silitex",
-  "35 years in industrial silicones in Israel. Today: Silitex S.r.l. (Italy) products — emulsions, antifoams, softeners, water repellents and a cosmetic range, with technical support and samples.": "35 anni nei siliconi industriali in Israele. Oggi: i prodotti Silitex S.r.l. (Italia) — emulsioni, antischiuma, ammorbidenti, idrorepellenti e una gamma cosmetica, con supporto tecnico e campioni.",
+  "35 years of industrial silicones in various applications. Today: Silitex S.r.l. (Italy) products — emulsions, antifoams, softeners, water repellents and a cosmetic range, with technical support and samples.": "35 anni di siliconi industriali in varie applicazioni. Oggi: i prodotti Silitex S.r.l. (Italia) — emulsioni, antischiuma, ammorbidenti, idrorepellenti e una gamma cosmetica, con supporto tecnico e campioni.",
   "Silicones site": "Sito siliconi",
   "Marble Art — custom marble sinks": "Marble Art — lavabi in marmo su misura",
   "Sinks and countertops in natural marble, built to drawing from 5–12 mm marble sheets, for architects and interior designers.": "Lavabi e piani in marmo naturale, realizzati su disegno da lastre di 5–12 mm, per architetti e interior designer.",

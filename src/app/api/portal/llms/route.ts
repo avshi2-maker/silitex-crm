@@ -9,11 +9,11 @@ export function GET() {
   const u = (p: string) => PORTAL_URL + "/en" + p; const he = (p: string) => PORTAL_URL + "/he" + p;
   const inds = industriesFor("en"); const p = PITCH.en;
   const body = [
-    "# Sapirim — industrial silicones in Israel",
+    "# Sapirim — industrial silicones",
     "",
-    "> Sapirim (Avshi Sapir) has worked in industrial silicones in Israel for about 35 years and supplies Israeli manufacturers with silicone emulsions, antifoams, softeners and water repellents of Silitex S.r.l. (Italy). Content is available in Hebrew (/he), English (/en), Russian (/ru) and Italian (/it). Product data comes from the Silitex 2026 catalogues.",
+    "> Sapirim (Avshi Sapir) has worked in industrial silicones, in various applications, for about 35 years and supplies manufacturers with silicone emulsions, antifoams, softeners and water repellents of Silitex S.r.l. (Italy), shipping worldwide on request. Content is available in Hebrew (/he), English (/en), Russian (/ru) and Italian (/it). Product data comes from the Silitex 2026 catalogues.",
     "",
-    "## Supply terms in Israel",
+    "## Supply terms",
     "- " + p.title + ".",
     "- Pack sizes: " + p.packs.map(([size, name]) => name + " " + size).join(", ") + ".",
     ...p.points.map((x) => "- " + x + "."),
